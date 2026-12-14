@@ -49,6 +49,8 @@ for ax, arms, title in [(axes[0], TIMED, "with the time limits"), (axes[1], NOLI
         s = series(a)
         if s:
             ax.step(s[0], s[1], where="post", color=c, ls=ls, lw=1.1, label=label)
+            if os.path.exists(os.path.join(DATA, a, "CUT_INFRA")):
+                ax.plot(s[0][-1], s[1][-1], marker="^", color=c, ms=3.5)
     ax.set_title(title, fontsize=7)
     ax.set_xlabel("hours since the first step")
     ax.set_xlim(left=0)
