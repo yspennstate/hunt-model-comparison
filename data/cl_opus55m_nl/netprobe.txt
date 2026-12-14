@@ -1,0 +1,12 @@
+search ec2.internal
+nameserver 127.0.0.11
+options ndots:0
+160.79.104.10   api.anthropic.com
+curl: (6) Could not resolve host: chatgpt.com
+model_host=000
+model_host_FAIL
+cexample=000
+url: (6) Could not resolve host: example.com
+example_blocked_ok
+curl: (6) Could not resolve host: pypi.org
+pypi_blocked_ok

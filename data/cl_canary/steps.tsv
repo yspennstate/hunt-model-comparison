@@ -1,3 +1,3 @@
-step	reward	first_file_utc	reward_utc	step_wall_s	in_tok	cached_tok	out_tok	reasoning_tok	helper_in_tok	helper_out_tok	n_rollouts
-s0001	1.0	2026-12-14T07:44:38Z	2026-12-14T07:47:41Z	192.8	0	0	0	0	0	0	1
-s0002	0.0	2026-12-14T07:47:17Z	2026-12-14T07:52:22Z	281.0	0	0	0	0	0	0	1
+step	reward	first_file_utc	reward_utc	step_wall_s	in_tok	cached_tok	out_tok	reasoning_tok	helper_in_tok	helper_out_tok	n_rollouts	exception	served_model
+s0001	1.0	2026-12-14T07:44:38Z	2026-12-14T07:47:41Z	192.8	281898	252879	20671	12504	0	0	1		claude-opus-5-5
+s0002	0.0	2026-12-14T07:47:17Z	2026-12-14T07:52:22Z	281.0	212101	174155	28516	20183	0	0	1	AgentTimeoutError	claude-opus-5-5

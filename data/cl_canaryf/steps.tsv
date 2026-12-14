@@ -1,3 +1,3 @@
-step	reward	first_file_utc	reward_utc	step_wall_s	in_tok	cached_tok	out_tok	reasoning_tok	helper_in_tok	helper_out_tok	n_rollouts
-s0001	1.0	2026-12-14T07:48:17Z	2026-12-14T07:52:24Z	255.1	0	0	0	0	0	0	2
-s0002	0.0	2026-12-14T07:51:47Z	2026-12-14T07:57:00Z	276.0	0	0	0	0	0	0	4
+step	reward	first_file_utc	reward_utc	step_wall_s	in_tok	cached_tok	out_tok	reasoning_tok	helper_in_tok	helper_out_tok	n_rollouts	exception	served_model
+s0001	1.0	2026-12-14T07:48:17Z	2026-12-14T07:52:24Z	255.1	112203	88442	24532	17288	0	0	1	AgentTimeoutError	claude-fable-5-2
+s0002	0.0	2026-12-14T07:51:47Z	2026-12-14T07:57:00Z	276.0	288749	225070	49471	34112	0	0	1	AgentTimeoutError	claude-fable-5-2

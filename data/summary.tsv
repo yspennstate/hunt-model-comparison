@@ -1,12 +1,17 @@
 arm	label	graded	consecutive_passed	first_miss	live_step	median_step_s	in_tok	cached_tok	out_tok	reasoning_tok
-cx63u	Codex gpt-6.3 ultra, helper on	52	52		s0053	123.0	12511694	6020864	261139	28221
-cx62u	Codex gpt-6.2 ultra, helper on	47	47		s0048	107.0	20363331	7025792	359157	26771
-cx63h	Codex gpt-6.3 high, helper on	39	39		s0040	104.0	3764148	3388800	93668	13487
-cx63nu	Codex gpt-6.3 ultra, no helper	14	14		s0015	111.0	1144334	1024256	39118	7946
-cx63nx	Codex gpt-6.3 xhigh, no helper	8	8		s0009	88.6	408707	342272	18071	2833
-cx63nh	Codex gpt-6.3 high, no helper	5	5		s0006	78.0	183695	159232	8092	424
-cx62nu	Codex gpt-6.2 ultra, no helper	14	14		s0015	88.5	1298947	1089024	27240	5507
-cx62nx	Codex gpt-6.2 xhigh, no helper	8	8		s0009	81.5	366420	302336	12908	1892
-cl_opus55m	Claude Opus 5.5 max	0	0		s0001	0	0	0	0	0
-cl_canary	Claude Opus 5.5 max, 2-step canary	2	1	s0002	-	236.9	0	0	0	0
-cl_canaryf	Claude Fable 5.2 max, 2-step canary	2	1	s0002	-	265.6	0	0	0	0
+cx63u	Codex gpt-6.3 ultra, helper on	69	69		s0070	120.0	16611364	7830912	357555	36678
+cx62u	Codex gpt-6.2 ultra, helper on	66	66		s0067	106.0	29717576	9827456	512518	35708
+cx63h	Codex gpt-6.3 high, helper on	45	44	s0045	-	111.0	4516304	4082944	117069	16798
+cx63nu	Codex gpt-6.3 ultra, no helper	29	29		s0030	126.0	2879317	2582528	84910	18841
+cx63nx	Codex gpt-6.3 xhigh, no helper	22	22		s0023	130.5	1707023	1499776	69968	14670
+cx63nh	Codex gpt-6.3 high, no helper	23	23		s0024	104.0	1637393	1431808	55447	7804
+cx62nu	Codex gpt-6.2 ultra, no helper	34	34		s0035	89.0	3312968	2892032	68627	15563
+cx62nx	Codex gpt-6.2 xhigh, no helper	28	28		s0029	86.0	2183945	1896320	56412	13359
+cx62nh	Codex gpt-6.2 high, no helper	8	8		s0009	69.0	322950	254592	9647	651
+cl_opus55m	Claude Opus 5.5 max	2	1	s0002	-	249.9	417101	365297	48994	34334
+cl_opus55h	Claude Opus 5.5 high	9	9		s0010	78.0	893010	801464	46606	19146
+cl_fable	Claude Fable 5.2 max	1	0	s0001	-	283.2	140009	124531	18496	12587
+cl_fableh	Claude Fable 5.2 high	8	8		s0009	85.0	600169	515953	48876	19763
+cl_canary	Claude Opus 5.5 max, 2-step canary	2	1	s0002	-	236.9	493999	427034	49187	32687
+cl_canaryf	Claude Fable 5.2 max, 2-step canary	2	1	s0002	-	265.6	400952	313512	74003	51400
+cl_opus55m_nl	Claude Opus 5.5 max, no time limit	1	1		s0002	251.4	327234	303329	23495	14403

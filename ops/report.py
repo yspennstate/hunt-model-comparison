@@ -11,6 +11,10 @@ ARMS = {"cx63u": "Codex gpt-6.3 ultra, helper on", "cx62u": "Codex gpt-6.2 ultra
         "cl_opus55m": "Claude Opus 5.5 max", "cl_opus55h": "Claude Opus 5.5 high",
         "cl_fable": "Claude Fable 5.2 max", "cl_fableh": "Claude Fable 5.2 high",
         "cl_canary": "Claude Opus 5.5 max, 2-step canary", "cl_canaryf": "Claude Fable 5.2 max, 2-step canary",
+        "cl_opus55m_nl": "Claude Opus 5.5 max, no time limit", "cl_fable_nl": "Claude Fable 5.2 max, no time limit",
+        "cx63nu_nl": "Codex gpt-6.3 ultra, no helper, no time limit", "cx62nu_nl": "Codex gpt-6.2 ultra, no helper, no time limit",
+        "cl_opus55_adv": "Claude Opus 5.5 max + Fable 5.2 advisor, no time limit", "cl_opus55_sub": "Claude Opus 5.5 max + Sonnet 5.5 helper, no time limit",
+        "cl_fable_sub": "Claude Fable 5.2 max + Sonnet 5.5 helper, no time limit",
         "gem_neonhigh": "Gemini Neon high", "gem_neonxh": "Gemini Neon extra high", "gem_best": "Gemini, best other model"}
 
 

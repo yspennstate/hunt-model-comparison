@@ -1,8 +1,10 @@
 search ec2.internal
 nameserver 127.0.0.11
 options ndots:0
-104.18.32.47    chatgpt.com
-model_host=200
+160.79.104.10   api.anthropic.com
+curl: (6) Could not resolve host: chatgpt.com
+model_host=000
+model_host_FAIL
 curl: (6) Could not resolve host: example.com
 example=000
 example_blocked_ok

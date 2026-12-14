@@ -1,0 +1,8 @@
+Q=~/m4t/queue
+fix() { awk '/^\[/{sec=$0} /^timeout_sec = / && (sec=="[agent]" || sec=="[steps.agent]"){print "timeout_sec = 86400.0"; next} {print}' $1 > $1.new && mv $1.new $1; }
+for a in cl_adv_canary cl_sub_canary; do mkdir -p ~/m4t/$a; [ -d ~/m4t/$a/task ] || { cp -rL ~/m4t/cl_canary/task ~/m4t/$a/task; fix ~/m4t/$a/task/task.toml; }; echo claude-opus-5-5 > ~/m4t/$a/MODEL; done
+for a in cl_opus55_adv cl_opus55_sub cl_fable_sub; do mkdir -p ~/m4t/$a; [ -d ~/m4t/$a/task ] || cp -rL ~/m4t/cl_nolimit_task ~/m4t/$a/task; done
+echo claude-opus-5-5 > ~/m4t/cl_opus55_adv/MODEL; echo claude-opus-5-5 > ~/m4t/cl_opus55_sub/MODEL; echo claude-fable-5-2 > ~/m4t/cl_fable_sub/MODEL
+for a in cl_adv_canary cl_sub_canary cl_opus55_adv cl_opus55_sub cl_fable_sub; do T=~/m4t/$a/task; echo "$a steps=$(ls $T/steps | wc -l) limits=$(grep '^timeout_sec' $T/task.toml | sort | uniq -c | tr -s ' ' | tr '\n' ';') $(grep -m1 allowed_hosts $T/task.toml | cut -c17-) $(python3 ~/.local/share/nonet/nonet_check.py $T | tail -1 | cut -c1-14)"; done
+grep -q '^cl_adv_canary ' $Q/QUEUE || { { printf '%s\n' "cl_adv_canary claude claude-opus-5-5 max adv:claude-fable-5-2 -" "cl_sub_canary claude claude-opus-5-5 max sub:claude-sonnet-5-5 -"; cat $Q/QUEUE; printf '%s\n' "cl_opus55_adv claude claude-opus-5-5 max adv:claude-fable-5-2 cl_adv_canary" "cl_opus55_sub claude claude-opus-5-5 max sub:claude-sonnet-5-5 cl_sub_canary" "cl_fable_sub claude claude-fable-5-2 max sub:claude-sonnet-5-5 cl_sub_canary"; } > $Q/QUEUE.new && mv $Q/QUEUE.new $Q/QUEUE; }
+grep -v '^cx6' $Q/QUEUE; echo "nets=$(docker network ls -q | wc -l)"; grep -E 'launch|hold' $Q/queue.log | tail -2 | cut -c1-140

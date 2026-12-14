@@ -22,12 +22,19 @@ CODEX_AUTH_JSON_PATH=/home/hunt/.codex-multicalc/auth.json env -u OPENAI_API_KEY
 echo "rc=\$? \$(date -u +%FT%TZ)" > $D/DONE
 EOF
 else
+# 5th arg for Claude (his 10:30 mail): adv:<model> = Claude Code's advisor tool backed by <model>;
+# sub:<model> = helper subagents forced to <model>; "-" = plain (Agent tool available, same model, rarely used).
+CX=""
+case "$NH" in
+  adv:*) CX="--ae CLAUDE_CODE_ENABLE_EXPERIMENTAL_ADVISOR_TOOL=1 --ak 'config={\"advisorModel\":\"${NH#adv:}\"}'" ;;
+  sub:*) CX="--ae CLAUDE_CODE_SUBAGENT_MODEL=${NH#sub:} --ae CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1" ;;
+esac
 cat > $D/run.sh <<EOF
 #!/bin/bash
 cd $D
 echo "start \$(date -u +%FT%TZ)" > $D/STARTED
 set -a; . ~/m4t/claude_main.env; set +a
-env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN ~/.local/bin/harbor run -p $D/task -a claude-code -m anthropic/$M --ak version=2.1.346 --ak reasoning_effort=$E -e docker -n 1 -o $D/out > $D/harbor.log 2>&1
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN ~/.local/bin/harbor run -p $D/task -a claude-code -m anthropic/$M --ak version=2.1.346 --ak reasoning_effort=$E $CX -e docker -n 1 -o $D/out > $D/harbor.log 2>&1
 echo "rc=\$? \$(date -u +%FT%TZ)" > $D/DONE
 EOF
 fi
