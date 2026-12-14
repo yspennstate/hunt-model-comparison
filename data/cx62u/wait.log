@@ -9,3 +9,6 @@ Harbor could not determine or estimate the inference endpoint for agent 'codex';
 nets_before=20
 ---harbor
 Harbor could not determine or estimate the inference endpoint for agent 'codex'; no inference hosts were automatically added for this agent. Inference requests may be blocked. Use --allow-agent-host <hostname> to allow the required destination.
+trial=Svj48XU
+NO_OWN_CONTAINER
+Harbor could not determine or estimate the inference endpoint for agent 'codex'; no inference hosts were automatically added for this agent. Inference requests may be blocked. Use --allow-agent-host <hostname> to allow the required destination.

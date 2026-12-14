@@ -54,3 +54,5 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - launch.sh NO_OWN_CONTAINER cause: docker lowercases trial id in container names; grep now -i.
 - Data pull: python ops/pull.py -> data/<arm>/{steps.tsv,docker_stats.tsv(own trial only),netprobe.txt}, data/host/load.tsv. Run each tick and commit.
 - Box at 06:40Z: load 46, nets 28, mem avail 78 GB.
+## 08:44 IL
+- report generator ops/report.py (pull.py first); writes data/summary.tsv. Cross-check: 9829 counted 2.14 M total tokens through s0013; mine 2.40 M input through s0016.

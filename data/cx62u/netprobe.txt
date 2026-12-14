@@ -1,0 +1,7 @@
+agent
+104.18.32.47    chatgpt.com
+104.18.41.241   auth.openai.com
+model_host=200
+example_blocked_ok
+pypi_blocked_ok
+github_blocked_ok

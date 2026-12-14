@@ -34,3 +34,13 @@
 2026-12-14T06:38:47Z	task__9qmmcnt__env-harbor-docker-egress-control-sidecar-1	2.78%	23.39MiB / 246.4GiB
 2026-12-14T06:39:07Z	task__9qmmcnt__env-main-1	0.36%	116.3MiB / 8GiB
 2026-12-14T06:39:07Z	task__9qmmcnt__env-harbor-docker-egress-control-sidecar-1	2.38%	24.2MiB / 246.4GiB
+2026-12-14T06:39:29Z	task__9qmmcnt__env-main-1	14.32%	104.8MiB / 8GiB
+2026-12-14T06:39:29Z	task__9qmmcnt__env-harbor-docker-egress-control-sidecar-1	3.05%	24.8MiB / 246.4GiB
+2026-12-14T06:42:17Z	task__9qmmcnt__env-main-1	0.00%	2.012MiB / 8GiB
+2026-12-14T06:42:17Z	task__9qmmcnt__env-harbor-docker-egress-control-sidecar-1	2.53%	21.93MiB / 246.4GiB
+2026-12-14T06:42:45Z	task__9qmmcnt__env-main-1	18.76%	87.74MiB / 8GiB
+2026-12-14T06:42:45Z	task__9qmmcnt__env-harbor-docker-egress-control-sidecar-1	3.03%	22.32MiB / 246.4GiB
+2026-12-14T06:43:02Z	task__9qmmcnt__env-main-1	0.34%	107.5MiB / 8GiB
+2026-12-14T06:43:02Z	task__9qmmcnt__env-harbor-docker-egress-control-sidecar-1	2.54%	22.66MiB / 246.4GiB
+2026-12-14T06:43:20Z	task__9qmmcnt__env-main-1	4.83%	101.6MiB / 8GiB
+2026-12-14T06:43:20Z	task__9qmmcnt__env-harbor-docker-egress-control-sidecar-1	3.14%	23.99MiB / 246.4GiB

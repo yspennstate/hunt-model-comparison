@@ -1,0 +1,71 @@
+"""report.py <out.html> [note.html] : per-arm summary from data/<arm>/steps.tsv and data/host/load.tsv.
+Writes the HTML body of the 30-minute report and data/summary.tsv (one row per arm)."""
+import csv, glob, os, sys, statistics as st, datetime as dt
+
+repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARMS = {"cx63u": "Codex gpt-6.3 ultra", "cx62u": "Codex gpt-6.2 ultra", "cx62x": "Codex gpt-6.2 xhigh",
+        "cl": "Claude (main account)", "gem": "Gemini (agy)"}
+
+
+def arm_rows(a):
+    p = os.path.join(repo, "data", a, "steps.tsv")
+    if not os.path.exists(p):
+        return None
+    return list(csv.DictReader(open(p, encoding="utf-8"), delimiter="\t"))
+
+
+def num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+summ, lines = [], []
+for a, label in ARMS.items():
+    rows = arm_rows(a)
+    if rows is None:
+        lines.append(f"<li><b>{label}</b>: not started.</li>")
+        continue
+    graded = [r for r in rows if r["reward"] != "pending"]
+    streak = 0
+    for r in graded:
+        if num(r["reward"]) == 1.0:
+            streak += 1
+        else:
+            break
+    miss = next((r["step"] for r in graded if num(r["reward"]) != 1.0), "")
+    walls = [num(r["step_wall_s"]) for r in graded if r["step_wall_s"]]
+    tin = sum(num(r.get("in_tok")) + num(r.get("helper_in_tok")) for r in graded)
+    tcached = sum(num(r.get("cached_tok")) for r in graded)
+    tout = sum(num(r.get("out_tok")) + num(r.get("helper_out_tok")) for r in graded)
+    treas = sum(num(r.get("reasoning_tok")) for r in graded)
+    live = rows[-1]["step"] if rows and rows[-1]["reward"] == "pending" else "-"
+    med = st.median(walls) if walls else 0
+    summ.append([a, label, len(graded), streak, miss, live, round(med, 1), int(tin), int(tcached), int(tout), int(treas)])
+    state = f"first miss at {miss}" if miss else (f"working on {live}" if live != "-" else "finished")
+    lines.append(f"<li><b>{label}</b>: {streak} of 525 passed in a row, {state}. Median step {med:.0f} s. "
+                 f"Tokens so far: {tin/1e6:.2f} M in, main thread plus its helper ({tcached/1e6:.2f} M of the main thread input was cached), {tout/1e3:.0f} k out, "
+                 f"{treas/1e3:.1f} k reasoning (main thread; helper reasoning not reported by Codex).</li>")
+
+with open(os.path.join(repo, "data", "summary.tsv"), "w", encoding="utf-8", newline="\n") as fh:
+    fh.write("arm\tlabel\tgraded\tconsecutive_passed\tfirst_miss\tlive_step\tmedian_step_s\tin_tok\tcached_tok\tout_tok\treasoning_tok\n")
+    for r in summ:
+        fh.write("\t".join(str(x) for x in r) + "\n")
+
+load = os.path.join(repo, "data", "host", "load.tsv")
+lt = ""
+if os.path.exists(load):
+    L = list(csv.reader(open(load, encoding="utf-8"), delimiter="\t"))[1:]
+    if L:
+        last = L[-1]
+        # load.tsv rows: utc, "load1 load5 load15" (one tab field), mem_avail, docker_nets, env_main_containers
+        lt = (f"<p>Box at {last[0][11:16]}Z: load {last[1].split()[0]}, {last[2]} memory free, {last[3]} Docker networks in use "
+              f"(the test arms and certification share the box).</p>")
+
+note = open(sys.argv[2], encoding="utf-8").read() if len(sys.argv) > 2 else ""
+now = dt.datetime.now().strftime("%H:%M")
+html = (f"<p>Model test on AWS, {now} IL. Hunt op126, hard tier: 525 steps, 240 s each, no internet.</p>"
+        f"<ul>{''.join(lines)}</ul>{lt}{note}<p>claude-c833554b</p>")
+open(sys.argv[1], "w", encoding="utf-8").write(html)
+print(html)
