@@ -1,9 +1,15 @@
 # usage: launch.sh <arm> <agent> <model> <effort> ; arm dir ~/m4t/<arm>
 set -u
 A=$1; AG=$2; M=$3; E=$4; D=~/m4t/$A
+# 5th arg "nohelp": Codex without its own helper agents (his 08:55 mail). multi_agent=false alone does not stop
+# spawn_agent in 0.177.3; agents.max_threads=0 is the candidate switch, checked by the canary's rollouts.
+NH=${5:-}
+XCFG=""; [ "$NH" = nohelp ] && XCFG=',"hide_spawn_agent":true,"agents":{"max_threads":1}'
+MAV2=""; [ "$NH" = nohelp ] && MAV2=',"multi_agent_v2":false'
 cd $D || exit 9
-nets=$(docker network ls -q | wc -l); echo "nets_before=$nets"; [ $nets -ge 22 ] && { echo REFUSE_NETS; exit 8; }
+nets=$(docker network ls -q | wc -l); echo "nets_before=$nets"; NETMAX=$(cat ~/m4t/queue/NETMAX 2>/dev/null || echo 22); [ $nets -ge $NETMAX ] && { echo REFUSE_NETS; exit 8; }
 if [ -f $D/STARTED ] && [ ! -f $D/DONE ]; then echo "REFUSE: $D is live (STARTED, no DONE); not wiping it"; exit 4; fi
+if [ -f $D/DONE ] && [ "${M4T_RERUN:-}" != yes ]; then echo "REFUSE: $D already holds a finished run; set M4T_RERUN=yes to wipe it"; exit 4; fi
 if pgrep -f "harbor run -p $D/task" >/dev/null; then echo "REFUSE: a harbor run on $D/task is alive"; exit 4; fi
 rm -rf $D/out $D/DONE $D/STARTED $D/docker_stats.tsv $D/netprobe.txt; mkdir -p $D/out
 if [ "$AG" = codex ]; then
@@ -11,7 +17,7 @@ cat > $D/run.sh <<EOF
 #!/bin/bash
 cd $D
 echo "start \$(date -u +%FT%TZ)" > $D/STARTED
-CODEX_AUTH_JSON_PATH=/home/hunt/.codex-multicalc/auth.json env -u OPENAI_API_KEY ~/.local/bin/harbor run -p $D/task -a codex -m openai/$M --ak version=0.177.3 --ak disable_web_search=true --ak 'config={"model_reasoning_effort":"$E","service_tier":"default","features":{"fast_mode":false,"ultrafast_mode":false,"multi_agent":false}}' -e docker -n 1 -o $D/out > $D/harbor.log 2>&1
+CODEX_AUTH_JSON_PATH=/home/hunt/.codex-multicalc/auth.json env -u OPENAI_API_KEY ~/.local/bin/harbor run -p $D/task -a codex -m openai/$M --ak version=0.177.3 --ak disable_web_search=true --ak 'config={"model_reasoning_effort":"$E","service_tier":"default","features":{"fast_mode":false,"ultrafast_mode":false,"multi_agent":false$MAV2}$XCFG}' -e docker -n 1 -o $D/out > $D/harbor.log 2>&1
 echo "rc=\$? \$(date -u +%FT%TZ)" > $D/DONE
 EOF
 else

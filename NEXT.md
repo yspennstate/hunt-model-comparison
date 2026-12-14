@@ -62,3 +62,7 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - auth.json host sha bf9addb7690c unchanged through 3 concurrent arms.
 - 9829 holds cert at 8 so arms fit. Told it the nets: 6 total once cx63h runs.
 - Open asks: his setup-token (Claude), Gemini sign-in (bf06). Report 3 ~08:55: python ops/pull.py; python ops/report.py ops/report_0855.html note.html; tadpole_owner_mail.py (main Gmail fallback).
+## 08:54 IL
+- His 08:44 mail 1a2734b7b2bee3f7 (how to give the Claude token): window opened on laptop running C:/Users/owner/claude_token_for_aws.ps1 -> saves token to ~/.config/claude_main_token/token.txt (ACL his user). Background watcher waits for it. Then: ship to box ~/m4t/claude_main.env (CLAUDE_CODE_OAUTH_TOKEN=..., CLAUDE_FORCE_OAUTH=1, chmod 600), delete the local ship script, never print it; build cl canary (2 steps) then full cl.
+- Report 3 sent 08:55 main Gmail id 1a27354b79de9821: cx63u 21/21, cx62u 11/11.
+- Paper draft paper/main.tex: local commit NOT pushed (paper guard: "connected to Math Brain" must be on one line; funding needs his standing paragraph incl Google credits + Axia BRAG - find a posted paper's funding block, e.g. grep 'Google Cloud' in math_projects/*/main.tex).

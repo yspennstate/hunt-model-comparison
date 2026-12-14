@@ -12,3 +12,7 @@ Harbor could not determine or estimate the inference endpoint for agent 'codex';
 trial=Svj48XU
 NO_OWN_CONTAINER
 Harbor could not determine or estimate the inference endpoint for agent 'codex'; no inference hosts were automatically added for this agent. Inference requests may be blocked. Use --allow-agent-host <hostname> to allow the required destination.
+2026-12-14T06:44:05Z canary done s0001={"reward":1.0}
+2026-12-14T06:47:05Z full launch
+nets_before=20
+REFUSE: /home/hunt/m4t/cx62u is live (STARTED, no DONE); not wiping it

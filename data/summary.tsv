@@ -1,3 +1,3 @@
 arm	label	graded	consecutive_passed	first_miss	live_step	median_step_s	in_tok	cached_tok	out_tok	reasoning_tok
-cx63u	Codex gpt-6.3 ultra	16	16		s0017	88.3	2402173	1232896	56009	5815
-cx62u	Codex gpt-6.2 ultra	5	5		s0006	94.1	721841	352640	12578	930
+cx63u	Codex gpt-6.3 ultra	21	21		s0022	90.0	3431789	1728000	81859	9128
+cx62u	Codex gpt-6.2 ultra	11	11		s0012	105.0	2611554	1079680	46390	3657
