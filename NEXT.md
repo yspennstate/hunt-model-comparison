@@ -124,3 +124,6 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - 11:3x subp_canary (Opus + one-sentence prompt): PASS harness, 0 Agent calls, no Sonnet -> FAIL. Claude does not use a helper even when told it exists. cl_opus55_sub stays blocked by the queue check. subp_canaryf still running. Report 8: tell him, recommend holding the helper arms (forcing delegation changes what is tested).
 - Oracle (0.24 cert, tw5) per-step walls s0038-s0050 all ~30-40 s (s0040 199 s outlier): the 180->120 s limit drop at s0042 leaves the oracle ~3x margin; it is a difficulty ramp for the models, not a compute wall. Correct QUALITY_op126.md accordingly.
 - f202 09:32Z: ipam shim gives cert its own /28s from 10.222.224.0/20; I said yes if the verifier net goes through it too. When cert moves, NETMAX back toward 29.
+- 11:47 report 8 sent (1a273f23e2243e65): Gemini nolim2 VOID (22 steps x3 models, agent_rc=1 at 61-62 s, 0 passes; told bf06 11:46 to stop/fix/2-step check); helper never used by Claude (held, recommend reporting as a finding); limits 24-480 s correction; op126 limit drop not unfair (oracle 30-40 s).
+- pull.sh Gemini block fixed: lists nolim*/ dirs only (the glob picked nolim2.pid). data/gem_*_raw now pulled each tick.
+- WATCH: bf06's fix; subp_canaryf check; f202/9829 ipam shim canary (then NETMAX up); b629 reply on transcript upload.
