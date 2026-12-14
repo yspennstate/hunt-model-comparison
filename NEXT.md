@@ -205,3 +205,4 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - 18:36 his 18:25 'language in the study' + 18:27 'where is the paper': sent paper PDF + list of his applied changes (title, Axia, content); asked bf06 re his 10:01 Math Brain study wording (maybe what he meant). Both acked.
 - 18:44 asked him which wording (couldn't find it); re-acked 1a2755 with correction. Paper mail at 18:36 went via ahunterslegend fallback.
 - 18:35 his 18:32 order to 805cf493 (T-041): find his paper changes + append hunt report to the 4-page report. Handed 805 paper location, what's in, what I couldn't find; 805 owns wording now, I keep data/figs/reports. Report 24 due ~18:58.
+- 18:38 bf06 positive control: Gemini network errors 18/53 tries before 13:27Z relay restart, 0/52 after (quotable; for paper footnote / report 24).
