@@ -126,7 +126,6 @@
 2026-12-14T07:09:47Z	task__mjmbziz__env-main-1	0.30%	93.23MiB / 8GiB
 2026-12-14T07:09:47Z	task__mjmbziz__env-harbor-docker-egress-control-sidecar-1	6.07%	28.27MiB / 246.4GiB
 2026-12-14T07:10:09Z	task__mjmbziz__env-main-1	0.02%	91.82MiB / 8GiB
-
 2026-12-14T07:10:09Z	task__mjmbziz__env-harbor-docker-egress-control-sidecar-1	1.59%	22.16MiB / 246.4GiB
 2026-12-14T07:10:29Z	task__mjmbziz__env-main-1	0.00%	6.879MiB / 8GiB
 2026-12-14T07:10:29Z	task__mjmbziz__env-harbor-docker-egress-control-sidecar-1	2.73%	22.24MiB / 246.4GiB
