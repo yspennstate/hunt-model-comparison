@@ -38,3 +38,7 @@ and s0045), and it is where median walls rise. It may be deliberate (a method al
 are expected to be faster), but the work per step grows with the modulus. This is a design question for the hunt's
 owner. It is not a grader fault: no arm has produced a wrong answer there.
 Check before changing anything: the oracle's per-step time for s0041 against s0042 in the 0.24 certification run.
+Checked 11:35 IL: in the 0.24 certification run the oracle's per-step wall stays at 29-40 s across s0038-s0050
+(s0040 199 s is one outlier), including s0041 (69 s) to s0042 (40 s). So the reference does not slow down where the
+modulus doubles, and the 120 s limit leaves it about three times the time it needs. The drop is a difficulty step for
+the models, not a compute wall. No change recommended.
