@@ -1,6 +1,6 @@
 \documentclass[10pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{graphicx,booktabs}
+\usepackage{graphicx,booktabs,url}
 \title{Four language-model agents on one long chained computation}
 \author{Yitzchak Shmalo}
 \date{December 2026}
@@ -11,10 +11,10 @@
 \paragraph{Setting.}
 We compare coding agents on a single task of 525 steps, run on one machine under identical limits. The
 task comes out of a larger pipeline. Open problems in mathematics are worked by agents that share a
-memory of past attempts, methods and mistakes. Problems whose answers can be checked exactly are turned
-into chained computational steps. Each finished task is certified before use: a reference solution must
-score 1.0 on every step and an empty agent 0.0, under a pinned version of the Harbor task runner.
-Certified tasks are then used to test agents.
+memory of past attempts, methods and mistakes~\cite{mathbrain,mathbrainpaper,brainframework}. Problems
+whose answers can be checked exactly are turned into chained computational steps. Each finished task is
+certified before use: a reference solution must score 1.0 on every step and an empty agent 0.0, under a
+pinned version of the Harbor task runner. Certified tasks are then used to test agents.
 
 \paragraph{The task.}
 The task has 21 modules of 25 steps each. Module topics include conditional covariance determinants
@@ -27,13 +27,16 @@ inside the container at the start of every run. The reference solution runs ever
 limit.
 
 \paragraph{Agents.}
-GPT-6.3 and GPT-6.2 through the Codex command-line agent at ultra and high reasoning effort, Claude
-through Claude Code, and Gemini through its own command-line agent. All run on the same AWS machine and
-on the same copy of the task. Codex starts a helper agent of its own inside each step; we count its
-tokens with the main thread's.
+OpenAI's GPT-6.3 and GPT-6.2 models through the Codex command-line agent at ultra and high reasoning
+effort, Claude through Claude Code, and Gemini through its own command-line agent. All run on the same
+AWS machine and on the same copy of the task. Codex starts a helper agent of its own inside each step;
+we count its tokens with the main thread's.
 
 \paragraph{Results.}
+Figure~\ref{fig:progress} shows how many steps each agent passed in a row against elapsed time, and
+Table~\ref{tab:results} gives the step reached, the median time per step and the tokens used.
 % filled from data/summary.tsv when the runs end
+
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.55\linewidth]{fig_progress.pdf}
@@ -52,15 +55,38 @@ Agent & steps in a row & median s/step & input tokens (M) & output tokens (k)\\
 \end{tabular}
 \end{table}
 
-\paragraph{Open questions.}
-Where does each agent first fail, and is the failure a wrong answer or the time limit? How much of the
-difference between agents comes from the helper agent that Codex starts inside each step? Does a longer
-time limit change the order of the agents, or only how far each one gets?
+\section*{Open problems}
+\begin{enumerate}
+\item Classify each agent's first miss as a wrong answer or a timeout. The step record shows whether an
+answer file was written, but not why the agent stopped where it did.
+\item Separate the contribution of the helper agent that Codex starts inside each step. Its tokens are
+recorded, but no run here turns it off.
+\item Rerun with a longer time limit per step to see whether the order of the agents changes or only how
+far each one gets.
+\end{enumerate}
 
-\paragraph{Data.} Per-step times, rewards, tokens, container CPU and memory, and host load are in the
-accompanying repository.
+\section*{Code and data availability}
+Per-step times, rewards, tokens, container CPU and memory, and host load are in the repository
+\url{https://github.com/yspennstate/hunt-model-comparison}. The memory the agents share is the Math
+Brain~\cite{mathbrain}, described in~\cite{mathbrainpaper}, built on the Brain framework~\cite{brainframework}.
 
-\paragraph{Use of AI.} The task, the runs and the analysis were carried out with the AI agents named
-above and with Claude Code, which also drafted this note.
+\section*{Acknowledgments and funding}
+The work was carried out by multiple AI agents, Claude and Codex, connected to Math
+Brain~\cite{mathbrain,mathbrainpaper} and working inside the Brain framework~\cite{brainframework}. This
+work received no external funding.
+
+\section*{Declaration of competing interest}
+The author declares no competing interests.
+
+\section*{Declaration of generative AI}
+The task, the runs and the analysis were carried out with the AI agents named above. Claude Code drafted
+this note. The author is responsible for its content.
+
+\begin{thebibliography}{9}
+\bibitem{mathbrain} Math Brain, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{mathbrainpaper} Math Brain paper,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+\bibitem{brainframework} Brain framework, \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
 
 \end{document}
