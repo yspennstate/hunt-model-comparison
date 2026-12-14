@@ -1,0 +1,27 @@
+arm	label	graded	consecutive_passed	first_miss	live_step	median_step_s	in_tok	cached_tok	out_tok	reasoning_tok
+cx63u	Codex gpt-6.3 ultra, helper on	142	141	s0142	-	103.0	30362364	14158464	648880	56550
+cx62u	Codex gpt-6.2 ultra, helper on	66	66		s0067	106.0	29717576	9827456	512518	35708
+cx63h	Codex gpt-6.3 high, helper on	45	44	s0045	-	111.0	4516304	4082944	117069	16798
+cx63nu	Codex gpt-6.3 ultra, no helper	42	41	s0042	-	139.0	4416729	3966720	145617	30558
+cx63nx	Codex gpt-6.3 xhigh, no helper	22	22		s0023	130.5	1707023	1499776	69968	14670
+cx63nh	Codex gpt-6.3 high, no helper	23	23		s0024	104.0	1637393	1431808	55447	7804
+cx62nu	Codex gpt-6.2 ultra, no helper	145	144	s0145	-	89.0	13542186	11944064	279831	47516
+cx62nx	Codex gpt-6.2 xhigh, no helper	49	48	s0049	-	96.0	5622935	5043072	109691	26529
+cx62nh	Codex gpt-6.2 high, no helper	28	27	s0028	-	79.0	1629576	1355776	40761	6773
+cl_opus55m	Claude Opus 5.5 max	2	1	s0002	-	249.9	417101	365297	48994	34334
+cl_opus55h	Claude Opus 5.5 high	9	9		s0010	78.0	893010	801464	46606	19146
+cl_fable	Claude Fable 5.2 max	1	0	s0001	-	283.2	140009	124531	18496	12587
+cl_fableh	Claude Fable 5.2 high	11	10	s0011	-	93.0	887795	763583	73672	31727
+cl_canary	Claude Opus 5.5 max, 2-step canary	2	1	s0002	-	236.9	493999	427034	49187	32687
+cl_canaryf	Claude Fable 5.2 max, 2-step canary	2	1	s0002	-	265.6	400952	313512	74003	51400
+cl_opus55m_nl	Claude Opus 5.5 max, no time limit	17	17		s0018	544.0	16565065	15688574	717926	515850
+cl_fable_nl	Claude Fable 5.2 max, no time limit	12	12		s0013	931.5	15817651	14947453	619096	393675
+cx63nu_nl	Codex gpt-6.3 ultra, no helper, no time limit	97	97		s0098	118.0	10523728	9351424	320676	55022
+cx62nu_nl	Codex gpt-6.2 ultra, no helper, no time limit	124	124		s0125	90.0	13968290	12554368	235232	46336
+cl_opus55_adv	Claude Opus 5.5 max + Fable 5.2 advisor, no time limit	10	10		s0011	542.5	14303290	12084809	655981	194983
+cl_fable_sub	Claude Fable 5.2 max + Sonnet 5.5 helper, no time limit	13	13		s0014	605.0	18244486	16658388	815714	471216
+cx63u_nl	Codex gpt-6.3 ultra, helper allowed, no time limit	91	91		s0092	107.0	20695774	9809408	462284	45171
+cx62u_nl	Codex gpt-6.2 ultra, helper allowed, no time limit	94	94		s0095	103.0	43724319	15087104	674670	40694
+gem_neonhigh_raw	Gemini 4 Neon high, no time limit	13	13		-	357.0	486467	1681402	222669	166173
+gem_neonxh_raw	Gemini 4 Neon extra high, no time limit	5	5		-	1692.0	299368	1223682	213005	185783
+gem_best_raw	Gemini 4 Carbon high, no time limit	11	11		-	510.0	394371	1618046	206051	143016
