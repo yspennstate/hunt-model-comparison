@@ -269,7 +269,6 @@
 2026-12-14T08:38:38Z	task__34t7tay__env-harbor-docker-egress-control-sidecar-1	5.21%	29.23MiB / 246.4GiB
 2026-12-14T08:38:58Z	task__34t7tay__env-main-1	0.33%	88.69MiB / 8GiB
 2026-12-14T08:38:58Z	task__34t7tay__env-harbor-docker-egress-control-sidecar-1	2.77%	22.03MiB / 246.4GiB
-
 2026-12-14T08:39:15Z	task__34t7tay__env-main-1	191.86%	377.6MiB / 8GiB
 2026-12-14T08:39:15Z	task__34t7tay__env-harbor-docker-egress-control-sidecar-1	5.61%	27.45MiB / 246.4GiB
 2026-12-14T08:39:33Z	task__34t7tay__env-main-1	2.30%	94.73MiB / 8GiB

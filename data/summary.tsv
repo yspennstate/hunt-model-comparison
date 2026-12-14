@@ -1,12 +1,12 @@
 arm	label	graded	consecutive_passed	first_miss	live_step	median_step_s	in_tok	cached_tok	out_tok	reasoning_tok
-cx63u	Codex gpt-6.3 ultra, helper on	88	88		s0089	118.0	20432568	9506560	452957	43814
+cx63u	Codex gpt-6.3 ultra, helper on	99	99		s0100	116.0	23704291	10968064	509759	48200
 cx62u	Codex gpt-6.2 ultra, helper on	66	66		s0067	106.0	29717576	9827456	512518	35708
 cx63h	Codex gpt-6.3 high, helper on	45	44	s0045	-	111.0	4516304	4082944	117069	16798
 cx63nu	Codex gpt-6.3 ultra, no helper	42	41	s0042	-	139.0	4416729	3966720	145617	30558
 cx63nx	Codex gpt-6.3 xhigh, no helper	22	22		s0023	130.5	1707023	1499776	69968	14670
 cx63nh	Codex gpt-6.3 high, no helper	23	23		s0024	104.0	1637393	1431808	55447	7804
-cx62nu	Codex gpt-6.2 ultra, no helper	57	57		s0058	90.0	5828132	5114496	115770	25754
-cx62nx	Codex gpt-6.2 xhigh, no helper	47	47		s0048	94.0	5128553	4595584	103931	24815
+cx62nu	Codex gpt-6.2 ultra, no helper	73	73		s0074	88.0	7408437	6486400	141650	29991
+cx62nx	Codex gpt-6.2 xhigh, no helper	49	48	s0049	-	96.0	5622935	5043072	109691	26529
 cx62nh	Codex gpt-6.2 high, no helper	28	27	s0028	-	79.0	1629576	1355776	40761	6773
 cl_opus55m	Claude Opus 5.5 max	2	1	s0002	-	249.9	417101	365297	48994	34334
 cl_opus55h	Claude Opus 5.5 high	9	9		s0010	78.0	893010	801464	46606	19146
@@ -14,8 +14,11 @@ cl_fable	Claude Fable 5.2 max	1	0	s0001	-	283.2	140009	124531	18496	12587
 cl_fableh	Claude Fable 5.2 high	11	10	s0011	-	93.0	887795	763583	73672	31727
 cl_canary	Claude Opus 5.5 max, 2-step canary	2	1	s0002	-	236.9	493999	427034	49187	32687
 cl_canaryf	Claude Fable 5.2 max, 2-step canary	2	1	s0002	-	265.6	400952	313512	74003	51400
-cl_opus55m_nl	Claude Opus 5.5 max, no time limit	3	3		s0004	197.0	536822	480694	51736	35221
-cl_fable_nl	Claude Fable 5.2 max, no time limit	1	1		s0002	1162.6	298015	261381	31496	18646
-cx63nu_nl	Codex gpt-6.3 ultra, no helper, no time limit	12	12		s0013	90.0	956023	837248	27231	4878
-cx62nu_nl	Codex gpt-6.2 ultra, no helper, no time limit	12	12		s0013	85.5	1106148	978560	22298	4287
-cl_opus55_adv	Claude Opus 5.5 max + Fable 5.2 advisor, no time limit	2	2		s0003	360.4	926267	755794	71212	25384
+cl_opus55m_nl	Claude Opus 5.5 max, no time limit	6	6		s0007	280.0	2048629	1867393	156660	108278
+cl_fable_nl	Claude Fable 5.2 max, no time limit	4	4		s0005	559.5	2879925	2670270	150230	91557
+cx63nu_nl	Codex gpt-6.3 ultra, no helper, no time limit	24	24		s0025	94.5	2213089	1941632	58421	13001
+cx62nu_nl	Codex gpt-6.2 ultra, no helper, no time limit	24	24		s0025	91.5	3204123	2887680	41398	7974
+cl_opus55_adv	Claude Opus 5.5 max + Fable 5.2 advisor, no time limit	5	5		s0006	422.0	3406655	2745957	205794	68049
+cl_fable_sub	Claude Fable 5.2 max + Sonnet 5.5 helper, no time limit	1	1		s0002	366.7	453206	391091	36745	21064
+cx63u_nl	Codex gpt-6.3 ultra, helper allowed, no time limit	10	10		s0011	80.7	1469070	698880	27890	2098
+cx62u_nl	Codex gpt-6.2 ultra, helper allowed, no time limit	8	8		s0009	75.5	1401461	617088	22818	1624

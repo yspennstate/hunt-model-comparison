@@ -12,9 +12,9 @@ for A in cx63u cx62u cx63h cx63nu cx63nx cx63nh cx62nu cx62nx cx62nh cl_opus55m 
 done
 [ -f ~/m4t/host/load.tsv ] && { echo "=====FILE host/load.tsv"; cat ~/m4t/host/load.tsv; }
 [ -f ~/m4t/cx62u/wait.log ] && { echo "=====FILE cx62u/wait.log"; cat ~/m4t/cx62u/wait.log; }
-echo "=====END"
 # Gemini arms (claude-bf0643d9's driver): the newest non-aborted nolim trial, raw
 for G in gem_neonhigh gem_neonxh gem_best; do
-  T=$(ls -d ~/m4t/$G/nolim[0-9]* 2>/dev/null | grep -v ABORTED | sort -V | tail -1); [ -n "$T" ] || continue
+  T=$(ls -d ~/m4t/$G/nolim[0-9]*/ 2>/dev/null | grep -v ABORTED | sort -V | tail -1); T=${T%/}; [ -n "$T" ] || continue
   for f in steps.tsv RESULT.txt; do [ -f $T/$f ] && { echo "=====FILE ${G}_raw/$f"; cat $T/$f; }; done
 done
+echo "=====END"
