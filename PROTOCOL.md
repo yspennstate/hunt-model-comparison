@@ -76,3 +76,10 @@ Host load is recorded because arms do not all run at the same hour and the box a
 - A step still failing on network errors at the sixth try is not graded. Its reward column reads INFRA and the arm stops. Such a stop is counted as a machine stop, not a miss.
 
 Under v3, four retries ran on a dirty /app (Neon high s0002 and s0006, Neon extra high s0002 and s0003). All four passed.
+
+**Amendment, 14 Dec 13:36 IL (Gemini driver v5.1).** Three faults in v5.0 are fixed:
+- An INFRA stop now restores /app first.
+- Only the try's error stream is checked for network errors.
+- Each snapshot is tied to its step, so a restore can only run on the step that made it.
+
+Neon high moved to v5.0 at step 13 (11:31 UTC). Grading is unchanged.
