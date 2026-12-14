@@ -1,0 +1,66 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs}
+\title{Four language-model agents on one long chained computation}
+\author{Yitzchak Shmalo}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\paragraph{Setting.}
+We compare coding agents on a single task of 525 steps, run on one machine under identical limits. The
+task comes out of a larger pipeline. Open problems in mathematics are worked by agents that share a
+memory of past attempts, methods and mistakes. Problems whose answers can be checked exactly are turned
+into chained computational steps. Each finished task is certified before use: a reference solution must
+score 1.0 on every step and an empty agent 0.0, under a pinned version of the Harbor task runner.
+Certified tasks are then used to test agents.
+
+\paragraph{The task.}
+The task has 21 modules of 25 steps each. Module topics include conditional covariance determinants
+over a prime field (matrix sizes from 36 to 24,576), graph profiles modulo large primes, and rational
+vector problems with exact arithmetic. Within a module each step needs the previous step's answer, so one
+wrong answer ends the module. Every step is graded by its own program, which recomputes the answer
+exactly. The statements carry no hints. The agent has 240 seconds per step on 4 cores and 8 GB of
+memory, with no internet: the container reaches only the agent's own model server, which we check from
+inside the container at the start of every run. The reference solution runs every step in well under the
+limit.
+
+\paragraph{Agents.}
+GPT-6.3 and GPT-6.2 through the Codex command-line agent at ultra and high reasoning effort, Claude
+through Claude Code, and Gemini through its own command-line agent. All run on the same AWS machine and
+on the same copy of the task. Codex starts a helper agent of its own inside each step; we count its
+tokens with the main thread's.
+
+\paragraph{Results.}
+% filled from data/summary.tsv when the runs end
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.55\linewidth]{fig_progress.pdf}
+\caption{Steps passed in a row against elapsed time.}\label{fig:progress}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Results per agent on the 525-step task.}\label{tab:results}
+\begin{tabular}{lrrrr}
+\toprule
+Agent & steps in a row & median s/step & input tokens (M) & output tokens (k)\\
+\midrule
+% rows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Open questions.}
+Where does each agent first fail, and is the failure a wrong answer or the time limit? How much of the
+difference between agents comes from the helper agent that Codex starts inside each step? Does a longer
+time limit change the order of the agents, or only how far each one gets?
+
+\paragraph{Data.} Per-step times, rewards, tokens, container CPU and memory, and host load are in the
+accompanying repository.
+
+\paragraph{Use of AI.} The task, the runs and the analysis were carried out with the AI agents named
+above and with Claude Code, which also drafted this note.
+
+\end{document}
