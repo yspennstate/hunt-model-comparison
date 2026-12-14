@@ -1,0 +1,2 @@
+for a in cx62nh cx62nu_nl gem; do T=~/m4t/$a/task; [ -d $T ] || continue; S=$(ls $T/steps | sed -n 28p); echo "$a $S seam=$(grep -c 'seam from the last column' $T/steps/$S/instruction.md) limit=$(grep -c 'Time limit is' $T/steps/$S/instruction.md) dyb=$(grep -c 'Do your best' $T/steps/$S/instruction.md) readlink=$(readlink -f $T | cut -c1-90)"; done
+grep -noE '/home/hunt/[^ "]*op126[^ "]*|m4t/[^ "]*task[^ "]*' ~/m4t/gem/run_gem5.sh | head -4
