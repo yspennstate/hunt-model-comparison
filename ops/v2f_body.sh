@@ -1,0 +1,1 @@
+cd ~/zh && wc -l < chainF_full.tsv && rm -f v2_full.tsv && nohup nice -n 10 python3 zh2.py ~/zh/chainF/c629-chainF-289 --image python:3.12-slim-bookworm --modes same,offw --out ~/zh/v2_full.tsv --stop-file ~/zh/STOP --min-free-gb 8 > ~/zh/v2_full.log 2>&1 & echo "v2 full pid $!" ; echo $! > ~/zh/v2_full.pid; df -h ~ | tail -1
