@@ -113,7 +113,7 @@ for a, label in GEM.items():
         if trs:
             keys = [k for k in ("input", "cache_read", "output", "thinking") if k in trs[0]]
             gtok = {k: sum(num(r.get(k)) for r in trs) for k in keys}
-    summ.append([a, label, len(rows), streak, miss, "-", round(med, 1)] + ([int(gtok.get(k, 0)) for k in ("input", "cache_read", "output", "thinking")] if gtok else ["", "", "", ""]) + [state.split(";")[0]])
+    summ.append([a, label, len(rows), streak, miss, "-", round(med, 1)] + ([int(gtok.get("input", 0) + gtok.get("cache_read", 0)), int(gtok.get("cache_read", 0)), int(gtok.get("output", 0) + gtok.get("thinking", 0)), int(gtok.get("thinking", 0))] if gtok else ["", "", "", ""]) + [state.split(";")[0]])
     lines.append(f"<li><b>{label}</b>: {streak} of 525 passed in a row, {state}; {npass} of {len(rows)} graded steps passed "
                  f"(this driver goes on after a miss). Median step {med:.0f} s. Tokens: "
                  + (", ".join(f"{v/1e6:.2f} M {dict(input='in', cache_read='read from cache', output='out', thinking='thinking').get(k, k)}" for k, v in gtok.items()) + " (every try, failed tries included)" if gtok else "not yet pulled for Gemini") + ".</li>")
