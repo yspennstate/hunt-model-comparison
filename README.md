@@ -54,7 +54,8 @@ Tokens (Codex arms): `in_tok` counts every input token sent to the model, includ
 cache; `cached_tok` is that cached part (already inside `in_tok`, not added to it). For Codex arms with the
 helper, `in_tok` and `out_tok` include the helper's tokens; `cached_tok` and `reasoning_tok` cover the main agent
 only, since Codex does not report them for the helper. Claude and Gemini rows give the counts their own
-clients report.
+clients report, put on the same footing: for Gemini, whose client counts input without cache reads and
+output without thinking, `in_tok` adds the cache reads and `out_tok` adds the thinking.
 
 ## The paper
 
