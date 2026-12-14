@@ -51,6 +51,26 @@ for s in steps:
 if a.fronts:
     fronts = [f for f in fronts if f in a.fronts.split(",")]
 
+# The hunt image lays out /app at build time (RUN mkdir -p /app/..., COPY env inputs into /app). Replay only those
+# lines in the base image, so first steps of a module find their inputs. Package installs are not replayed.
+PREP = []
+_df = os.path.join(task, "environment", "Dockerfile")
+if os.path.exists(_df):
+    _lines, _cur = [], ""
+    for ln in open(_df, encoding="utf-8"):
+        ln = ln.rstrip("\n")
+        if ln.endswith("\\"):
+            _cur += ln[:-1] + " "
+            continue
+        _lines.append(_cur + ln)
+        _cur = ""
+    for ln in _lines:
+        if re.match(r"RUN\s+mkdir\s+-p\s+/app", ln) and "&&" not in ln and ";" not in ln:
+            PREP.append(ln[3:].strip())
+        m = re.match(r"COPY\s+(\S+)\s+(/app/\S+)\s*$", ln)
+        if m:
+            PREP.append("mkdir -p \"$(dirname %s)\" && cp -a /hunt/environment/%s %s" % (m.group(2), m.group(1), m.group(2)))
+
 HELPER = r'''
 import hashlib, os, re, sys
 mode, *paths = sys.argv[1:]
@@ -136,6 +156,10 @@ for f in fronts:
     try:
         sh(cid, "mkdir -p /snap /zh && cat > /zh/h.py", None)
         subprocess.run(["docker", "exec", "-i", cid, "bash", "-c", "cat > /zh/h.py"], input=HELPER, text=True)
+        for c in PREP:
+            rc, _ = sh(cid, c)
+            if rc != 0:
+                print(f"{f}\tPREP_FAILED\t{c[:60]}", flush=True)
         sh(cid, "mkdir -p /app && cp -a /app /snap/0")
         prev_art = []
         for i, s in enumerate(fsteps, 1):
