@@ -2,15 +2,16 @@
 set -u
 A=$1; AG=$2; M=$3; E=$4; D=~/m4t/$A
 # 5th arg "nohelp": Codex without its own helper agents (his 08:55 mail). multi_agent=false alone does not stop
-# spawn_agent in 0.177.3; agents.max_threads=0 is the candidate switch, checked by the canary's rollouts.
+# spawn_agent in 0.177.3; max_threads=0 is refused and hide_spawn_agent did nothing (canary2, 14 Dec).
 NH=${5:-}
-XCFG=""; [ "$NH" = nohelp ] && XCFG=',"hide_spawn_agent":true,"agents":{"max_threads":1}'
-MAV2=""; [ "$NH" = nohelp ] && MAV2=',"multi_agent_v2":false'
+XCFG=""
+# codex-rs collab_tools_enabled(): V2/V3 helper tools are off when features.multi_agent_v2.disable_native_tools is true
+MAV2=""; [ "$NH" = nohelp ] && MAV2=',"multi_agent_v2":{"enabled":false,"disable_native_tools":true}'
 cd $D || exit 9
 nets=$(docker network ls -q | wc -l); echo "nets_before=$nets"; NETMAX=$(cat ~/m4t/queue/NETMAX 2>/dev/null || echo 22); [ $nets -ge $NETMAX ] && { echo REFUSE_NETS; exit 8; }
 if [ -f $D/STARTED ] && [ ! -f $D/DONE ]; then echo "REFUSE: $D is live (STARTED, no DONE); not wiping it"; exit 4; fi
 if [ -f $D/DONE ] && [ "${M4T_RERUN:-}" != yes ]; then echo "REFUSE: $D already holds a finished run; set M4T_RERUN=yes to wipe it"; exit 4; fi
-if pgrep -f "harbor run -p $D/task" >/dev/null; then echo "REFUSE: a harbor run on $D/task is alive"; exit 4; fi
+if pgrep -f "harbor(.real)? run -p $D/task" >/dev/null; then echo "REFUSE: a harbor run on $D/task is alive"; exit 4; fi
 rm -rf $D/out $D/DONE $D/STARTED $D/docker_stats.tsv $D/netprobe.txt; mkdir -p $D/out
 if [ "$AG" = codex ]; then
 cat > $D/run.sh <<EOF
