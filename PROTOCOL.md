@@ -88,3 +88,5 @@ Neon high moved to v5.0 at step 13 (11:31 UTC). Grading is unchanged.
 - **Codex and Claude rows.** `in_tok` is all input, main thread plus helper. `cached_tok` is the cached part of the main thread's input, so it is already counted inside `in_tok`.
 - **Gemini rows.** `in_tok` is uncached input only. `cached_tok` is the input read from cache, so it is not inside `in_tok`; total input is the sum of the two. These rows count every try of a step, failed tries included. Their `reasoning_tok` is Gemini's thinking count.
 - **Empty fields.** An empty field means the number was not pulled. It never means zero.
+
+**Note, 14 Dec 14:00 IL (Gemini top effort).** There is no Neon max arm. A test run with a trivial prompt shows the Gemini CLI (agy 1.5.30) refuses `--effort=max` for both Neon models ("conflicts with --effort=max"). It ran no task and used 0 tokens. `agy models` lists Neon only at low, medium, high and extra high, so Neon extra high is the top setting available.
