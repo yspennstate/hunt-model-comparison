@@ -83,3 +83,8 @@ Under v3, four retries ran on a dirty /app (Neon high s0002 and s0006, Neon extr
 - Each snapshot is tied to its step, so a restore can only run on the step that made it.
 
 Neon high moved to v5.0 at step 13 (11:31 UTC). Grading is unchanged.
+
+**Token columns (added 14 Dec 13:50 IL).** The columns of `data/summary.tsv` do not mean the same thing for every provider:
+- **Codex and Claude rows.** `in_tok` is all input, main thread plus helper. `cached_tok` is the cached part of the main thread's input, so it is already counted inside `in_tok`.
+- **Gemini rows.** `in_tok` is uncached input only. `cached_tok` is the input read from cache, so it is not inside `in_tok`; total input is the sum of the two. These rows count every try of a step, failed tries included. Their `reasoning_tok` is Gemini's thinking count.
+- **Empty fields.** An empty field means the number was not pulled. It never means zero.

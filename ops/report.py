@@ -62,7 +62,9 @@ for a, label in ARMS.items():
     mrow = next((r for r in graded if num(r["reward"]) != 1.0), None)
     last_exc = (rows[-1].get("exception") or "") if rows else ""
     if mrow is not None:
-        why = "out of time" if "AgentTimeoutError" in (mrow.get("exception") or "") else "wrong answer"
+        exc = (mrow.get("exception") or "").strip()
+        why = ("out of time" if "AgentTimeoutError" in exc else
+               (f"agent error {exc}: check for a quota or machine stop before counting it as a model miss" if exc else "wrong answer"))
         state = f"first miss at {miss} ({why})"
     elif live != "-" and "RuntimeError" in last_exc:
         state = f"cut at {live} by the box (Docker ran out of networks), so {streak} is a lower bound"
@@ -110,7 +112,7 @@ for a, label in GEM.items():
         if trs:
             keys = [k for k in ("input", "cache_read", "output", "thinking") if k in trs[0]]
             gtok = {k: sum(num(r.get(k)) for r in trs) for k in keys}
-    summ.append([a, label, len(rows), streak, miss, "-", round(med, 1), 0, 0, 0, 0])
+    summ.append([a, label, len(rows), streak, miss, "-", round(med, 1)] + ([int(gtok.get(k, 0)) for k in ("input", "cache_read", "output", "thinking")] if gtok else ["", "", "", ""]))
     lines.append(f"<li><b>{label}</b>: {streak} of 525 passed in a row, {state}; {npass} of {len(rows)} graded steps passed "
                  f"(this driver goes on after a miss). Median step {med:.0f} s. Tokens: "
                  + (", ".join(f"{v/1e6:.2f} M {dict(input='in', cache_read='read from cache', output='out', thinking='thinking').get(k, k)}" for k, v in gtok.items()) + " (every try, failed tries included)" if gtok else "not yet pulled for Gemini") + ".</li>")
