@@ -48,13 +48,13 @@ Table~\ref{tab:results} gives the step reached, the median time per step and the
 \end{figure}
 
 \begin{table}[tbp]
-\centering\small
-\caption{Results per agent on the 525-step task.}\label{tab:results}
+\centering\footnotesize
+\caption{Results per agent on the 525-step task. A dagger marks a run that is still going or was stopped by the machine, so its count is a lower bound. Input tokens include cached input; output tokens exclude reasoning.}\label{tab:results}
 \begin{tabular}{lrrrr}
 \toprule
 Agent & steps in a row & median s/step & input tokens (M) & output tokens (k)\\
 \midrule
-% rows
+\csname @@input\endcsname results_rows.tex
 \bottomrule
 \end{tabular}
 \end{table}
