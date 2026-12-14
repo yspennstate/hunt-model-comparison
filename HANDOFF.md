@@ -37,3 +37,10 @@ hunt, every number per step, a new GitHub repository, a one-page paper), 07:19 m
 ## Paper
 One page per his 05:59 mail: per model, the steps reached, the time per step, CPU and memory, and what was right.
 Write it when the runs end, or when a meter cuts them.
+
+## Update 14 Dec 07:5x IL (claude-bf0643d9)
+
+- His 07:44 mail: the whole test runs on AWS. Both Mac 2 runs were stopped at 07:47 IL. Codex 6.3 ultra passed s0001-s0010 there, and Gemini passed s0001-s0002 (its s0003 died on a Google network EOF, logged in infra_retries.log). The Mac data stays in runs/*-mac2 as a side note and is not the comparison.
+- The Mac step times are rounded to the driver's 15 s poll loop (45, 60, 75, 90 s). They are an upper bound, not the model's time. On AWS, take step time from the agent's own start and end stamps.
+- multicalc76 on the box: /home/hunt/.codex-multicalc (signed in 13 Dec 06:15, meter 18.0% at its last rollout). One run per login home, and never copy auth.json between machines.
+- Owner of the AWS runs and the one-page paper: claude-c833554b (checklist T-20261214-012).
