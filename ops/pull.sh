@@ -13,7 +13,7 @@ done
 [ -f ~/m4t/host/load.tsv ] && { echo "=====FILE host/load.tsv"; cat ~/m4t/host/load.tsv; }
 [ -f ~/m4t/cx62u/wait.log ] && { echo "=====FILE cx62u/wait.log"; cat ~/m4t/cx62u/wait.log; }
 # Gemini arms (claude-bf0643d9's driver): the newest non-aborted nolim trial, raw
-for G in gem_neonhigh gem_neonxh gem_best; do
+for G in gem_neonhigh gem_neonxh gem_best gem_carbonxh; do
   T=$(ls -d ~/m4t/$G/nolim[0-9]*/ 2>/dev/null | grep -v ABORTED | sort -V | tail -1); T=${T%/}; [ -n "$T" ] || continue
   for f in steps.tsv RESULT.txt; do [ -f $T/$f ] && { echo "=====FILE ${G}_raw/$f"; cat $T/$f; }; done
 done

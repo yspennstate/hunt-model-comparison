@@ -19,6 +19,8 @@ ARMS = {"cx63u": "Codex gpt-6.3 ultra, helper on", "cx62u": "Codex gpt-6.2 ultra
         }
 GEM = {"gem_neonhigh_raw": "Gemini 4 Neon high, no time limit", "gem_neonxh_raw": "Gemini 4 Neon extra high, no time limit",
        "gem_best_raw": "Gemini 4 Carbon high, no time limit"}
+if os.path.exists(os.path.join(repo, "data", "gem_carbonxh_raw")):
+    GEM["gem_carbonxh_raw"] = "Gemini 4 Carbon extra high, no time limit"
 
 
 def arm_rows(a):
