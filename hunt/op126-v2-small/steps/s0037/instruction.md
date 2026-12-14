@@ -1,0 +1,31 @@
+# s0012
+
+Use the instance below.
+
+```json
+{"step":12,"modulus":8,"band":2,"faces":[[[3073,3074,3075],[830762,4978386,5483324],[6815528,4729056,7149758],[7,3,5]],[[3074,3076,3078],[1644977,4871934,6844638],[1866653,5184995,3778758],[1,7,4]],[[3075,3078,3081],[6877832,3923807,578227],[1474819,658810,1185332],[3,2,7]],[[3076,3080,3084],[167057,4048708,3050388],[3282693,4209834,4153504],[1,2,4]],[[3077,3082,3087],[2817591,3914070,1431707],[1969723,1516722,2548832],[1,4,5]]],"grammar":[[0,1,1,1],[5,1,2,1],[6,1,3,1],[7,1,4,1],[4,13,0,7],[9,20,0,10],[10,27,0,13],[11,34,0,16],[8,1,12,1]],"upstream":null,"copies":884}
+```
+
+The prime is `p = 7340033`. Read `/app/op126-m2/s0011.json` and use the integers at `free`, `twisted`, `filtered`, in that order, as `(u,v,w)`. In face 0 add `u` to single weight 0, `v` to overlap weight 0, and `w` to overlap weight 1, reducing those three weights modulo `p`. Put `K = modulus` and `h = 2*((band + u + v + w) mod (K/2))`.
+
+The face indices start at 0 and each initially names its one-letter word. Each row `[left,a,right,b]` of `grammar` defines the next word index, in order, as `a` concatenated copies of word `left` followed by `b` concatenated copies of word `right`. Call the final word `W`. Put `R=copies`. Arrange `R` copies of `W` in order around a ring of columns, with positions distinguished.
+
+Each column has the face of its letter. A face is `[sizes,single,overlap,mask]`. Channel `i` consists of `sizes[i]` distinct labelled vertices. Add an undirected edge between every pair of vertices in different channels of the same column. For a column followed clockwise by another column, join every vertex in its channel `i` to every vertex in the next column's channel `j` when bit `j` of `mask[i]` in the first column is 1. Channel 0 uses the least significant bit. This rule includes the seam from the last column to the first. Let `G` be the resulting graph.
+
+Let `A` have diagonal 1, entry -1 on edges of `G`, and entry 0 elsewhere. Let `b_i` be minus the degree of vertex `i`, and put `L = 1 + 2*sum_i degree(i)`. For a state `(s,x,y)` with `s` in `{-1,+1}` and `x,y` sign vectors on `G`, the update applies the sign function coordinatewise to
+
+```
+(L*s + b^T*x + b^T*y, b*s + A*y, b*s + A*x).
+```
+
+Restrict attention to states with `s = +1`. A two-cycle is an unordered pair of distinct states that map to one another. Rotation moves every column forward by one whole copy of `W`, preserving the within-copy position, channel, and vertex label. Keep only two-cycles for which a state has least positive rotation period `R` as an ordered sign state. Count rotation classes of the retained two-cycles once each. A class is **twisted** when rotating a state by `R/2` copies produces the other state of its two-cycle. All remaining classes are **free**.
+
+In either state of any representative of a class, the weight at a vertex is 1 for `(-1,-1)`, the channel's single weight for opposite signs, and its overlap weight for `(+1,+1)`, using the two coordinates of `x,y` at that vertex. The class weight is the product over vertices. Let `H` be the number of vertices with opposite signs.
+
+Write `/app/op126-m2/s0012.json` as a single JSON object with exactly the following keys. Encode each value as a JSON integer in `0,...,p-1` and keep the file at most 4096 bytes.
+
+- `free`: the sum of class weights of all free classes, modulo `p`.
+- `twisted`: the sum of class weights of all twisted classes, modulo `p`.
+- `filtered`: the sum of class weights over both types with `H mod K = h`, modulo `p`.
+
+Time limit is 180 s on 4 CPUs with 8 GB RAM and no network.

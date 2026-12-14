@@ -1,0 +1,1 @@
+14 Dec 05:2xZ: sandbox read-deny widened to all of ~/garm except arm/app (advisor: tarball + task/ + logs were readable). Steps s0001-s0003 logs grepped for hidden|arm_hidden|grade.py|test.sh|arm/task|rewards: no match, so they stand.
