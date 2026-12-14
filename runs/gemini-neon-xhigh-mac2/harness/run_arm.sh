@@ -17,7 +17,7 @@ for i in $(seq $FIRST 525); do
   P="You are working on step $s of a multi-step task, inside a Linux-like shell on macOS. The task text says /app; on this machine /app is $W (so /app/op126-m1 is $W/op126-m1). Write every answer file the task asks for under $W. Python 3 with numpy is available as python3. You have no internet. Earlier steps' files are already in $W. The task:
 
 $(cat $A/task/$s/instruction.md)"
-  qw=0; t0=$(date -u +%s); st=$(date -u +%FT%TZ)
+  nr=0; qw=0; t0=$(date -u +%s); st=$(date -u +%FT%TZ)
   while :; do
     sh $HOME/agy_homes/unlock_seats.sh >/dev/null 2>&1
     ( cd $W && HOME=$H HTTPS_PROXY=http://127.0.0.1:18443 HTTP_PROXY=http://127.0.0.1:18443 https_proxy=http://127.0.0.1:18443 NO_PROXY= \
@@ -29,6 +29,7 @@ $(cat $A/task/$s/instruction.md)"
       l=$(sysctl -n vm.loadavg | awk '{print $2}'); echo "$(date -u +%s)	$c	$l" >> $A/samples/$s.tsv; sleep 15
     done
     wait $AP; rc=$?
+    if [ $rc -ne 0 ] && grep -qE "network issue|retryable\":true|stream disconnected|error sending request|Reconnecting" $A/logs/$s.log && [ ${nr:-0} -lt 4 ]; then nr=$((${nr:-0}+1)); cp $A/logs/$s.log $A/logs/$s.neterr$nr.log; echo "$s neterr $nr $(date -u +%FT%TZ)" >> $A/infra_retries.log; sleep 60; continue; fi
     if grep -qE "Individual quota reached|RESOURCE_EXHAUSTED|Resets in [0-9]" $A/logs/$s.log; then qw=$((qw+1)); cp $A/logs/$s.log $A/logs/$s.quota$qw.log; sleep 1200; t0=$(( t0 + 1200 )); continue; fi
     break
   done
