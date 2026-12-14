@@ -14,14 +14,14 @@ cl_fable	Claude Fable 5.2 max	1	0	s0001	-	283.2	140009	124531	18496	12587
 cl_fableh	Claude Fable 5.2 high	11	10	s0011	-	93.0	887795	763583	73672	31727
 cl_canary	Claude Opus 5.5 max, 2-step canary	2	1	s0002	-	236.9	493999	427034	49187	32687
 cl_canaryf	Claude Fable 5.2 max, 2-step canary	2	1	s0002	-	265.6	400952	313512	74003	51400
-cl_opus55m_nl	Claude Opus 5.5 max, no time limit	17	17		s0018	544.0	16565065	15688574	717926	515850
-cl_fable_nl	Claude Fable 5.2 max, no time limit	14	14		s0015	985.0	18530234	17481102	755302	482464
-cx63nu_nl	Codex gpt-6.3 ultra, no helper, no time limit	117	117		s0118	115.0	12173176	10846080	373602	60721
-cx62nu_nl	Codex gpt-6.2 ultra, no helper, no time limit	145	145		s0146	90.0	15253064	13707264	274522	51732
+cl_opus55m_nl	Claude Opus 5.5 max, no time limit	18	18		s0019	569.0	22440075	21412586	840192	598742
+cl_fable_nl	Claude Fable 5.2 max, no time limit	15	15		s0016	994.0	21085463	19943740	821273	523112
+cx63nu_nl	Codex gpt-6.3 ultra, no helper, no time limit	126	126		s0127	116.5	12919017	11522304	403170	64005
+cx62nu_nl	Codex gpt-6.2 ultra, no helper, no time limit	157	157		s0158	90.0	16168832	14515584	296910	56469
 cl_opus55_adv	Claude Opus 5.5 max + Fable 5.2 advisor, no time limit	10	10		s0011	542.5	14303290	12084809	655981	194983
-cl_fable_sub	Claude Fable 5.2 max + Sonnet 5.5 helper, no time limit	15	15		s0016	629.0	24313327	22440559	1015207	602546
-cx63u_nl	Codex gpt-6.3 ultra, helper allowed, no time limit	109	109		s0110	107.0	24861635	11910784	539387	50996
-cx62u_nl	Codex gpt-6.2 ultra, helper allowed, no time limit	111	111		s0112	103.0	51658950	17650176	765571	44637
+cl_fable_sub	Claude Fable 5.2 max + Sonnet 5.5 helper, no time limit	16	16		s0017	639.0	27621763	25590743	1105569	661692
+cx63u_nl	Codex gpt-6.3 ultra, helper allowed, no time limit	120	120		s0121	106.5	26647870	12784256	577588	53041
+cx62u_nl	Codex gpt-6.2 ultra, helper allowed, no time limit	120	120		s0121	103.0	54190272	18699008	807513	48154
 gem_neonhigh_raw	Gemini 4 Neon high, no time limit	14	14		-	374.0	486467	1681402	222669	166173
 gem_neonxh_raw	Gemini 4 Neon extra high, no time limit	6	6		-	1747.0	299368	1223682	213005	185783
-gem_best_raw	Gemini 4 Carbon high, no time limit	12	11	s0012	-	525.0	394371	1618046	206051	143016
+gem_best_raw	Gemini 4 Carbon high, no time limit	13	11	s0012	-	540.0	394371	1618046	206051	143016
