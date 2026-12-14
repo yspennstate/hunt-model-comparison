@@ -150,7 +150,7 @@ def present(cid, paths):
 
 
 def grade(cid, name, envd):
-    sh(cid, "rm -rf /tests /logs/verifier && mkdir -p /logs/verifier && cp -a /hunt/tests /tests && "
+    sh(cid, "rm -rf /tests /logs/verifier && mkdir -p /logs/verifier /tests && { [ -d /hunt/tests ] && cp -a /hunt/tests/. /tests/ || true; } && "
             "if [ -d /hunt/steps/%s/tests ]; then cp -a /hunt/steps/%s/tests/. /tests/; fi" % (q(name), q(name)))
     sh(cid, "bash /tests/test.sh >/dev/null 2>&1", envd)
     rc, out = sh(cid, "cat /logs/verifier/reward.txt 2>/dev/null || python3 -c \"import json;print(json.load(open('/logs/verifier/reward.json')).get('reward',''))\" 2>/dev/null")
