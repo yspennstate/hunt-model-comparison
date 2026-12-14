@@ -22,3 +22,6 @@ Dockerfiles and `p0000`): no `solution/`, `tests/` or answer files. Keep it that
 4. The paper (branch `paper-draft`) links only public things: no private repo, no agent name, no machine name.
 
 The switch to public is his decision. He has said the repo "will eventually go public".
+
+## Git history
+Deleting files from HEAD leaves them in every earlier commit. Publish as a fresh repository (or an orphan branch squashed to one commit) holding only the cleaned tree. Never flip this repository's visibility.
