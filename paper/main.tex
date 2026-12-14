@@ -67,26 +67,42 @@ far each one gets.
 
 \section*{Code and data availability}
 Per-step times, rewards, tokens, container CPU and memory, and host load are in the repository
-\url{https://github.com/yspennstate/hunt-model-comparison}. The memory the agents share is the Math
-Brain~\cite{mathbrain}, described in~\cite{mathbrainpaper}, built on the Brain framework~\cite{brainframework}.
+\url{https://github.com/yspennstate/hunt-model-comparison}, with the scripts that collect them and draw
+Figure~\ref{fig:progress}. The task runner is Harbor~\cite{harbor}.
 
-\section*{Acknowledgments and funding}
-The work was carried out by multiple AI agents, Claude and Codex, connected to Math
-Brain~\cite{mathbrain,mathbrainpaper} and working inside the Brain framework~\cite{brainframework}. This
-work received no external funding.
+\section*{Acknowledgements and funding}
+Harbor~\cite{harbor} is the work of its developers.
+Task construction, certification, the runs and the analysis were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex and Google Gemini, connected to Math Brain~\cite{mathbrain,mathbrainpaper} and working inside the Brain Framework~\cite{brainframework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon
+Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part
+of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs.
+It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part
+by Google Cloud through its education credits programme (credit 530550103).
 
 \section*{Declaration of competing interest}
-The author declares no competing interests.
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex
+Nexus Capital. Both entities are acknowledged in the funding statement above.
 
-\section*{Declaration of generative AI}
-The task, the runs and the analysis were carried out with the AI agents named above. Claude Code drafted
-this note. The author is responsible for its content.
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author chose the question, set the design of the comparison and directed the work. Several dozen AI
+agents took part, with separate roles: Codex agents built and solved the task's steps, other agents
+certified the task under Harbor~\cite{harbor}, Claude Code (Anthropic) ran the arms, collected the
+measurements and drafted this note, and a Codex agent audited the study. The agents are the Codex command-line agent~\cite{codexcli}, Claude Code~\cite{claudecode} and Gemini's command-line agent. The graders and the reference
+solution use exact integer and rational arithmetic; the timing and token figures are read from the
+runner's own records. The human author directed and authorized the release of this note, stands behind
+every claim and any remaining error, and assumes full and sole scholarly responsibility.
 
 \begin{thebibliography}{9}
+\bibitem{harbor} Harbor, a framework for running and evaluating agents on tasks,
+\url{https://github.com/laude-institute/harbor}.
+\bibitem{codexcli} OpenAI, Codex CLI, \url{https://github.com/openai/codex}.
+\bibitem{claudecode} Anthropic, Claude Code, \url{https://github.com/anthropics/claude-code}.
 \bibitem{mathbrain} Math Brain, \url{https://github.com/yspennstate/math-brain-public}.
 \bibitem{mathbrainpaper} Math Brain paper,
 \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
-\bibitem{brainframework} Brain framework, \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{brainframework} Brain Framework, \url{https://github.com/yspennstate/brain-framework-public}.
 \end{thebibliography}
 
 \end{document}
