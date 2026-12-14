@@ -16,7 +16,7 @@ solution scores 1.0 on every step and an empty agent 0.0 under the Harbor runner
 a container with 4 cores, 8\,GB of memory and no internet; it reaches only the agent's model server, checked at the start of every run. With a time limit, each step has its own agent limit of 24 to 480 seconds, set when the task was built and not stated in the step text; without one, the agent's limit is one day and the graders are unchanged. GPT-6.3 and GPT-6.2 run in the Codex agent~[2]
 at ultra, extra-high and high reasoning, with or without the helper agent Codex may start. Claude Opus~5.5 and
 Fable~5.2 run in Claude Code~[3] at high and maximum effort, one with a Fable advisor and one with a
-Sonnet helper. Gemini Neon and Carbon run in Gemini's command-line agent under their own driver, which retries a step when a relay timeout breaks the stream; a relay lets their containers reach only Google's model hosts. Tokens, helpers and advisors included, come from each runner's records. Four timed runs that the machine stopped at one moment, when it ran out of
+Sonnet helper. Gemini Neon and Carbon run in Gemini's command-line agent under their own driver, which retries a step when a network error breaks the stream; a relay lets their containers reach only Google's model hosts. Tokens, helpers and advisors included, come from each runner's records. Four timed runs that the machine stopped at one moment, when it ran out of
 container network addresses, are left out; their files stay in the repository.
 
 \vspace{-0.9em}\begin{center}
