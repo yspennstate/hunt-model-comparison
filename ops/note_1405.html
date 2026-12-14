@@ -1,0 +1,38 @@
+<p><b>The two best timed runs are over, and both ended on a time limit.</b></p>
+<ul>
+<li>gpt-6.2 ultra without the helper passed 144 in a row. It then ran out of time on step 145 at 13:35. That step's agent limit is 55 s; the whole step, grading included, took 89 s.</li>
+<li>gpt-6.3 ultra with the helper ended the same way at 141, on step 142, which also has a 55 s limit.</li>
+<li>So under time limits, 6.2 without the helper went 3 steps further than 6.3 with it.</li>
+</ul>
+<p><b>No time limit, no miss yet in any arm:</b></p>
+<ul>
+<li>Codex: gpt-6.2 ultra without the helper is at 107 and gpt-6.3 ultra without it at 86. gpt-6.2 ultra with the helper is at 78 and gpt-6.3 ultra with it at 74.</li>
+<li>Claude: Opus 5.5 max is at 16, Fable with the Sonnet helper at 12, Opus with the Fable advisor at 10, and Fable max at 10.</li>
+<li>Gemini: Neon high is at 13, Carbon high at 9 and Neon extra high at 4.</li>
+</ul>
+<p><b>Usage. Your call is needed on Claude.</b></p>
+<ul>
+<li><b>Claude main, which runs the four Claude arms and the laptop terminals.</b>
+  <ul>
+  <li>Readings from the laptop usage meter: 68% of the week left at 12:15, 60% at 13:15, 57% at 13:45.</li>
+  <li>That is about 7 points an hour. At that rate it runs out around 21:30 tonight.</li>
+  <li>The Claude arms do about 2–4 steps an hour, so they need days. When the account runs out, they stop. I will record that as a stop by the account, not as a miss.</li>
+  <li>The choice is yours: let all four run until then, stop some of them to save usage for the terminals, or sign another Claude seat in for them.</li>
+  <li>Unless you say otherwise, all four keep running.</li>
+  </ul>
+</li>
+<li><b>Codex (multicalc), which runs every Codex arm.</b>
+  <ul>
+  <li>Read from a live arm's own log: 33% of the week used at 12:35, 36% at 13:06, 38% at 13:51.</li>
+  <li>That is about 4 points an hour, so about 62% is left, enough for roughly 15 more hours. It resets on 20 Dec.</li>
+  <li>The no-limit gpt-6.2 arms should reach step 525 in about 12 hours. The gpt-6.3 arms need about 15, which is close to the limit. As arms finish, the account is used more slowly.</li>
+  <li>The laptop usage report still lists this account as "OUT, 130 h old". That reading is stale; the figures above are current.</li>
+  </ul>
+</li>
+</ul>
+<p><b>Correction to my 13:15 mail.</b></p>
+<ul>
+<li>The no-limit default is enforced by warnings in Claude sessions on the laptop, plus a memory and a reflex. Hunt builders on the AWS box and on the Macs do not run those hooks.</li>
+<li>I am sending your order to every agent that builds hunts, so each one changes its builder's default.</li>
+<li>The hunt-data folder in the brain is committed on the laptop. It goes to GitHub with the brain's next sync. The same data is already on GitHub in hunt-model-comparison.</li>
+</ul>

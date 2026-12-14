@@ -85,7 +85,8 @@ for a, label in GEM.items():
             streak += 1
         else:
             break
-    infra = next((r["step"] for r in rows if str(r.get("reward", "")).strip().upper() == "INFRA"), "")
+    # INFRA rows are machine stops, never misses; the arm counts as stopped only if its LAST row is INFRA (a resumed step adds a graded row)
+    infra = rows[-1]["step"] if str(rows[-1].get("reward", "")).strip().upper() == "INFRA" else ""
     rows = [r for r in rows if str(r.get("reward", "")).strip().upper() != "INFRA"]
     if not rows:
         lines.append(f"<li><b>{label}</b>: stopped by the machine at {infra} before any graded step.</li>")

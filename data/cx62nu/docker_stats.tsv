@@ -211,7 +211,6 @@
 2026-12-14T08:21:29Z	task__dfjydwv__env-main-1	0.00%	4.262MiB / 8GiB
 2026-12-14T08:21:29Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	2.72%	22.55MiB / 246.4GiB
 2026-12-14T08:21:46Z	task__dfjydwv__env-main-1	7.83%	88.73MiB / 8GiB
-
 2026-12-14T08:21:46Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	3.02%	22.9MiB / 246.4GiB
 2026-12-14T08:22:05Z	task__dfjydwv__env-main-1	103.20%	132.1MiB / 8GiB
 2026-12-14T08:22:05Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	2.57%	23.07MiB / 246.4GiB
@@ -305,7 +304,6 @@
 2026-12-14T08:36:07Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	4.56%	28.32MiB / 246.4GiB
 2026-12-14T08:36:24Z	task__dfjydwv__env-main-1	0.02%	97.34MiB / 8GiB
 2026-12-14T08:36:24Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	4.11%	28.81MiB / 246.4GiB
-
 2026-12-14T08:36:44Z	task__dfjydwv__env-main-1	0.01%	88.72MiB / 8GiB
 2026-12-14T08:36:44Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	3.15%	23.13MiB / 246.4GiB
 2026-12-14T08:37:02Z	task__dfjydwv__env-main-1	0.20%	88.97MiB / 8GiB
@@ -879,6 +877,7 @@
 2026-12-14T10:17:39Z	task__dfjydwv__env-main-1	0.18%	98.71MiB / 8GiB
 2026-12-14T10:17:39Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	2.53%	21.68MiB / 246.4GiB
 2026-12-14T10:17:58Z	task__dfjydwv__env-main-1	98.93%	142MiB / 8GiB
+
 2026-12-14T10:17:58Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	2.51%	22.05MiB / 246.4GiB
 2026-12-14T10:18:15Z	task__dfjydwv__env-main-1	6.09%	98.38MiB / 8GiB
 2026-12-14T10:18:15Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	3.17%	22.8MiB / 246.4GiB
@@ -1344,3 +1343,17 @@
 2026-12-14T11:33:01Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	2.91%	24.04MiB / 246.4GiB
 2026-12-14T11:33:19Z	task__dfjydwv__env-main-1	100.49%	122.1MiB / 8GiB
 2026-12-14T11:33:19Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	2.85%	28.59MiB / 246.4GiB
+2026-12-14T11:33:36Z	task__dfjydwv__env-main-1	7.84%	15.5MiB / 8GiB
+2026-12-14T11:33:36Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	3.23%	24.78MiB / 246.4GiB
+2026-12-14T11:33:55Z	task__dfjydwv__env-main-1	0.00%	14.48MiB / 8GiB
+2026-12-14T11:33:55Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	2.04%	23.88MiB / 246.4GiB
+2026-12-14T11:34:13Z	task__dfjydwv__env-main-1	0.00%	96.11MiB / 8GiB
+2026-12-14T11:34:13Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	3.77%	24.71MiB / 246.4GiB
+2026-12-14T11:34:30Z	task__dfjydwv__env-main-1	0.00%	97.63MiB / 8GiB
+2026-12-14T11:34:30Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	2.83%	24.71MiB / 246.4GiB
+2026-12-14T11:34:49Z	task__dfjydwv__env-main-1	102.07%	120.2MiB / 8GiB
+2026-12-14T11:34:49Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	3.55%	25.05MiB / 246.4GiB
+2026-12-14T11:35:08Z	task__dfjydwv__env-main-1	98.86%	125.6MiB / 8GiB
+2026-12-14T11:35:08Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	3.40%	29.27MiB / 246.4GiB
+2026-12-14T11:35:26Z	task__dfjydwv__env-main-1	2.50%	14.86MiB / 8GiB
+2026-12-14T11:35:26Z	task__dfjydwv__env-harbor-docker-egress-control-sidecar-1	2.44%	23.61MiB / 246.4GiB
