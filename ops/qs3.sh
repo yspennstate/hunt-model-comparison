@@ -1,0 +1,1 @@
+grep -E "launch|check|SKIP|hold" ~/m4t/queue/queue.log | tail -6 | cut -c1-170; for a in cl_canary cl_canaryf; do echo "$a $(cat ~/m4t/$a/STARTED ~/m4t/$a/DONE 2>/dev/null | tr "\n" " ")"; done; echo "nets=$(docker network ls -q | wc -l) disk=$(df -BG --output=avail / | tail -1)"

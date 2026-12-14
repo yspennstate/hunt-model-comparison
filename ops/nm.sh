@@ -1,0 +1,1 @@
+echo 26 > ~/m4t/queue/NETMAX; echo "NETMAX=$(cat ~/m4t/queue/NETMAX) nets=$(docker network ls -q | wc -l)"; grep -E "launch|hold" ~/m4t/queue/queue.log | tail -2 | cut -c1-140; R=~/m4t/review7233z; echo "revz done=$(cat $R/DONE 2>/dev/null)"

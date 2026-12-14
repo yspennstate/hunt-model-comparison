@@ -1,0 +1,1 @@
+sleep 20; tail -6 ~/m4t/queue/queue.log | grep -v "^curl\|_ok$" | cut -c1-170; echo "nets=$(docker network ls -q | wc -l) load=$(cut -d" " -f2 /proc/loadavg)"; docker network ls --format "{{.Name}}" | grep -c "^task__"
