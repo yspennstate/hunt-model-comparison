@@ -37,9 +37,7 @@ def live(r):
 
 
 def tokens(r):
-    t = float(r["in_tok"] or 0) + float(r["out_tok"] or 0)
-    if r["arm"].startswith("gem"):
-        t += float(r["cached_tok"] or 0)
+    t = float(r["in_tok"] or 0) + float(r["out_tok"] or 0)  # in includes cached input, out includes thinking, for every family
     return t / 1e6
 
 
