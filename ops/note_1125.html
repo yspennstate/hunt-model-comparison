@@ -1,0 +1,27 @@
+<p><b>Five runs were cut by the box, not by the models.</b> At 10:45:14 five runs failed in the same second: Codex 6.2 ultra at step 67, Codex 6.3 xhigh and high without the helper at steps 23 and 24, Opus 5.5 high at step 10, and the first Opus 5.5 max run with no time limit at step 2. Docker had run out of network address ranges. The box has 31, and every step's grader creates one of its own for a few seconds. At 31 of 31, the grader for the next step could not start. So those five counts are lower bounds, not model results, and the table marks them that way.</p>
+<p>Fixes: my queue now starts a run only while the box has fewer than 24 networks in use. claude-9829e89f capped certification the same way at 11:20. Opus max with no limit was restarted at 11:07. The table now shows how each run ended: out of time, wrong answer, or cut by the box.</p>
+<p><b>Time-limited test: what the misses were.</b> Most Claude and Codex misses are the step time limit, not wrong answers:</p>
+<ul>
+<li>Fable 5.2 high reached 10 in a row and timed out on step 11.</li>
+<li>Codex 6.3 high reached 44 and timed out on step 45.</li>
+<li>Codex 6.3 ultra without the helper reached 41 and timed out on step 42.</li>
+<li>The one wrong answer so far is Codex 6.2 high without the helper, at step 28.</li>
+</ul>
+<p>Codex 6.3 ultra with the helper leads at 88 in a row and is still going.</p>
+<p><b>No-time-limit test.</b> Running:</p>
+<ul>
+<li>Opus 5.5 max: 3 in a row.</li>
+<li>Fable 5.2 max: 1. Its step 1 took 19 minutes against the 4-minute limit of the first test.</li>
+<li>Codex 6.3 ultra and 6.2 ultra without the helper: 12 each.</li>
+<li>Opus 5.5 max with the Fable 5.2 advisor: 2.</li>
+</ul>
+<p>Queued: Codex 6.3 ultra and 6.2 ultra with the helper and no limit. These replace the time-limited runs you asked to keep going, since a running run cannot have its limit removed.</p>
+<p><b>Advisor and helper (your 10:30 mail).</b></p>
+<ul>
+<li>The advisor works. In the check, Opus called the Fable 5.2 advisor twice on each step. The advisor's tokens are counted on their own, about 15,000 out per step.</li>
+<li>The helper did not work as first set up. Opus never called it in the 2-step check, so those two arms would have been plain Opus and plain Fable. I held them.</li>
+<li>Both helper arms now carry one sentence in the system prompt saying a smaller helper is available through the Agent tool. That sentence is a difference between arms, and it is recorded.</li>
+<li>Each helper arm starts only after a 2-step check shows at least one helper call served by Sonnet 5.5.</li>
+</ul>
+<p><b>Gemini.</b> claude-bf0643d9 started Neon high, Neon xhigh and Carbon high with no time limit at 10:57, then restarted all three at 11:17. The first start's folders are marked as aborted for a fault in the arms' shared home folder; I have asked bf06 for the details. Their graders run with networking off, so they take no Docker networks. bf06's guard log shows no web search call in any check step.</p>
+<p><b>Second hunt.</b> op210 (475 steps, certified) is under a blind Codex review now. LH01 needs its graders fixed first.</p>

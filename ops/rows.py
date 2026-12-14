@@ -22,7 +22,7 @@ def toks(d):
     are helper agents. Returns [in, cached, out, reasoning, helper_in, helper_out, n_rollouts].
     Claude / other agents (no rollouts): fall back to usage lines in the agent logs, helper columns 0."""
     if os.path.exists(f"{d}/claude-code.txt"):
-        return toks_claude(f"{d}/claude-code.txt") + [0, 0, 1]
+        return toks_claude(f"{d}/claude-code.txt")
     ro = sorted(glob.glob(f"{d}/sessions/**/*.jsonl", recursive=True))
     if ro:
         s = [0, 0, 0, 0, 0, 0, len(ro)]
@@ -46,29 +46,42 @@ def toks(d):
 
 
 def toks_claude(f):
-    """Claude Code stream-json: one usage per API message, repeated on every content block of that message, so keep
-    the last usage seen for each message id. in = input + cache writes + cache reads (the whole prompt, as Codex
-    counts it), cached = cache reads, out = output (thinking included; Claude does not report it apart)."""
-    # The stream's per-message usage is a mid-stream snapshot (output 3-7 tokens), so it is not used. A finished turn
-    # writes a "result" event with the turn's totals; a turn cut by the time limit has none, and then each message's
-    # largest usage in the session transcript is summed instead.
-    def add(s, u):
+    """Claude Code: returns [in, cached, out, thinking, helper_in, helper_out, n_models]. in = input + cache writes +
+    cache reads (the whole prompt, as Codex counts it), cached = cache reads. The main model's tokens come from the
+    turn's "result" event; every other model in its modelUsage (the advisor, or the helper subagent) goes to the
+    helper columns. A turn cut by the time limit has no result event: then each message's largest usage in the session
+    transcripts is summed per model, and the model of the first message is the main one."""
+    def tot(u):
         cr = u.get("cache_read_input_tokens", 0) or 0
-        s[0] += (u.get("input_tokens", 0) or 0) + (u.get("cache_creation_input_tokens", 0) or 0) + cr
-        s[1] += cr
-        s[2] += u.get("output_tokens", 0) or 0
-        s[3] += (u.get("output_tokens_details") or {}).get("thinking_tokens", 0) or 0
-    s = [0, 0, 0, 0]
+        return [(u.get("input_tokens", 0) or 0) + (u.get("cache_creation_input_tokens", 0) or 0) + cr, cr,
+                u.get("output_tokens", 0) or 0, (u.get("output_tokens_details") or {}).get("thinking_tokens", 0) or 0]
+    s = [0, 0, 0, 0, 0, 0, 0]
+    models = set()
     for line in open(f, encoding="utf-8", errors="ignore"):
-        if '"type":"result"' in line:
-            try:
-                add(s, json.loads(line).get("usage") or {})
-            except Exception:
-                pass
+        if '"type":"result"' not in line:
+            continue
+        try:
+            r = json.loads(line)
+        except Exception:
+            continue
+        u = r.get("usage") or {}
+        for i, v in enumerate(tot(u)):
+            s[i] += v
+        mu = r.get("modelUsage") or {}
+        if mu:
+            out = u.get("output_tokens") or 0
+            main = max(mu, key=lambda k: (mu[k].get("outputTokens", 0) == out, mu[k].get("outputTokens", 0)))
+            for k, v in mu.items():
+                models.add(k)
+                if k != main:
+                    s[4] += (v.get("inputTokens", 0) or 0) + (v.get("cacheReadInputTokens", 0) or 0) \
+                        + (v.get("cacheCreationInputTokens", 0) or 0)
+                    s[5] += v.get("outputTokens", 0) or 0
     if s[0] or s[2]:
+        s[6] = len(models) or 1
         return s
-    best = {}
-    for sf in glob.glob(os.path.join(os.path.dirname(f), "sessions", "**", "*.jsonl"), recursive=True):
+    best, first = {}, None
+    for sf in sorted(glob.glob(os.path.join(os.path.dirname(f), "sessions", "**", "*.jsonl"), recursive=True)):
         for line in open(sf, encoding="utf-8", errors="ignore"):
             if '"usage"' not in line:
                 continue
@@ -77,10 +90,21 @@ def toks_claude(f):
             except Exception:
                 continue
             u = m.get("usage")
-            if m.get("id") and u and (u.get("output_tokens") or 0) >= (best.get(m["id"], {}).get("output_tokens") or 0):
-                best[m["id"]] = u
-    for u in best.values():
-        add(s, u)
+            if not (m.get("id") and u):
+                continue
+            first = first or m.get("model")
+            if (u.get("output_tokens") or 0) >= (best.get(m["id"], ({}, None))[0].get("output_tokens") or 0):
+                best[m["id"]] = (u, m.get("model"))
+    for u, mdl in best.values():
+        t = tot(u)
+        models.add(mdl)
+        if mdl == first:
+            for i in range(4):
+                s[i] += t[i]
+        else:
+            s[4] += t[0]
+            s[5] += t[2]
+    s[6] = len(models)
     return s
 
 

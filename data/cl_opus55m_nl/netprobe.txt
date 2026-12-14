@@ -5,8 +5,8 @@ options ndots:0
 curl: (6) Could not resolve host: chatgpt.com
 model_host=000
 model_host_FAIL
-cexample=000
-url: (6) Could not resolve host: example.com
+curl: (6) Could not resolve host: example.com
+example=000
 example_blocked_ok
 curl: (6) Could not resolve host: pypi.org
 pypi_blocked_ok

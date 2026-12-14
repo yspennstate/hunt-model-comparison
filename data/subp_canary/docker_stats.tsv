@@ -1,0 +1,6 @@
+2026-12-14T09:19:48Z	task__yh9eead__env-main-1	4.15%	33.31MiB / 8GiB
+2026-12-14T09:19:48Z	task__yh9eead__env-harbor-docker-egress-control-sidecar-1	2.66%	17.87MiB / 246.4GiB
+2026-12-14T09:20:05Z	task__yh9eead__env-main-1	0.17%	30.43MiB / 8GiB
+2026-12-14T09:20:05Z	task__yh9eead__env-harbor-docker-egress-control-sidecar-1	2.46%	17.18MiB / 246.4GiB
+2026-12-14T09:20:23Z	task__yh9eead__env-main-1	0.15%	30.66MiB / 8GiB
+2026-12-14T09:20:23Z	task__yh9eead__env-harbor-docker-egress-control-sidecar-1	2.78%	17.96MiB / 246.4GiB

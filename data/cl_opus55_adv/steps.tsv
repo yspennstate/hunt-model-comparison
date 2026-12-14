@@ -1,0 +1,4 @@
+step	reward	first_file_utc	reward_utc	step_wall_s	in_tok	cached_tok	out_tok	reasoning_tok	helper_in_tok	helper_out_tok	n_rollouts	exception	served_model
+s0001	1.0	2026-12-14T09:04:22Z	2026-12-14T09:11:26Z	454.8	414349	382712	25070	15667	52310	20177	2		claude-opus-5-5
+s0002	1.0	2026-12-14T09:08:47Z	2026-12-14T09:15:52Z	266.0	398412	373082	14580	9717	61196	11385	2		claude-opus-5-5
+s0003	pending				0	0	0	0	0	0	0		

@@ -15,6 +15,7 @@ ARMS = {"cx63u": "Codex gpt-6.3 ultra, helper on", "cx62u": "Codex gpt-6.2 ultra
         "cx63nu_nl": "Codex gpt-6.3 ultra, no helper, no time limit", "cx62nu_nl": "Codex gpt-6.2 ultra, no helper, no time limit",
         "cl_opus55_adv": "Claude Opus 5.5 max + Fable 5.2 advisor, no time limit", "cl_opus55_sub": "Claude Opus 5.5 max + Sonnet 5.5 helper, no time limit",
         "cl_fable_sub": "Claude Fable 5.2 max + Sonnet 5.5 helper, no time limit",
+        "cx63u_nl": "Codex gpt-6.3 ultra, helper allowed, no time limit", "cx62u_nl": "Codex gpt-6.2 ultra, helper allowed, no time limit",
         "gem_neonhigh": "Gemini Neon high", "gem_neonxh": "Gemini Neon extra high", "gem_best": "Gemini, best other model"}
 
 
@@ -54,7 +55,15 @@ for a, label in ARMS.items():
     live = rows[-1]["step"] if rows and rows[-1]["reward"] == "pending" else "-"
     med = st.median(walls) if walls else 0
     summ.append([a, label, len(graded), streak, miss, live, round(med, 1), int(tin), int(tcached), int(tout), int(treas)])
-    state = f"first miss at {miss}" if miss else (f"working on {live}" if live != "-" else "finished")
+    mrow = next((r for r in graded if num(r["reward"]) != 1.0), None)
+    last_exc = (rows[-1].get("exception") or "") if rows else ""
+    if mrow is not None:
+        why = "out of time" if "AgentTimeoutError" in (mrow.get("exception") or "") else "wrong answer"
+        state = f"first miss at {miss} ({why})"
+    elif live != "-" and "RuntimeError" in last_exc:
+        state = f"cut at {live} by the box (Docker ran out of networks), so {streak} is a lower bound"
+    else:
+        state = f"working on {live}" if live != "-" else "finished"
     lines.append(f"<li><b>{label}</b>: {streak} of 525 passed in a row, {state}. Median step {med:.0f} s. "
                  f"Tokens so far: {tin/1e6:.2f} M in, main thread plus its helper ({tcached/1e6:.2f} M of the main thread input was cached), {tout/1e3:.0f} k out, "
                  f"{treas/1e3:.1f} k reasoning (main thread; helper reasoning not reported by Codex).</li>")

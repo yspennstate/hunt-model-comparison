@@ -1,9 +1,9 @@
 # prints each arm's small result files between markers; pull.py on the laptop splits them into data/<arm>/
-for A in cx63u cx62u cx63h cx63nu cx63nx cx63nh cx62nu cx62nx cx62nh cl_opus55m cl_opus55h cl_fable cl_fableh cl_canary cl_canaryf cl_opus55m_nl cl_fable_nl cx63nu_nl cx62nu_nl cl_opus55_adv cl_opus55_sub cl_fable_sub cl_adv_canary cl_sub_canary cx62x_canary cx63u_canary cx63n_canary2 cx63n_canary3; do
+for A in cx63u cx62u cx63h cx63nu cx63nx cx63nh cx62nu cx62nx cx62nh cl_opus55m cl_opus55h cl_fable cl_fableh cl_canary cl_canaryf cl_opus55m_nl cl_fable_nl cx63nu_nl cx62nu_nl cl_opus55_adv cx63u_nl cx62u_nl subp_canary subp_canaryf cl_opus55_sub cl_fable_sub cl_adv_canary cl_sub_canary cx62x_canary cx63u_canary cx63n_canary2 cx63n_canary3; do
   D=~/m4t/$A; [ -d $D/out ] || continue
   python3 ~/m4t/rows.py $D >/dev/null 2>&1
   TID=$(ls -d $D/out/*/*__* 2>/dev/null | head -1 | sed 's#.*__##')
-  for f in steps.tsv netprobe.txt STARTED DONE; do
+  for f in steps.tsv netprobe.txt STARTED DONE CUT_INFRA; do
     [ -f $D/$f ] && { echo "=====FILE $A/$f"; cat $D/$f; }
   done
   if [ -f $D/docker_stats.tsv ] && [ -n "$TID" ]; then

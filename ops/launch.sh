@@ -28,6 +28,9 @@ CX=""
 case "$NH" in
   adv:*) CX="--ae CLAUDE_CODE_ENABLE_EXPERIMENTAL_ADVISOR_TOOL=1 --ak 'config={\"advisorModel\":\"${NH#adv:}\"}'" ;;
   sub:*) CX="--ae CLAUDE_CODE_SUBAGENT_MODEL=${NH#sub:} --ae CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1" ;;
+  # subp: the same helper, plus one neutral sentence telling the model it exists (in the 2-step check, Opus never
+  # spawned a helper on its own, so sub: alone ran as a plain arm).
+  subp:*) CX="--ae CLAUDE_CODE_SUBAGENT_MODEL=${NH#subp:} --ae CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 --ak 'append_system_prompt=A helper agent running a smaller model is available through the Agent tool. You may hand it parts of a step, for example a computation or a check, and use its answer.'" ;;
 esac
 cat > $D/run.sh <<EOF
 #!/bin/bash
