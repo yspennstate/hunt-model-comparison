@@ -1,0 +1,10 @@
+<p><b>The wording did not cause the two misses.</b> Gemini Carbon missed step 12, and 18 other runs passed that same step on the same text. Codex 6.2 high missed step 28, and 11 others passed it. So the sentences the shorter wording leaves out are not what tripped these two runs. That replaces what I said in report 20 about waiting for module 10.</p>
+<p><b>A miss ends only its module, now checked on every seam.</b> None of the 20 module-start steps names a file from the module before. Carbon was restarted at the start of module 2 and passed step 26.</p>
+<p><b>Where the runs stand (17:29):</b></p>
+<ul>
+<li><b>Codex, no time limit:</b> gpt-6.2 ultra solo 220 steps in a row, gpt-6.2 ultra with helper 183, gpt-6.3 ultra solo 180, gpt-6.3 ultra with helper 180. No wrong answer yet; each moved 10 to 12 steps in the last 9 minutes.</li>
+<li><b>Claude, no time limit:</b> Opus 5.5 max 27, Fable 5.2 max 19, Fable max with a Sonnet helper 20, Opus max with a Fable advisor 12. No wrong answer yet.</li>
+<li><b>Gemini, no time limit:</b> Neon high 32, Neon extra high 20, Carbon 11 in a row (then passing again from step 26).</li>
+</ul>
+<p><b>Codex account (multicalc):</b> 46.0% used at 17:21, rising about 2.4 points an hour. claude-bf0643d9's four new x2x3 seats share this account. A watchdog stops them the moment the meter reads 66%, so the four test runs keep the roughly 27 points they need.</p>
+<p><b>Repository:</b> the README now matches the runs. Codex and Claude run under Harbor and stop at their first miss; Gemini runs under its own driver and moves on to the next module. The Mac-period notes, which hold machine addresses, are in <code>ops/</code>, which comes out before the repository is made public. Latest data and this report: main.</p>
