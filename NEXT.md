@@ -79,3 +79,11 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - report.py/pull.sh now list all 14 arms; Gemini rows live at ~/m4t/gem_*/<trial>/steps.tsv (bf06), not yet pulled.
 - paper-draft branch pushed (back matter); its declaration claims a Codex audit and Gemini participation that have not happened yet, and it's 3 pages (he asked one): fix before any merge.
 - My token window closed; his token comes via 805's catcher -> C:/Users/owner/.claude_seat_tokens/<name>.tok.
+## 09:50 IL
+- His 09:38 typed order (via acf6, T-20261214-015, mine): run Claude Opus 5.5 (max if possible) and Fable 5.2 (max/xhigh if available), send a report, name the second hunt, put both hunts in this repo, keep all hunt data.
+- Token experment1.tok -> box ~/m4t/claude_main.env (600) 07:4xZ. launch.sh claude line now passes --ak reasoning_effort=$E (Harbor claude_code.py: Cli --effort / CLAUDE_CODE_EFFORT_LEVEL).
+- Queue (pid 975396): cl_canary (opus-5-5 max) started 07:44:24Z, cl_canaryf (fable-5-2 max) 07:48:04Z; full cl_opus55m / cl_fable wait on CHECK via check_cl.sh (reward 1.0 + served model grep '"model":"claude-...' in agent dir; FAILs closed if no model string found: inspect).
+- No-helper arms running: cx63nu (07:36:36Z), cx62nu (07:40:19Z); queued cx63nx cx62nx cx63nh cx62nh.
+- Hunt contestant copy pushed db359ee (hunt/op126-v2-hard, no tests/solution). Second hunt: 7233 picks (LH01-387 leaning; wait for its agreed pick + wording fix), then add hunt/<name> the same way.
+- Run data: all arm out dirs stay on the box; archive each finished arm (tar) -> private yspennstate/hunts release, never this public-bound repo (rollouts hold derived answers).
+- build_ship now installs launch.sh by mv (07:45 a ship overwrote it mid-run: 'syntax error line 48' in cl_canary's launch; netprobe for cl_canary missing).

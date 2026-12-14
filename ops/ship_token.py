@@ -2,12 +2,12 @@
 The token is never printed. The temporary ship script is removed on both ends. Writes nothing into the repo."""
 import base64, os, subprocess, sys, tempfile
 
-TOK = os.path.expanduser("~/.config/claude_main_token/token.txt")
+TOK = "C:/Users/owner/.claude_seat_tokens/experment1.tok"
 ROUTE = "C:/Users/owner/math_projects/codex_swarm_5705/aws_route.py"
 t = open(TOK, encoding="utf-8").read().strip()
 if not t.startswith("sk-ant-") or len(t) < 40:
     print("FAILED token file does not look like a setup-token (prefix/length)"); sys.exit(2)
-env = f"CLAUDE_CODE_OAUTH_TOKEN={t}\nCLAUDE_FORCE_OAUTH=1\nCLAUDE_CODE_EFFORT_LEVEL=high\n"
+env = f"CLAUDE_CODE_OAUTH_TOKEN={t}\nCLAUDE_FORCE_OAUTH=1\n"
 b = base64.b64encode(env.encode()).decode()
 body = ("# swarm-conn-checked: no-brain model-comparison test arm (his 05:59 order); not a seat\n"
         "umask 077; mkdir -p ~/m4t\n"

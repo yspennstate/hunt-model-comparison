@@ -27,7 +27,7 @@ cat > $D/run.sh <<EOF
 cd $D
 echo "start \$(date -u +%FT%TZ)" > $D/STARTED
 set -a; . ~/m4t/claude_main.env; set +a
-env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN ~/.local/bin/harbor run -p $D/task -a claude-code -m anthropic/$M --ak version=2.1.346 -e docker -n 1 -o $D/out > $D/harbor.log 2>&1
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN ~/.local/bin/harbor run -p $D/task -a claude-code -m anthropic/$M --ak version=2.1.346 --ak reasoning_effort=$E -e docker -n 1 -o $D/out > $D/harbor.log 2>&1
 echo "rc=\$? \$(date -u +%FT%TZ)" > $D/DONE
 EOF
 fi
