@@ -1,0 +1,4 @@
+front	step	reward_real	changed_empty	reward_empty	changed_off	reward_off	secs
+f01	s001-f01-rc4-20261204-h06-fault-quorum-0215-block-001	1.0	no_history	-	no_history	-	1
+f01	s002-f01-rc4-20261204-h06-fault-quorum-0215-block-002	1.0	yes	0.0	yes	0.0	4
+f01	s003-f01-rc4-20261204-h06-fault-quorum-0215-block-003	1.0	yes	0.0	yes	0.0	5
