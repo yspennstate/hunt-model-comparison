@@ -12,7 +12,7 @@ Prints verdicts only: step, real reward, changed_empty, reward_empty, changed_of
 
 usage: zh.py <task_dir> --image IMG [--fronts f01,f02] [--max-steps N] [--out results.tsv]
 """
-import argparse, os, re, subprocess, sys, time, tomllib
+import argparse, json, os, re, subprocess, sys, time
 
 ap = argparse.ArgumentParser()
 ap.add_argument("task")
@@ -22,7 +22,14 @@ ap.add_argument("--max-steps", type=int, default=0)
 ap.add_argument("--out", default="zh_results.tsv")
 a = ap.parse_args()
 task = os.path.abspath(a.task)
-cfg = tomllib.load(open(os.path.join(task, "task.toml"), "rb"))
+try:
+    import tomllib
+    cfg = tomllib.load(open(os.path.join(task, "task.toml"), "rb"))
+except ImportError:  # the box's python3 is older than 3.11: read the toml inside the (python 3.12) image, network cut
+    cfg = json.loads(subprocess.run(
+        ["docker", "run", "--rm", "--network", "none", "-v", task + ":/t:ro", a.image, "python3", "-c",
+         "import tomllib,json;print(json.dumps(tomllib.load(open('/t/task.toml','rb'))))"],
+        capture_output=True, text=True, check=True).stdout)
 steps = cfg["steps"]
 
 
