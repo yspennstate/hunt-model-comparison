@@ -13,7 +13,8 @@ import matplotlib.pyplot as plt
 
 data = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__))
-rows = list(csv.DictReader(open(os.path.join(data, "summary.tsv"), encoding="utf-8"), delimiter="\t"))
+SNAP = os.environ.get("HMC_SNAPSHOT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "summary_1430.tsv"))  # frozen 14:30 IL snapshot (study commit e9c140a)
+rows = list(csv.DictReader(open(SNAP, encoding="utf-8"), delimiter="\t"))
 rows = [r for r in rows if "canary" not in r["arm"] and not os.path.exists(os.path.join(data, r["arm"], "CUT_INFRA"))]
 
 FAM = {"Codex": "#257de0", "Claude": "#f47230", "Gemini": "#00b894"}  # categorical slots 1-3, fixed order
