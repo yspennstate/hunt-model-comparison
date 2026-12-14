@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 data = sys.argv[1]
-here = os.path.dirname(os.path.abspath(__file__))
+here = os.environ.get("HMC_OUT") or os.path.dirname(os.path.abspath(__file__))
 SNAP = os.environ.get("HMC_SNAPSHOT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "summary_1430.tsv"))  # frozen 14:30 IL snapshot (study commit e9c140a)
 rows = list(csv.DictReader(open(SNAP, encoding="utf-8"), delimiter="\t"))
 rows = [r for r in rows if "canary" not in r["arm"] and not os.path.exists(os.path.join(data, r["arm"], "CUT_INFRA"))]
