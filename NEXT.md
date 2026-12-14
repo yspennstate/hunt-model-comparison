@@ -22,3 +22,18 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - FULL cx63u launched ~08:10 IL (bg task bt45k8ttq, out ops/launch_cx63u.out): read netprobe + EFFORT_CHECK lines. Containers are task__<trial>__env*main.
 - Gemini AWS port handed to bf06 (msg 08:12, wants ETA, rows to ~/m4t/gem/steps.tsv).
 - Tell 9829 the cx63u trial id. Then launch cx62x (gpt-6.2-astra xhigh). Report 2 due 08:25.
+## 08:2x IL (clock read above this line in the session)
+- FULL cx63u RUNNING on AWS: trial 7Pbk9tB, job started ~06:15Z, s0001-s0003 = 1.0 (79 s, 72 s step time), s0004 pending at 06:19Z.
+- Netprobe inside task__7pbk9tb__env-main-1: chatgpt.com 200, example/pypi/github blocked. Saved ~/m4t/cx63u/netprobe.txt; laptop ops/netprobe_cx63u.out.
+- Effort in logs: 16x reasoning_effort ultra, 12x effort ultra, 4x reasoning_effort xhigh (the xhigh ones are not yet explained; check which files).
+- Docker networks 21 of 22 cap -> cx62x cannot launch until a cert slot frees. Disk 15 GB free (94%).
+- Repo pushed: AUDIT.md + ops scripts (secret scan clean; launch.sh now reads the Claude token from ~/m4t/claude_main.env, no value in git).
+- bf06 owns the Gemini arm on AWS (installing agy in /home/hunt/agyarm).
+- Probe: ops/netprobe.sh <arm> (rows + stats + nets + disk).
+## 08:26 IL
+- Report 2 sent 08:25, id 1a27338fb72e5124. Tadpole now 300/300 for today -> report 3 (~08:55) goes by main fallback automatically.
+- cx63u: 6/6 graded, s0007 live at 06:22Z. Main thread ultra; Codex spawns a helper at xhigh each step (SubAgentActivity /root/direct_check) -> disclose in paper.
+- Steps tree byte-identical to certified (diff -rq empty). Disk per arm ~210 MB. Box nets 25 (others' cert runs), disk 12 GB free.
+- launch.sh now refuses a live arm (STARTED without DONE, or a live harbor run on it). ship_launch.sh deleted; build a fresh one per launch.
+- Claude arm: claude_main.env on box must hold CLAUDE_CODE_OAUTH_TOKEN=... and CLAUDE_FORCE_OAUTH=1 (chmod 600). Waiting on his setup-token.
+- Open: first-miss rule (write before first miss: restart at next module boundary as a separately labelled trial); add loadavg to sampler; check auth.json copy vs mount before overlapping two codex arms on multicalc76.

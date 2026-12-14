@@ -3,6 +3,8 @@ set -u
 A=$1; AG=$2; M=$3; E=$4; D=~/m4t/$A
 cd $D || exit 9
 nets=$(docker network ls -q | wc -l); echo "nets_before=$nets"; [ $nets -ge 22 ] && { echo REFUSE_NETS; exit 8; }
+if [ -f $D/STARTED ] && [ ! -f $D/DONE ]; then echo "REFUSE: $D is live (STARTED, no DONE); not wiping it"; exit 4; fi
+if pgrep -f "harbor run -p $D/task" >/dev/null; then echo "REFUSE: a harbor run on $D/task is alive"; exit 4; fi
 rm -rf $D/out $D/DONE $D/STARTED $D/docker_stats.tsv $D/netprobe.txt; mkdir -p $D/out
 if [ "$AG" = codex ]; then
 cat > $D/run.sh <<EOF
