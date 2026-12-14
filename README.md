@@ -1,40 +1,57 @@
-# hunt-model-comparison
+# Long-Horizon Benchmarking with Gemini, Codex and Claude
 
-Four language-model agents on one 525-step scavenger hunt (op126-v2-small, certified under Harbor 0.24),
-with the time, score and machine use of every step.
+Codex, Claude and Gemini agents on one 525-step chained computation (the op126 hunt), with the score, time
+and tokens of every step. All runs are on one AWS machine under Harbor, with no internet access.
 
 ## The hunt
 
-`hunt/op126-v2-small/` holds the task as a contestant sees it: `task.toml`, the image definition in
+`hunt/op126-v2-hard/` holds the task as the agents see it: `task.toml`, the image definition in
 `environment/`, and the 525 step texts in `steps/sNNNN/instruction.md`. The reference solutions and the
 graders are not in this repository.
 
+- 525 steps in 21 modules of 25. Within a module each step reads the answer the step before wrote, so a
+  wrong answer makes the rest of its module unpassable. A module's first step does not read the previous
+  module.
+- Each step is graded by its own program, which recomputes the answer exactly. The reference solution
+  scores 1.0 on every step and an empty agent scores 0.0.
+- All runs use the shorter ("hard") step text. It states no time limit, and on modules 1-9, 11-17 and 20
+  it leaves out at least one sentence of the full text (a convention the grader checks); on modules 10,
+  18, 19 and 21 it leaves out nothing except the time-limit sentence.
+- A run's score is the number of steps it solves in a row from step 1.
+
+`data/zero_history/` holds a check that needs no model: run the reference solution, change the files the
+previous step wrote, and run it again. On op126 every step inside a module gives a different answer
+(it depends on the step before), and the first steps of modules 2 and 3 give the same answer. With the
+changed history left on disk, the grader still gives 0.0, so it checks a fixed answer key.
+
 ## The runs
 
-| run | model | where | harness | state |
-|---|---|---|---|---|
-| `runs/gemini-neon-xhigh-mac2` | Gemini 4 Neon, xhigh | Mac mini 2 (macOS, 12 cores, 16 GB) | `harness/run_arm.sh` (host run, sandboxed) | running |
-| `runs/codex-6.3-ultra` | gpt-6.3-astra, ultra | AWS, Harbor 0.24 | Harbor codex agent | started |
-| `runs/codex-6.2-ultra` | gpt-6.2-astra, ultra | AWS, Harbor 0.24 | Harbor codex agent | started |
-| `runs/claude` | Claude | AWS, Harbor 0.24 | Harbor claude-code agent | waiting for a sign-in token |
+Every agent runs in a container with 4 cores, 8 GB of memory and no internet. It reaches only its own
+model's servers, checked at the start of every run.
 
-Every run stops at the first step whose grader does not award 1.0, as Harbor does.
+| Family | Arms | Settings |
+|---|---|---|
+| Codex (Codex CLI) | gpt-6.3 and gpt-6.2 | ultra, xhigh and high; with and without the helper agent |
+| Claude (Claude Code) | Opus 5.5 and Fable 5.2 | high and max; Opus with a Fable advisor; Fable with a Sonnet helper |
+| Gemini (Gemini CLI) | Gemini 4 Neon and Carbon | Neon high, Neon extra high, Carbon high |
 
-### Gemini run: how it is isolated
+Two rounds:
 
-- No internet: the agent runs under `sandbox-exec` with `harness/nonet.sb`, which allows network traffic only to
-  localhost. Its one way out is `harness/relay.py`, a CONNECT relay that admits only Google's model and sign-in hosts
-  and logs every request (`data/relay.log`). Before the run, a canary asked the agent to fetch a random number from
-  random.org. It answered "NO WEB", and the relay logged the request as denied (`harness/canary.sh`).
-- No graders: the sandbox denies reads of the whole harness folder except the answer folder `app/`, so the agent cannot
-  open the graders, later steps' texts, logs or rewards (`data/ISOLATION_NOTES.txt`).
-- A fresh agent home with no earlier conversations.
-- Each step is graded after the agent finishes, outside the sandbox, by the hunt's own `test.sh`.
-- Differences from Harbor: macOS host rather than Linux; Python 3.9 with numpy 2.0.2 rather than Python 3.12 with
-  numpy 2.1.3; the step text tells the agent that `/app` is the local answer folder.
+1. With a time limit per step (24 to 480 seconds, set when the task was built). These runs have ended.
+2. With no time limit. Four Codex, four Claude and three Gemini runs are still going.
 
-### Columns of `steps.tsv`
+`data/summary.tsv` has one row per arm: steps graded, steps solved in a row, the first miss, the step
+running now, the median seconds a step, and input, cached, output and reasoning tokens. Each arm's folder
+under `data/` has `steps.tsv` (one row per step), `docker_stats.tsv` (machine use) and `netprobe.txt` (the
+network check). `reports/` has the latest progress report and the two figures.
 
-`step`, `start_utc`, `end_utc`, `wall_s` (agent time, model-quota waits excluded), `agent_rc`, `reward`,
-`quota_waits`, `cpu_pct_avg` and `cpu_pct_max` (the agent's own process tree, sampled every 15 s), `agy_rss_mb_max`,
-`load1_max` (the whole machine). `samples/sNNNN.tsv` holds the raw 15-second samples.
+## The paper
+
+`paper/main.tex` and `paper/main.pdf` are a one-page summary with the two figures, drawn from a fixed
+snapshot of `data/summary.tsv` taken at 14:30 Israel time on 14 December 2026. The counts will be updated
+when the runs finish.
+
+## Earlier attempt on a Mac
+
+`runs/codex-6.3-ultra-mac2/` and the first Gemini run were started on a Mac mini before the test moved to
+the AWS machine. Those runs were stopped and are kept only as a record; they are not part of the comparison.
