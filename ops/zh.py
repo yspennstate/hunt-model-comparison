@@ -22,6 +22,7 @@ ap.add_argument("--max-steps", type=int, default=0)
 ap.add_argument("--out", default="zh_results.tsv")
 ap.add_argument("--min-free-gb", type=float, default=8.0)
 ap.add_argument("--stop-file", default="")
+ap.add_argument("--modes", default="same,empty,off")  # offw: a digit changed in every file the previous step wrote
 a = ap.parse_args()
 task = os.path.abspath(a.task)
 try:
@@ -95,6 +96,29 @@ elif mode == "off":
         print("ok")
     else:
         print("nodigit")
+elif mode == "written":
+    # files under snapshot B (state after the previous step) that are new or differ from snapshot A (state before it)
+    A, B = paths
+    for root, _, files in os.walk(B):
+        for fn in files:
+            fb = os.path.join(root, fn)
+            rel = os.path.relpath(fb, B)
+            fa = os.path.join(A, rel)
+            if not os.path.isfile(fa) or open(fa, "rb").read() != open(fb, "rb").read():
+                print("/app/" + rel)
+elif mode == "offall":
+    n = 0
+    for p in paths:
+        try:
+            t = open(p, encoding="utf-8").read()
+        except Exception:
+            continue
+        m = re.search(r"\d", t)
+        if m:
+            t = t[:m.start()] + str((int(m.group()) + 1) % 10) + t[m.end():]
+            open(p, "w", encoding="utf-8").write(t)
+            n += 1
+    print(n)
 '''
 
 
@@ -138,7 +162,7 @@ def restore(cid, k):
 
 
 outf = open(a.out, "a")
-MODES = ("same", "empty", "off")
+MODES = tuple(a.modes.split(","))
 HDR = "front\tstep\treward_real\t" + "\t".join("%s_%s" % (c, m) for m in MODES for c in ("changed", "rc", "reward")) + "\tsecs"
 print(HDR, flush=True)
 if os.path.getsize(a.out) == 0 if os.path.exists(a.out) else True:
@@ -177,7 +201,7 @@ for f in fronts:
             restore(cid, i - 1)
             src = solve(cid, name, envd)
             _, hr = sh(cid, "python3 /zh/h.py hash " + " ".join(q(p) for p in new_art))
-            sh(cid, "rm -rf /snap/%d && cp -a /app /snap/%d && rm -rf /snap/%d" % (i, i, i - 2) if i >= 2 else "rm -rf /snap/%d && cp -a /app /snap/%d" % (i, i))
+            sh(cid, "rm -rf /snap/%d && cp -a /app /snap/%d && rm -rf /snap/%d" % (i, i, i - 3) if i >= 3 else "rm -rf /snap/%d && cp -a /app /snap/%d" % (i, i))
             rr = grade(cid, name, envd)
             # determinism control: the same real solve again must give the same answer, or every variant looks dependent
             restore(cid, i - 1)
@@ -187,17 +211,29 @@ for f in fronts:
             # files every step rewrites (a ledger): in both lists. After a variant they come from the REAL run of step k,
             # so the grader sees real history plus the variant's own new answer, nothing else changed.
             shared = [p for p in art if p in prev_art]
+            wrote = []
+            if i >= 2:
+                _, wl = sh(cid, "python3 /zh/h.py written /snap/%d /snap/%d" % (i - 2, i - 1))
+                wrote = [p for p in wl.splitlines() if p.strip()]
             for mode in MODES:
-                if not hist:
+                if mode == "offw":
+                    if not wrote:
+                        row += ["no_history", "-", "-"]
+                        continue
+                elif not hist:
                     row += ["no_history", "-", "-"]
                     continue
                 restore(cid, i - 1)
                 sh(cid, "rm -rf /zh/keep && mkdir -p /zh/keep && for p in %s; do [ -f \"$p\" ] && mkdir -p /zh/keep$(dirname \"$p\") && cp -a \"$p\" /zh/keep\"$p\"; done"
-                   % " ".join(q(p) for p in hist))
+                   % " ".join(q(p) for p in (wrote if mode == "offw" else hist)))
+                nw = ""
                 if mode == "same":
                     pass  # positive control: the same path with history untouched must give NO / 1.0
                 elif mode == "empty":
                     sh(cid, "python3 /zh/h.py empty " + " ".join(q(p) for p in hist))
+                elif mode == "offw":
+                    _, npert = sh(cid, "python3 /zh/h.py offall " + " ".join(q(p) for p in wrote))
+                    nw = "/w%d/p%s" % (len(wrote), npert)
                 else:
                     ans = [p for p in hist if re.search(r"answer\d*\.json$", p)]
                     tgt = sorted(ans, key=lambda p: int(re.search(r"(\d+)\.json$", p).group(1)) if re.search(r"(\d+)\.json$", p) else -1)[-1:] or hist[-1:]
@@ -207,10 +243,10 @@ for f in fronts:
                 _, hv = sh(cid, "python3 /zh/h.py hash " + " ".join(q(p) for p in new_art))
                 sh(cid, "cp -a /zh/keep/. / 2>/dev/null")
                 for p in shared:
-                    src = "/snap/%d%s" % (i, p)
+                    src = "/snap/%d%s" % (i, p[4:] if p.startswith("/app/") else p)  # /snap/k mirrors /app
                     sh(cid, "[ -f %s ] && cp -a %s %s" % (q(src), q(src), q(p)))
                 rv = grade(cid, name, envd)
-                row += [("yes" if hv != hr else "NO") if vpres == "ok" else "missing", str(vrc), rv]
+                row += [("yes" if hv != hr else "NO") if vpres == "ok" else "missing", str(vrc) + nw, rv]
             row.append(str(int(time.time() - t0)))
             line = "\t".join(row)
             print(line, flush=True)
