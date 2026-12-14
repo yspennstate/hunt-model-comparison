@@ -56,3 +56,9 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - Box at 06:40Z: load 46, nets 28, mem avail 78 GB.
 ## 08:44 IL
 - report generator ops/report.py (pull.py first); writes data/summary.tsv. Cross-check: 9829 counted 2.14 M total tokens through s0013; mine 2.40 M input through s0016.
+## 08:47 IL
+- cx62x_canary (6.2 ultra) done 06:44Z, s0001 = 1.0. cx62u waiter stays alive in gate(); when it fires, launch.sh refuses (cx62u live). Harmless.
+- cx63h (gpt-6.3-astra HIGH) waiter started ~06:48Z: ~/m4t/cx63h/wait_launch.sh, launches at nets<22 and disk>=10G; STOP_WAIT stops it. Steps diff vs cx63u = 0.
+- auth.json host sha bf9addb7690c unchanged through 3 concurrent arms.
+- 9829 holds cert at 8 so arms fit. Told it the nets: 6 total once cx63h runs.
+- Open asks: his setup-token (Claude), Gemini sign-in (bf06). Report 3 ~08:55: python ops/pull.py; python ops/report.py ops/report_0855.html note.html; tadpole_owner_mail.py (main Gmail fallback).
