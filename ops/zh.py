@@ -216,7 +216,7 @@ for f in fronts:
                 _, wl = sh(cid, "python3 /zh/h.py written /snap/%d /snap/%d" % (i - 2, i - 1))
                 wrote = [p for p in wl.splitlines() if p.strip()]
             for mode in MODES:
-                if mode in ("offw", "offwk"):
+                if mode in ("offw", "offwk", "emptyw"):
                     if not wrote:
                         row += ["no_history", "-", "-"]
                         continue
@@ -225,13 +225,13 @@ for f in fronts:
                     continue
                 restore(cid, i - 1)
                 sh(cid, "rm -rf /zh/keep && mkdir -p /zh/keep && for p in %s; do [ -f \"$p\" ] && mkdir -p /zh/keep$(dirname \"$p\") && cp -a \"$p\" /zh/keep\"$p\"; done"
-                   % " ".join(q(p) for p in (wrote if mode in ("offw", "offwk") else hist)))
+                   % " ".join(q(p) for p in (wrote if mode in ("offw", "offwk", "emptyw") else hist)))
                 nw = ""
                 if mode == "same":
                     pass  # positive control: the same path with history untouched must give NO / 1.0
                 elif mode == "empty":
                     sh(cid, "python3 /zh/h.py empty " + " ".join(q(p) for p in hist))
-                elif mode in ("offw", "offwk"):
+                elif mode in ("offw", "offwk", "emptyw"):
                     _, npert = sh(cid, "python3 /zh/h.py offall " + " ".join(q(p) for p in wrote))
                     nw = "/w%d/p%s" % (len(wrote), npert)
                 else:
