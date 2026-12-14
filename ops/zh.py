@@ -231,7 +231,10 @@ for f in fronts:
                     pass  # positive control: the same path with history untouched must give NO / 1.0
                 elif mode == "empty":
                     sh(cid, "python3 /zh/h.py empty " + " ".join(q(p) for p in hist))
-                elif mode in ("offw", "offwk", "emptyw"):
+                elif mode == "emptyw":  # every file the previous step wrote is emptied
+                    sh(cid, "python3 /zh/h.py empty " + " ".join(q(p) for p in wrote))
+                    nw = "/w%d/emptied" % len(wrote)
+                elif mode in ("offw", "offwk"):
                     _, npert = sh(cid, "python3 /zh/h.py offall " + " ".join(q(p) for p in wrote))
                     nw = "/w%d/p%s" % (len(wrote), npert)
                 else:
