@@ -2,3 +2,5 @@
 2026-12-14T11:29:05Z v3 exited; run.log last: 2026-12-14T11:29:04Z end
 2026-12-14T11:29:05Z starting v5 at step 5
 2026-12-14T11:35:19Z swap start, v3 pid 561089
+2026-12-14T12:02:49Z v3 exited; run.log last: 2026-12-14T12:02:44Z end
+2026-12-14T12:02:49Z starting v5 at step 6
