@@ -50,6 +50,11 @@ running now, the median seconds a step, input, cached, output and reasoning toke
 under `data/` has `steps.tsv` (one row per step), `docker_stats.tsv` (machine use) and `netprobe.txt` (the
 network check). `reports/` has the latest progress report and the two figures.
 
+Tokens: `in_tok` counts every input token sent to the model, including the part served from the provider's prompt
+cache; `cached_tok` is that cached part (already inside `in_tok`, not added to it). For Codex arms with the
+helper, `in_tok` and `out_tok` include the helper's tokens; `cached_tok` and `reasoning_tok` cover the main agent
+only, since Codex does not report them for the helper.
+
 ## The paper
 
 `paper/main.tex` and `paper/main.pdf` are a one-page summary with the two figures, drawn from a fixed
