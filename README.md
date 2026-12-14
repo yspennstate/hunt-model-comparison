@@ -1,7 +1,8 @@
 # Long-Horizon Benchmarking with Gemini, Codex and Claude
 
 Codex, Claude and Gemini agents on one 525-step chained computation (the op126 hunt), with the score, time
-and tokens of every step. All runs are on one AWS machine under Harbor, with no internet access.
+and tokens of every step. All runs are on one AWS machine with no internet access: Codex and Claude under
+Harbor, Gemini under its own driver.
 
 ## The hunt
 
@@ -11,23 +12,27 @@ graders are not in this repository.
 
 - 525 steps in 21 modules of 25. Within a module each step reads the answer the step before wrote, so a
   wrong answer makes the rest of its module unpassable. A module's first step does not read the previous
-  module.
+  module (none of the 20 module-start step texts names an earlier module's folder).
 - Each step is graded by its own program, which recomputes the answer exactly. The reference solution
   scores 1.0 on every step and an empty agent scores 0.0.
 - All runs use the shorter ("hard") step text. It states no time limit, and on modules 1-9, 11-17 and 20
-  it leaves out at least one sentence of the full text (a convention the grader checks); on modules 10,
-  18, 19 and 21 it leaves out nothing except the time-limit sentence.
-- A run's score is the number of steps it solves in a row from step 1.
+  it leaves out at least one other sentence of the full text on every step; on modules 10, 18, 19 and 21
+  it leaves out only the time-limit sentence.
+- A run's score is the number of steps it solves in a row from step 1. A Harbor run (Codex, Claude) stops
+  at its first miss. The Gemini driver goes on to the next module after a miss; those later passes are
+  reported separately and are not part of the score.
 
 `data/zero_history/` holds a check that needs no model: run the reference solution, change the files the
 previous step wrote, and run it again. On op126 every step inside a module gives a different answer
 (it depends on the step before), and the first steps of modules 2 and 3 give the same answer. With the
-changed history left on disk, the grader still gives 0.0, so it checks a fixed answer key.
+changed history left on disk, the grader still gives 0.0 (checked on steps 2 to 6), so it does not
+recompute from the history the agent leaves behind.
 
 ## The runs
 
-Every agent runs in a container with 4 cores, 8 GB of memory and no internet. It reaches only its own
-model's servers, checked at the start of every run.
+Each Codex and Claude agent runs in a Harbor container with 4 cores, 8 GB of memory and no internet; it
+reaches only its own model's servers, checked at the start of every run. The Gemini agents run in a
+container built from the same image, reaching only Google's model servers through a relay.
 
 | Family | Arms | Settings |
 |---|---|---|
