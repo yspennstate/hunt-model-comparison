@@ -1,0 +1,10 @@
+search ec2.internal
+nameserver 127.0.0.11
+options ndots:0
+104.18.32.47    chatgpt.com
+model_host=200
+curl: (6) Could not resolve host: example.com
+example=000
+example_blocked_ok
+curl: (6) Could not resolve host: pypi.org
+pypi_blocked_ok

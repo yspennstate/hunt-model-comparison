@@ -8,7 +8,9 @@ ARMS = {"cx63u": "Codex gpt-6.3 ultra, helper on", "cx62u": "Codex gpt-6.2 ultra
         "cx63nu": "Codex gpt-6.3 ultra, no helper", "cx63nx": "Codex gpt-6.3 xhigh, no helper",
         "cx63nh": "Codex gpt-6.3 high, no helper", "cx62nu": "Codex gpt-6.2 ultra, no helper",
         "cx62nx": "Codex gpt-6.2 xhigh, no helper", "cx62nh": "Codex gpt-6.2 high, no helper",
-        "cl_fable": "Claude Fable (main account)", "cl_opus55h": "Claude Opus 5.5 high (main account)",
+        "cl_opus55m": "Claude Opus 5.5 max", "cl_opus55h": "Claude Opus 5.5 high",
+        "cl_fable": "Claude Fable 5.2 max", "cl_fableh": "Claude Fable 5.2 high",
+        "cl_canary": "Claude Opus 5.5 max, 2-step canary", "cl_canaryf": "Claude Fable 5.2 max, 2-step canary",
         "gem_neonhigh": "Gemini Neon high", "gem_neonxh": "Gemini Neon extra high", "gem_best": "Gemini, best other model"}
 
 

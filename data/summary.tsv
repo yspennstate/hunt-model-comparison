@@ -1,3 +1,12 @@
 arm	label	graded	consecutive_passed	first_miss	live_step	median_step_s	in_tok	cached_tok	out_tok	reasoning_tok
-cx63u	Codex gpt-6.3 ultra	21	21		s0022	90.0	3431789	1728000	81859	9128
-cx62u	Codex gpt-6.2 ultra	11	11		s0012	105.0	2611554	1079680	46390	3657
+cx63u	Codex gpt-6.3 ultra, helper on	52	52		s0053	123.0	12511694	6020864	261139	28221
+cx62u	Codex gpt-6.2 ultra, helper on	47	47		s0048	107.0	20363331	7025792	359157	26771
+cx63h	Codex gpt-6.3 high, helper on	39	39		s0040	104.0	3764148	3388800	93668	13487
+cx63nu	Codex gpt-6.3 ultra, no helper	14	14		s0015	111.0	1144334	1024256	39118	7946
+cx63nx	Codex gpt-6.3 xhigh, no helper	8	8		s0009	88.6	408707	342272	18071	2833
+cx63nh	Codex gpt-6.3 high, no helper	5	5		s0006	78.0	183695	159232	8092	424
+cx62nu	Codex gpt-6.2 ultra, no helper	14	14		s0015	88.5	1298947	1089024	27240	5507
+cx62nx	Codex gpt-6.2 xhigh, no helper	8	8		s0009	81.5	366420	302336	12908	1892
+cl_opus55m	Claude Opus 5.5 max	0	0		s0001	0	0	0	0	0
+cl_canary	Claude Opus 5.5 max, 2-step canary	2	1	s0002	-	236.9	0	0	0	0
+cl_canaryf	Claude Fable 5.2 max, 2-step canary	2	1	s0002	-	265.6	0	0	0	0
