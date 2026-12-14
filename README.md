@@ -55,8 +55,8 @@ cache; `cached_tok` is that cached part (already inside `in_tok`, not added to i
 helper, `in_tok` and `out_tok` include the helper's tokens; `cached_tok` and `reasoning_tok` cover the main agent
 only, since Codex does not report them for the helper. Claude and Gemini rows give the counts their own
 clients report, put on the same footing: for Gemini, whose client counts input without cache reads and
-`in_tok` adds the cache reads (its output already includes thinking). Gemini token rows so far cover only
-the first 3 to 8 steps of each run, so Gemini token totals are partial.
+`in_tok` adds the cache reads (its output already includes thinking).
+Gemini token rows count every try of a step, failed tries included.
 
 ## The paper
 
