@@ -1,0 +1,2 @@
+for a in cx62nu_nl cx63nu_nl cx62u_nl cx63u_nl; do f=$(ls -t ~/m4t/$a/jobs/*/*/steps.tsv ~/m4t/$a/*steps*.tsv 2>/dev/null | head -1); j=$(ls -td ~/m4t/$a/jobs/*/ 2>/dev/null | head -1); n=$(ls -d $j*/ 2>/dev/null | wc -l); echo "$a trials $n newest $(ls -t $j 2>/dev/null | head -1) mtime $(date -u -r $j/$(ls -t $j | head -1) +%H:%MZ 2>/dev/null)"; done
+ls -ld ~/m4t/review7233z 2>/dev/null | awk '{print $3,$6,$7,$8,$9}'

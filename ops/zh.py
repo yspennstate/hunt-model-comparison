@@ -119,6 +119,19 @@ elif mode == "offall":
             open(p, "w", encoding="utf-8").write(t)
             n += 1
     print(n)
+elif mode == "offdig":
+    # every digit of every file is changed (d -> d+1 mod 10), so no value read from these files survives
+    n = 0
+    for p in paths:
+        try:
+            t = open(p, encoding="utf-8").read()
+        except Exception:
+            continue
+        u = re.sub(r"\d", lambda m: str((int(m.group()) + 1) % 10), t)
+        if u != t:
+            open(p, "w", encoding="utf-8").write(u)
+            n += 1
+    print(n)
 '''
 
 
@@ -216,7 +229,7 @@ for f in fronts:
                 _, wl = sh(cid, "python3 /zh/h.py written /snap/%d /snap/%d" % (i - 2, i - 1))
                 wrote = [p for p in wl.splitlines() if p.strip()]
             for mode in MODES:
-                if mode in ("offw", "offwk", "emptyw"):
+                if mode in ("offw", "offwk", "emptyw", "offdigw"):
                     if not wrote:
                         row += ["no_history", "-", "-"]
                         continue
@@ -225,12 +238,15 @@ for f in fronts:
                     continue
                 restore(cid, i - 1)
                 sh(cid, "rm -rf /zh/keep && mkdir -p /zh/keep && for p in %s; do [ -f \"$p\" ] && mkdir -p /zh/keep$(dirname \"$p\") && cp -a \"$p\" /zh/keep\"$p\"; done"
-                   % " ".join(q(p) for p in (wrote if mode in ("offw", "offwk", "emptyw") else hist)))
+                   % " ".join(q(p) for p in (wrote if mode in ("offw", "offwk", "emptyw", "offdigw") else hist)))
                 nw = ""
                 if mode == "same":
                     pass  # positive control: the same path with history untouched must give NO / 1.0
                 elif mode == "empty":
                     sh(cid, "python3 /zh/h.py empty " + " ".join(q(p) for p in hist))
+                elif mode == "offdigw":  # every digit of every file the previous step wrote is changed
+                    _, npert = sh(cid, "python3 /zh/h.py offdig " + " ".join(q(p) for p in wrote))
+                    nw = "/w%d/alld%s" % (len(wrote), npert)
                 elif mode == "emptyw":  # every file the previous step wrote is emptied
                     sh(cid, "python3 /zh/h.py empty " + " ".join(q(p) for p in wrote))
                     nw = "/w%d/emptied" % len(wrote)
