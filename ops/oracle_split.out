@@ -1,0 +1,20 @@
+[aws_route] box sessions open 0, closed 0 older than 40 min
+[aws_route] slot1 taken by claude-c833554b
+s0001 agent_files 0.0 | prev_reward->agent_last - | agent_last->reward 12.0 | agent: ['oracle.txt']
+s0002 agent_files 0.0 | prev_reward->agent_last 14.5 | agent_last->reward 44.9 | agent: ['oracle.txt']
+s0011 agent_files 0.0 | prev_reward->agent_last 199.6 | agent_last->reward 21.1 | agent: ['oracle.txt']
+s0048 agent_files 0.0 | prev_reward->agent_last 14.9 | agent_last->reward 308.0 | agent: ['oracle.txt']
+s0084 agent_files 0.0 | prev_reward->agent_last 193.3 | agent_last->reward 22.9 | agent: ['oracle.txt']
+s0154 agent_files 0.0 | prev_reward->agent_last 13.2 | agent_last->reward 190.1 | agent: ['oracle.txt']
+s0318 agent_files 0.0 | prev_reward->agent_last 21.4 | agent_last->reward 222.3 | agent: ['oracle.txt']
+s0444 agent_files 0.0 | prev_reward->agent_last 214.4 | agent_last->reward 17.5 | agent: ['oracle.txt']
+s0500 agent_files 0.0 | prev_reward->agent_last 204.8 | agent_last->reward 22.9 | agent: ['oracle.txt']
+oracle.txt
+11:timeout_sec = 240.0
+16:timeout_sec = 600.0
+24:build_timeout_sec = 3600.0
+32:timeout_sec = 240.0
+34:timeout_sec = 120.0
+42:timeout_sec = 240.0
+[ssm_pty] box rc=0, 16 s
+[aws_route] slot1 released

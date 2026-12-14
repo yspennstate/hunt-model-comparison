@@ -1,0 +1,27 @@
+[aws_route] box sessions open 0, closed 0 older than 40 min
+[aws_route] slot1 taken by claude-c833554b
+job started 2026-12-13T21:26:41.107584 finished 2026-12-14T03:52:15.339651
+steps 525 all_pass True
+m1	median 40s	max 221s at s0011	last 56s
+m2	median 39s	max 323s at s0048	last 59s
+m3	median 41s	max 97s at s0074	last 56s
+m4	median 49s	max 216s at s0084	last 56s
+m5	median 47s	max 207s at s0118	last 80s
+m6	median 44s	max 91s at s0146	last 50s
+m7	median 36s	max 203s at s0154	last 44s
+m8	median 37s	max 205s at s0198	last 40s
+m9	median 39s	max 88s at s0209	last 52s
+m10	median 35s	max 214s at s0241	last 107s
+m11	median 36s	max 108s at s0274	last 55s
+m12	median 43s	max 204s at s0282	last 44s
+m13	median 50s	max 244s at s0318	last 57s
+m14	median 47s	max 60s at s0347	last 55s
+m15	median 43s	max 218s at s0354	last 65s
+m16	median 39s	max 208s at s0391	last 36s
+m17	median 29s	max 37s at s0420	last 33s
+m18	median 32s	max 232s at s0444	last 35s
+m19	median 29s	max 34s at s0467	last 33s
+m20	median 29s	max 228s at s0500	last 228s
+m21	median 27s	max 52s at s0525	last 52s
+[ssm_pty] box rc=0, 20 s
+[aws_route] slot1 released

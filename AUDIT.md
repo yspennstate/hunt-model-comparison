@@ -45,9 +45,15 @@ arm's allowlist names its own model server, and the image bakes in the agent CLI
 
 ## Where it is hard
 
-- **m1 grows to n = 24,576.** A determinant of an n×k covariance block over a prime field at that size does
-  is unlikely to finish in 240 s by plain dense elimination on 4 cores. We expect late m1 steps to pass only
-  if the agent uses the structure of the problem; that expectation has not yet been measured.
+- **Measured from the certification oracle run** (Harbor 0.24, 13 Dec 21:26Z to 14 Dec 03:52Z, all 525 steps 1.0).
+  The median step takes 27–50 s in every module, setup and verifier included. In four steps the reference
+  solver itself takes most of the agent budget: s0011 (m1) 200 s, s0084 (m4) 193 s, s0444 (m18) 214 s,
+  s0500 (m20) 205 s, measured from the previous reward to the oracle's output against a 240 s limit. An agent
+  passes these only with a solution about as efficient as the reference. These are the hunt's hard walls. In
+  s0048, s0154 and s0318 the long time is the verifier (308 s, 190 s, 222 s), which has 600 s and does not
+  count against the agent.
+- **m1 grows to n = 24,576.** The reference handles the largest instance (s0025) in under a minute, so the size
+  alone is not the wall; a brute-force dense method is.
 - **Late m18, m20 and m21 steps carry 16–26 KB of data in the text.** Reading the instance correctly
   under a 240 s budget is part of the test.
 - **Chaining.** One wrong answer inside a module fails every later step of that module. With

@@ -37,3 +37,7 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - launch.sh now refuses a live arm (STARTED without DONE, or a live harbor run on it). ship_launch.sh deleted; build a fresh one per launch.
 - Claude arm: claude_main.env on box must hold CLAUDE_CODE_OAUTH_TOKEN=... and CLAUDE_FORCE_OAUTH=1 (chmod 600). Waiting on his setup-token.
 - Open: first-miss rule (write before first miss: restart at next module boundary as a separately labelled trial); add loadavg to sampler; check auth.json copy vs mount before overlapping two codex arms on multicalc76.
+## 08:3x IL
+- His 08:29 mail 1a2733dcf6b4a530: "Try a code 6.2 on ultra high. And try the Gemini ... record how much tokens". -> cx62u (gpt-6.2-astra ultra) waiter live on box (~/m4t/cx62u/wait_launch.sh, STOP_WAIT stops it), launches when nets<22 (25 now). Tokens: rows.py records in/cached/out/reasoning per step.
+- bf06 Gemini: agy 1.5.30 on box, image gemarm:op126, sign-in waits in tmux gemsignin (link mailed to him). OK'd read-only use of cx63u/task/steps.
+- Oracle times (ops/oracle_times.out, oracle_split.out): hard walls s0011/s0084/s0444/s0500 oracle solve 193-214 s of 240 s. AUDIT.md updated.

@@ -1,0 +1,7 @@
+ops/*.out
+!ops/oracle_times.out
+!ops/oracle_split.out
+!ops/modules.out
+ops/ship_*.sh
+ops/probe*.sh
+ops/report_*.html
