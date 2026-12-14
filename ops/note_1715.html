@@ -1,0 +1,10 @@
+<p><b>The repository is updated</b> (your 16:52 ask). The README on GitHub now describes the AWS runs and carries the paper's title. It covers the hunt's structure, the no-model chain check, the runs by family, the data layout and the paper. The Mac runs are marked as stopped and kept only as a record. The latest numbers and this report are in it too (main 4c47f1a).</p>
+<p><b>A correction to report 19.</b> I wrote that one wrong answer ends the run. It ends only its module of 25 steps. The check shows that the first steps of modules 2 and 3 do not read the module before, while every step inside a module reads the step before. The paper already said "ends the module". Gemini Carbon, which missed step 12, restarts at step 26 instead of stopping.</p>
+<p><b>Where the runs stand (17:10):</b></p>
+<ul>
+<li><b>Codex, no time limit:</b> gpt-6.2 ultra solo 195 steps in a row, gpt-6.2 ultra with helper 161, gpt-6.3 ultra solo 162, gpt-6.3 ultra with helper 159. No wrong answer yet; each takes about 1.5 to 2 minutes a step.</li>
+<li><b>Claude, no time limit:</b> Opus 5.5 max 24, Fable 5.2 max 18, Fable max with a Sonnet helper 18, Opus max with a Fable advisor 11. No wrong answer yet; 9 to 17 minutes a step.</li>
+<li><b>Gemini, no time limit:</b> Neon high 26, Neon extra high 13, Carbon 11 (missed step 12, restarts at 26).</li>
+</ul>
+<p><b>The missing sentences.</b> I checked all 21 modules. On 17 of them the short wording leaves out at least one sentence the grader relies on, on every step. On four (modules 10, 18, 19 and 21) it leaves out only the time limit. All misses so far are in the first nine modules, so they tell us nothing about the missing sentences yet. When the Codex runs reach module 10 (step 226, in about an hour or two), the comparison becomes possible.</p>
+<p><b>Codex account (multicalc):</b> 44.0% used at 16:31, so the four runs should finish with room to spare. Four more Codex seats for the x2x3 problem are starting on the same account, so I am watching for any run that slows.</p>
