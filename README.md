@@ -41,7 +41,7 @@ Two rounds:
 2. With no time limit. Four Codex, four Claude and three Gemini runs are still going.
 
 `data/summary.tsv` has one row per arm: steps graded, steps solved in a row, the first miss, the step
-running now, the median seconds a step, and input, cached, output and reasoning tokens. Each arm's folder
+running now, the median seconds a step, input, cached, output and reasoning tokens, and its state (first miss and why, cut by the machine, or still working). Each arm's folder
 under `data/` has `steps.tsv` (one row per step), `docker_stats.tsv` (machine use) and `netprobe.txt` (the
 network check). `reports/` has the latest progress report and the two figures.
 

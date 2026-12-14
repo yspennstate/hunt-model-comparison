@@ -188,3 +188,4 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - 17:07 convention check per module (normal vs hard step text, non-time-limit sentences): modules 1-9,11-17,20 drop one on every step; modules 10,18,19,21 drop none. All misses so far are in modules 1-9, so report 18 stands. Codex arms reach module 10 (s0226) in ~1-2 h: a natural control. ops/conv_body.sh.
 - 17:12 his 16:52 'update this whole repo' (via c163): README rewritten for AWS runs, summary+report pushed, main 4c47f1a; told c163.
 - 17:16 report 20 sent (repo updated, module correction, counts, convention per module).
+- 17:22 summary.tsv has a 'state' column (report.py), data to 17:20 pushed 16cbab9; cut timed arms read 'cut at ... by the box'. README notes it. c163 told. Live: cx62nu_nl s0210, cx63nu_nl s0171, cx63u_nl s0170, cx62u_nl s0172; Claude 12-26; Gemini neonhigh 28, neonxh 16, Carbon restart pending.
