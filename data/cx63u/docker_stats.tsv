@@ -300,7 +300,6 @@
 2026-12-14T07:07:09Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.72%	24.81MiB / 246.4GiB
 2026-12-14T07:07:31Z	task__7pbk9tb__env-main-1	28.23%	105.1MiB / 8GiB
 2026-12-14T07:07:31Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	3.27%	31.34MiB / 246.4GiB
-
 2026-12-14T07:07:53Z	task__7pbk9tb__env-main-1	30.97%	129.6MiB / 8GiB
 2026-12-14T07:07:53Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.54%	26.58MiB / 246.4GiB
 2026-12-14T07:08:12Z	task__7pbk9tb__env-main-1	0.34%	117.1MiB / 8GiB
@@ -627,7 +626,6 @@
 2026-12-14T08:06:55Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.33%	27.27MiB / 246.4GiB
 2026-12-14T08:07:13Z	task__7pbk9tb__env-main-1	0.00%	21.62MiB / 8GiB
 2026-12-14T08:07:13Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.62%	27.19MiB / 246.4GiB
-
 2026-12-14T08:07:32Z	task__7pbk9tb__env-main-1	1.28%	107.6MiB / 8GiB
 2026-12-14T08:07:32Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	3.06%	27.51MiB / 246.4GiB
 2026-12-14T08:08:01Z	task__7pbk9tb__env-main-1	7.66%	118.6MiB / 8GiB
@@ -861,7 +859,6 @@
 2026-12-14T08:50:20Z	task__7pbk9tb__env-main-1	0.64%	136MiB / 8GiB
 2026-12-14T08:50:20Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	3.62%	32.08MiB / 246.4GiB
 2026-12-14T08:50:38Z	task__7pbk9tb__env-main-1	0.44%	120.9MiB / 8GiB
-
 2026-12-14T08:50:38Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.93%	32.61MiB / 246.4GiB
 2026-12-14T08:50:56Z	task__7pbk9tb__env-main-1	3.12%	124.4MiB / 8GiB
 2026-12-14T08:50:56Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	3.27%	33.14MiB / 246.4GiB
@@ -1462,6 +1459,7 @@
 2026-12-14T10:32:31Z	task__7pbk9tb__env-main-1	0.00%	23.52MiB / 8GiB
 2026-12-14T10:32:31Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.65%	27.26MiB / 246.4GiB
 2026-12-14T10:32:48Z	task__7pbk9tb__env-main-1	0.86%	106.7MiB / 8GiB
+
 2026-12-14T10:32:48Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.63%	27.53MiB / 246.4GiB
 2026-12-14T10:33:06Z	task__7pbk9tb__env-main-1	0.42%	120.1MiB / 8GiB
 2026-12-14T10:33:06Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.56%	27.54MiB / 246.4GiB
@@ -1511,3 +1509,21 @@
 2026-12-14T10:39:51Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.19%	28.13MiB / 246.4GiB
 2026-12-14T10:40:09Z	task__7pbk9tb__env-main-1	5.07%	119.2MiB / 8GiB
 2026-12-14T10:40:09Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	3.15%	28.95MiB / 246.4GiB
+2026-12-14T10:40:26Z	task__7pbk9tb__env-main-1	0.00%	23.59MiB / 8GiB
+2026-12-14T10:40:26Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.76%	28MiB / 246.4GiB
+2026-12-14T10:40:46Z	task__7pbk9tb__env-main-1	0.43%	107.4MiB / 8GiB
+2026-12-14T10:40:46Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	3.62%	28.72MiB / 246.4GiB
+2026-12-14T10:41:05Z	task__7pbk9tb__env-main-1	0.91%	122.2MiB / 8GiB
+2026-12-14T10:41:05Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.62%	28.29MiB / 246.4GiB
+2026-12-14T10:41:23Z	task__7pbk9tb__env-main-1	0.24%	120.2MiB / 8GiB
+2026-12-14T10:41:23Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	2.39%	27.83MiB / 246.4GiB
+2026-12-14T10:41:40Z	task__7pbk9tb__env-main-1	0.10%	120.9MiB / 8GiB
+2026-12-14T10:41:40Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	4.72%	33.75MiB / 246.4GiB
+2026-12-14T10:41:58Z	task__7pbk9tb__env-main-1	0.00%	23.6MiB / 8GiB
+2026-12-14T10:41:58Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	3.22%	33.14MiB / 246.4GiB
+2026-12-14T10:42:16Z	task__7pbk9tb__env-main-1	29.17%	57.65MiB / 8GiB
+2026-12-14T10:42:16Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	3.04%	28.06MiB / 246.4GiB
+2026-12-14T10:42:34Z	task__7pbk9tb__env-main-1	0.92%	136.6MiB / 8GiB
+2026-12-14T10:42:34Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	4.11%	33.93MiB / 246.4GiB
+2026-12-14T10:42:52Z	task__7pbk9tb__env-main-1	174.42%	123.3MiB / 8GiB
+2026-12-14T10:42:52Z	task__7pbk9tb__env-harbor-docker-egress-control-sidecar-1	3.23%	28.23MiB / 246.4GiB

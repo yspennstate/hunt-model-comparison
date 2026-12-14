@@ -195,7 +195,6 @@
 2026-12-14T08:30:46Z	task__vyg692b__env-harbor-docker-egress-control-sidecar-1	2.81%	23.46MiB / 246.4GiB
 2026-12-14T08:31:04Z	task__vyg692b__env-main-1	0.27%	86.97MiB / 8GiB
 2026-12-14T08:31:04Z	task__vyg692b__env-harbor-docker-egress-control-sidecar-1	2.22%	23.15MiB / 246.4GiB
-
 2026-12-14T08:31:24Z	task__vyg692b__env-main-1	1.43%	91.81MiB / 8GiB
 2026-12-14T08:31:24Z	task__vyg692b__env-harbor-docker-egress-control-sidecar-1	2.50%	23.23MiB / 246.4GiB
 2026-12-14T08:31:42Z	task__vyg692b__env-main-1	17.90%	13.29MiB / 8GiB
