@@ -47,3 +47,26 @@ Host load is recorded because arms do not all run at the same hour and the box a
 - Harbor 0.27 refuses `reasoning_effort=ultra` as an agent kwarg. The effort is set through the Codex config
   (`model_reasoning_effort`), and the session logs confirm it.
 - Harbor 0.27 is used because the agent arms need it. Certification of the hunt itself was under 0.24.
+
+## Amendments, 14 Dec 08:55-12:16 IL (his mails of 08:55, 10:27, 10:30, 10:48, 11:57, 12:16)
+- **No-helper Codex arms** (`cx63n*`, `cx62n*`): `features.multi_agent_v2.enabled=false` and
+  `disable_native_tools=true`; a rollout with any `SubAgentActivity` would void the arm (none seen).
+- **No time limit** (`*_nl`, Gemini `nolim*`): every agent limit in `task.toml` is set to 86,400 s (one day);
+  verifier limits, graders and the task are unchanged. These are separate runs; the timed runs keep going.
+- **Claude advisor arm** (`cl_opus55_adv`): Opus 5.5 max with `advisorModel` claude-fable-5-2 through Claude
+  Code's experimental advisor tool. Advisor tokens are taken per model from the result event's `modelUsage` and
+  counted in the helper columns.
+- **Claude helper arms** (`cl_*_sub`): `CLAUDE_CODE_SUBAGENT_MODEL=claude-sonnet-5-5` plus one appended
+  system-prompt sentence saying a smaller helper is available. An arm runs only after a 2-step canary shows at
+  least one Agent call and Sonnet in `modelUsage`. Opus 5.5 failed this (0 calls), so `cl_opus55_sub` is held:
+  without a call it would be a plain Opus arm under a helper label. Fable 5.2 passed (2 calls), so
+  `cl_fable_sub` runs. Delegation is not forced.
+- **Gemini arms** (claude-bf0643d9's driver, `gem_*`): Gemini 4 Neon high, Neon extra high and Carbon high
+  (the highest Carbon setting the agent listed at 08:23Z). Each arm has its own agent home; a tool-name guard
+  denies web, URL, browser and fetch tools, and the network reaches Google model hosts only; graders run with
+  `--network none`. The driver continues after a miss; the score is still the passes in a row from step 1.
+  Trial `nolim2` (09:17-09:48Z) is void: the per-arm homes lacked the sign-in file and every step stopped at
+  authentication. The live trial is the newest non-aborted `nolim*` directory.
+- **Infrastructure cut**: when the box ran out of Docker networks (08:45:14Z) five trials stopped mid-chain.
+  Each is marked `CUT_INFRA` and its count is reported as a lower bound. The queue now refuses a launch at 24 or
+  more networks.
