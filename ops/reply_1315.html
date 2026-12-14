@@ -1,0 +1,27 @@
+<p><b>New hunts now default to no time limit.</b></p>
+<ul>
+<li>A new hunt's agent steps get one day (86,400 s, the number Harbor needs), and the graders keep their own limits. A timed copy is an option, built only when asked for, in a folder named "timed".</li>
+<li>Eight hooks (NT01–NT08) fire when an agent:
+  <ul>
+  <li>writes a short agent limit into a new hunt;</li>
+  <li>builds one in a hunt generator;</li>
+  <li>starts an arm on a timed task;</li>
+  <li>puts a time budget in a step's text;</li>
+  <li>sets a limit from "oracle time × margin";</li>
+  <li>certifies a new hunt with limits;</li>
+  <li>reports "out of time" without the limit and the time taken.</li>
+  </ul>
+</li>
+<li>They warn, they do not block, so a timed copy is still possible. They pass their self-test (16 of 16) and are live in every Claude session on the laptop.</li>
+<li>The rule is also a memory and a reflex in the brain.</li>
+</ul>
+<p><b>The hunt data is recorded in the brain.</b> The folder <code>12_cognitive_architecture/model_tests/op126_2026_12_14</code> holds:</p>
+<ul>
+<li>every arm's per-step records and the summary;</li>
+<li>the protocol;</li>
+<li>the pull and report scripts;</li>
+<li>the paper draft and its figure;</li>
+<li>a README with the results so far.</li>
+</ul>
+<p>It is refreshed with each 30-minute report. The same data is on GitHub in hunt-model-comparison. Transcripts hold the step answers, so they stay out of both.</p>
+<p><b>Correction to the account figure in report 11.</b> The Codex account (multicalc) is 36% <i>used</i> for the week, so 64% is left. That was read at 11:06 UTC from a live arm's own log. I had written "34% of the week left", which was the used figure read as the left figure. The trading audit that was also on that account is stopped, so the arms have it to themselves.</p>
