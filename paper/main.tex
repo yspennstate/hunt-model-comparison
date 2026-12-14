@@ -1,111 +1,47 @@
 \documentclass[10pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{graphicx,booktabs,url}
-\title{Four language-model agents on one long chained computation}
-\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel.}}
-\date{December 2026}
+\usepackage[margin=0.7in,top=0.5in,bottom=0.55in]{geometry}
+\usepackage{graphicx,url}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
+\setlength{\parskip}{2pt}\renewcommand{\topfraction}{0.95}\renewcommand{\textfraction}{0.05}
+\title{\vspace{-2.2em}\Large Codex, Claude and Gemini agents on one 525-step chained computation}
+\author{Yitzchak Shmalo\\[1pt]\small Einstein Institute of Mathematics and School of Computer Science and Engineering,\\ \small The Hebrew University of Jerusalem, Israel}
+\date{\vspace{-2.4em}}
 \begin{document}
 \maketitle
-\vspace{-1.5em}
 
-\paragraph{Setting.}
-We compare coding agents on a single task of 525 steps, run on one machine under identical limits. The
-task comes out of a larger pipeline. Open problems in mathematics are worked by agents that share a
-memory of past attempts, methods and mistakes~\cite{mathbrain,mathbrainpaper,brainframework}. Problems
-whose answers can be checked exactly are turned into chained computational steps. Each finished task is
-certified before use: a reference solution must score 1.0 on every step and an empty agent 0.0, under a
-pinned version of the Harbor task runner. Certified tasks are then used to test agents.
+\noindent\textbf{Method.} All agents get the same copy of one task, on the same AWS machine. It has 525 steps in 21 modules of 25. Within a module each step
+needs the answer of the step before it, so one wrong answer ends the module; the score of a run is the number of
+steps solved in a row. Each step is graded by its own program, which recomputes the answer exactly; the reference
+solution scores 1.0 on every step and an empty agent 0.0 under the Harbor runner~[1]. Each agent works in
+a container with 4 cores, 8\,GB of memory and no internet; it reaches only the agent's model server, checked at the start of every run. With a time limit, each step has its own agent limit of 24 to 480 seconds, set when the task was built; without one, the agent's limit is one day and the graders are unchanged. GPT-6.3 and GPT-6.2 run in the Codex agent~[2]
+at ultra, extra-high and high reasoning, with or without the helper agent Codex may start. Claude Opus~5.5 and
+Fable~5.2 run in Claude Code~[3] at high and maximum effort, one with a Fable advisor and one with a
+Sonnet helper. Gemini Neon and Carbon run in Gemini's command-line agent. Tokens, helpers and advisors included, come from each runner's records. Four timed runs that the machine stopped at one moment, when it ran out of
+container network addresses, are left out; their files stay in the repository.
 
-\paragraph{The task.}
-The task has 21 modules of 25 steps each. Module topics include conditional covariance determinants
-over a prime field (matrix sizes from 36 to 24,576), graph profiles modulo large primes, and rational
-vector problems with exact arithmetic. Within a module each step needs the previous step's answer, so one
-wrong answer ends the module. Every step is graded by its own program, which recomputes the answer
-exactly. The statements carry no hints. Each step has its own time limit for the agent, from 24 to 480 seconds
-(120 seconds for 84 of the steps), on 4 cores and 8 GB of memory, with no internet: the container reaches only the agent's own model server, which we check from
-inside the container at the start of every run. The reference solution scores 1.0 on every step.
-
-\paragraph{Agents.}
-OpenAI's GPT-6.3 and GPT-6.2 run through the Codex command-line agent. Each runs at ultra, extra-high and
-high reasoning effort with the helper agent that Codex can start inside a step switched off, and at ultra
-effort with the helper allowed; GPT-6.3 also runs at high with the helper. Claude Opus 5.5 and Claude Fable
-5.2 run through Claude Code at high and at maximum effort. One further arm runs Opus 5.5 with Fable 5.2 as an
-advisor it may consult, and one runs Fable 5.2 with a Sonnet 5.5 helper it may start. Gemini Neon at high and
-extra-high and Gemini Carbon at high run through Gemini's command-line agent, only without the time limit. All
-run on the same AWS machine and on the same copy of the task. A second set of runs lifts the agent's time limit
-on every step to one day and leaves the graders unchanged. Tokens are counted
-per model, helpers and advisors included.
-
-\paragraph{Results.}
-Figure~\ref{fig:progress} shows how many steps each agent passed in a row against elapsed time, and
-Table~\ref{tab:results} gives the step reached, the median time per step and the tokens used.
-% filled from data/summary.tsv when the runs end
-
-\begin{figure}[tbp]
+\begin{center}
 \centering
-\includegraphics[width=0.55\linewidth]{fig_progress.pdf}
-\caption{Steps passed in a row against elapsed time. A triangle marks a run stopped by the machine, not by a miss; its count is a lower bound.}\label{fig:progress}
-\end{figure}
+\includegraphics[width=\linewidth]{fig_steps.pdf}\\[-2pt]
+\includegraphics[width=\linewidth]{fig_tokens.pdf}
+\captionof{figure}{Top: steps solved in a row, with the median seconds per step. Bottom: tokens used (input including cached
+input, plus output), with tokens per graded step. A star marks a run still going on 14 December 2026 at 14:30 Israel
+time, so its count is a lower bound.}\label{fig}
+\end{center}
 
-\begin{table}[tbp]
-\centering\footnotesize
-\caption{Results per agent on the 525-step task. A dagger marks a run that is still going or was stopped by the machine, so its count is a lower bound. Input tokens include cached input; output tokens exclude reasoning.}\label{tab:results}
-\begin{tabular}{lrrrr}
-\toprule
-Agent & steps in a row & median s/step & input tokens (M) & output tokens (k)\\
-\midrule
-\csname @@input\endcsname results_rows.tex
-\bottomrule
-\end{tabular}
-\end{table}
+\noindent\textbf{Results.} The 20 runs in the figure solved 943 steps between them. With the time limit, the best
+runs were GPT-6.2 at ultra without the helper (144 steps) and GPT-6.3 at ultra with it (141); both stopped on a step
+whose limit they ran past, not on a wrong answer. The Claude models at maximum effort ran past the limit on the first steps. Without a limit, no run has yet given a wrong answer. The four Codex runs
+lead with 91 to 124 steps at about 90 to 120 seconds a step; the Claude runs have 10 to 17 steps at 540 to 930
+seconds a step, and the Gemini runs 5 to 13. The GPT-6.2 run with the helper has used three times the tokens of the
+run without it, for fewer steps.
+Per-step times, rewards, tokens, container load and the scripts are at
+\url{https://github.com/yspennstate/hunt-model-comparison}.
 
-\section*{Open problems}
-\begin{enumerate}
-\item Given the same option, Opus 5.5 never starts the smaller helper on this task, while Fable 5.2 does on
-most steps. Whether this depends on the task or on the model is open.
-\item Whether the order of the agents holds on a second long task of a different kind.
-\item How much of the gap between agents under the time limit is speed and how much is accuracy. The runs
-without a limit separate the two only once they reach the depth where the timed runs stopped.
-\end{enumerate}
+\noindent{\footnotesize\textbf{Funding.} ERC grant 101041711; the Simons Foundation (Collaboration on the Mathematical and
+Scientific Foundations of Deep Learning); Heights Labs; Convex Nexus Capital; the Israel Science Foundation (grants
+2258/19 and 4101/25); Axia through the BRAG Research Partnership. Computational resources were provided in part by
+Google Cloud through its education credits program (credit 530550103). The author holds equity in Heights Labs and
+Convex Nexus Capital. AI agents (Claude Code, Codex) ran the study and drafted this text under the author's direction; the author takes responsibility for every claim.}
 
-\section*{Code and data availability}
-Per-step times, rewards, tokens, container CPU and memory, and host load are in the repository
-\url{https://github.com/yspennstate/hunt-model-comparison}, with the scripts that collect them and draw
-Figure~\ref{fig:progress}. The task runner is Harbor~\cite{harbor}.
-
-\section*{Acknowledgements and funding}
-Harbor~\cite{harbor} is the work of its developers.
-Task construction, certification, the runs and the analysis were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex and Google Gemini, connected to Math Brain~\cite{mathbrain,mathbrainpaper} and working inside the Brain Framework~\cite{brainframework}.
-
-This work was supported by the European Research Council (ERC) under the European Union's Horizon
-Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part
-of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs.
-It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and
-4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part
-by Google Cloud through its education credits programme (credit 530550103).
-
-\section*{Declaration of competing interest}
-The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex
-Nexus Capital. Both entities are acknowledged in the funding statement above.
-
-\section*{Declaration of generative AI and AI-assisted technologies}
-The author chose the question, set the design of the comparison and directed the work. Several dozen AI
-agents took part, with separate roles: Codex agents built and solved the task's steps, other agents
-certified the task under Harbor~\cite{harbor}, Claude Code (Anthropic) ran the arms, collected the
-measurements and drafted this note. The agents are the Codex command-line agent~\cite{codexcli}, Claude Code~\cite{claudecode} and Gemini's command-line agent. The graders and the reference
-solution use exact integer and rational arithmetic; the timing and token figures are read from the
-runner's own records. The human author directed and authorized the release of this note, stands behind
-every claim and any remaining error, and assumes full and sole scholarly responsibility.
-
-\begin{thebibliography}{9}
-\bibitem{harbor} Harbor, a framework for running and evaluating agents on tasks,
-\url{https://github.com/laude-institute/harbor}.
-\bibitem{codexcli} OpenAI, Codex CLI, \url{https://github.com/openai/codex}.
-\bibitem{claudecode} Anthropic, Claude Code, \url{https://github.com/anthropics/claude-code}.
-\bibitem{mathbrain} Math Brain, \url{https://github.com/yspennstate/math-brain-public}.
-\bibitem{mathbrainpaper} Math Brain paper,
-\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
-\bibitem{brainframework} Brain Framework, \url{https://github.com/yspennstate/brain-framework-public}.
-\end{thebibliography}
-
+\noindent{\scriptsize [1] Harbor, \url{https://github.com/laude-institute/harbor}. [2] OpenAI, Codex CLI, \url{https://github.com/openai/codex}. [3] Anthropic, Claude Code, \url{https://github.com/anthropics/claude-code}.}
 \end{document}
