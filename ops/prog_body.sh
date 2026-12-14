@@ -1,0 +1,1 @@
+cd ~/zh; for f in v2_full op126_v2; do echo "$f rows $(($(wc -l < $f.tsv)-1)) pid $(cat $f.pid) alive $(kill -0 $(cat $f.pid) 2>/dev/null && echo y || echo n)"; awk -F'\t' 'NR>1{print "  real="$3, "same="$4, "offw="$7, "rw_offw="$9}' $f.tsv | sed -E 's#/w[0-9]+/p[0-9]+##' | sort | uniq -c | sort -rn | head -6; done
