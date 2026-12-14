@@ -133,6 +133,22 @@ if os.path.exists(load):
         lt = (f"<p>Box at {last[0][11:16]}Z: load {last[1].split()[0]}, {last[2]} memory free, {last[3]} Docker networks in use "
               f"(the test arms and certification share the box).</p>")
 
+# Pace from reward_utc over the last 25 passed steps, and hours to step 525 at that pace (15:05 mistake: a run-out
+# forecast was made from a remembered rate; the pace is now printed from the data every report).
+pace = []
+for a in sorted(os.listdir(os.path.join(repo, "data"))):
+    if not a.endswith("_nl"):
+        continue
+    R = [r for r in arm_rows(a) if r.get("reward") in ("1", "1.0") and r.get("reward_utc")]
+    if len(R) < 26:
+        continue
+    ts = [dt.datetime.strptime(r["reward_utc"][:19], "%Y-%m-%dT%H:%M:%S") for r in R[-26:]]
+    h = (ts[-1] - ts[0]).total_seconds() / 3600
+    if h > 0:
+        rate = 25 / h
+        pace.append(f"{a} {len(R)} steps, {rate:.1f} an hour, about {(525 - len(R)) / rate:.1f} h to 525")
+lt += ("<p>Pace over the last 25 steps: " + "; ".join(pace) + ".</p>") if pace else ""
+
 note = open(sys.argv[2], encoding="utf-8").read() if len(sys.argv) > 2 else ""
 now = dt.datetime.now().strftime("%H:%M")
 html = (f"<p>Model test on AWS, {now} IL. Hunt op126, hard tier: 525 steps, a time limit per step of 24 to 480 s, no internet.</p>"
