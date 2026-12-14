@@ -1,0 +1,16 @@
+{
+  "Long-Horizon-Benchmarking.pdf": "b65061a3f542b4d37ca860b94ea055756b67da89fa64b1c7286c020a08bd6dcf",
+  "extracts": {
+    "graded-2147.zip": "bd8f40570a0f728f4a7082645a03d9534274602df212a0244a78d3e0b4dbbb84",
+    "observations_214702.zip": "f2953fe7daa8fb1d325376bbada084a7628f1416f7e945453ec85a93b9d2d10e",
+    "tries_221339.zip": "9124f7e66138ee80b46d2e63286def2e646393e37b07f8e8042dd669f4370dd9"
+  },
+  "members": {
+    "decisions.tsv": "9619c83bc9dbb86c97fda6cdf20f2af27a8c8d15454086b2a939992d286a2dd0",
+    "exposures.tsv": "77405a389c3dde8a93d576a283748ff3141e1b6011f56a6ac94af773d2b80cea",
+    "role_census.tsv": "c82daeaffdb263e95220c7b5672f12da52ac9b69638c3915f85a1ad17e50282b",
+    "summary.json": "8e6dfef57d77ea46a0935493c981a265f89e2918f8ed31ccc82cdce30a817920",
+    "trials_at_stop.tsv": "df4856d0109fbc95c4724a3d482e663e6aea6c737c09e4eadcea000567d70a10"
+  },
+  "tables.zip": "b104abd8942a2fa7c5bcf691db1da505c56af6f55b236b69c125c9b3e016a89f"
+}

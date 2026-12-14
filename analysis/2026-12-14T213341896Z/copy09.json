@@ -1,0 +1,57 @@
+{
+  "title": "Long-Horizon Benchmarking with Gemini, Codex and Claude",
+  "byline": "Yitzchak Shmalo",
+  "institution": [
+    "Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering",
+    "The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership)."
+  ],
+  "date": "14 DECEMBER 2026      21:33:41.896 UTC",
+  "heading": "RESEARCH NOTE     /     RESULTS AT THE CUTOFF",
+  "labels": {
+    "cx62nu": "GPT-6.2 ultra, solo",
+    "cx62nx": "GPT-6.2 xhigh, solo",
+    "cx62nh": "GPT-6.2 high, solo",
+    "cx63h": "GPT-6.3 high, helper",
+    "cx63u": "GPT-6.3 ultra, helper",
+    "cx63nu": "GPT-6.3 ultra, solo",
+    "cl_fableh": "Fable 5.2 high",
+    "cl_opus55m": "Opus 5.5 max",
+    "cl_fable": "Fable 5.2 max",
+    "cx62nu_nl": "GPT-6.2 ultra, solo",
+    "cx62u_nl": "GPT-6.2 ultra, helper",
+    "cx63u_nl": "GPT-6.3 ultra, helper",
+    "cx63nu_nl": "GPT-6.3 ultra, solo",
+    "gem_neonhigh": "Neon high",
+    "gem_neonxh": "Neon xhigh",
+    "gem_best": "Carbon high",
+    "cl_opus55m_nl": "Opus 5.5 max",
+    "cl_fable_nl": "Fable 5.2 max",
+    "cl_opus55_adv": "Opus max + Fable advisor",
+    "cl_fable_sub": "Fable max + Sonnet helper"
+  },
+  "columns": [
+    "Agent and setting",
+    "1    Consecutive passes",
+    "2    Token use"
+  ],
+  "groups": [
+    "Original time limits",
+    "Extended time budget"
+  ],
+  "caption": "<b>+</b> The experiment ended or the provider limited usage before we saw a miss. “Helper” means the setting allowed one. Times are median wall seconds per graded step. Token totals and means include input, cached reads, output, helpers and retries as recorded. We count the first miss or timeout in both measures and exclude the final rate-limit error. Providers count tokens differently.",
+  "text": [
+    "<b>Where the clock mattered.</b> GPT-6.3 ultra working alone ran out of time on step 42 under a 120-second limit. Given a day per step, a separate run passed it in 166 seconds including grading. Eight of nine timed runs ended on the clock. GPT-6.2 high missed step 28. With the longer budget, Carbon missed step 12. The ten other scores in that group are lower bounds.",
+    "<b>Did a helper save time?</b> I compared the four extended Codex runs through step 333, the last one all four reached. With a helper available, GPT-6.2 used {r62:.2f} times as many tokens and took {t62:.1f}% longer. GPT-6.3 used {r63:.2f} times as many tokens and took {t63:.1f}% less time. Each setting ran once. The runs started at different times.",
+    "<b>Scoring.</b> I counted consecutive passes from step 1. The 20 runs totaled 2,153, or 107.65 per run. One more pass arrived 19 seconds after the cutoff. Nine passes also carry a timeout flag. Stopping at the first such flag cuts the GPT-6.3 ultra helper score from 141 to 40 and the high helper score from 44 to 42. Excluding a rate-limited pass changes Opus with an advisor from 16 to 15.",
+    "<b>Task.</b> I built 525 exact arithmetic problems from our research, starting with conditional covariance matrices. Each of 21 modules starts afresh. Its next 24 steps use earlier answers. On Harbor 0.24 the reference solution passed all 525 steps and an empty submission scored zero. A review found ambiguous wording and graders at steps 453–475 that accepted incorrect earlier work. No run shown here reached those graders.",
+    "<b>Method.</b> All agents ran on one AWS host with network access restricted by design to model services. Codex (GPT) and Claude (Opus and Fable) used Harbor 0.27 with four CPUs and 8 GiB per container. Gemini (Neon and Carbon) ran separately with retries. Original limits ranged from 24 to 480 seconds per step. Extended runs allowed one day per step. Gemini ran only in this group. I excluded four starts interrupted by network allocation failures."
+  ],
+  "links": {
+    "Math Brain": "https://github.com/yspennstate/math-brain-public",
+    "Harbor": "https://github.com/harbor-framework/harbor",
+    "Docker": "https://github.com/moby/moby",
+    "Codex": "https://github.com/openai/codex",
+    "Claude Code": "https://github.com/anthropics/claude-code"
+  },
+  "support": "<b>Support.</b> ERC 101041711, the Simons Foundation Collaboration on the Mathematical and Scientific Foundations of Deep Learning, Heights Labs, Convex Nexus Capital, Israel Science Foundation grants 2258/19 and 4101/25, and Axia through the BRAG Research Partnership. Google Cloud provided education credits (530550103). I hold equity in Heights Labs and Convex Nexus Capital. AI agents ran the study, helped draft the text and reviewed the wording under my direction."
+}
