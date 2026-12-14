@@ -15,6 +15,7 @@ done
 # Gemini arms (claude-bf0643d9's driver): the newest non-aborted nolim trial, raw
 for G in gem_neonhigh gem_neonxh gem_best gem_carbonxh; do
   T=$(ls -d ~/m4t/$G/nolim[0-9]*/ 2>/dev/null | grep -v ABORTED | sort -V | tail -1); T=${T%/}; [ -n "$T" ] || continue
-  for f in steps.tsv RESULT.txt; do [ -f $T/$f ] && { echo "=====FILE ${G}_raw/$f"; cat $T/$f; }; done
+  for f in steps.tsv RESULT.txt tokens.tsv retry_log swap_v5.log INFRA.txt; do [ -f $T/$f ] && { echo "=====FILE ${G}_raw/$f"; cat $T/$f; }; done
+  for GL in $(find ~/m4t/$G ~/m4t/gem -maxdepth 4 -name nonet_tool_guard.log -path "*$G*" 2>/dev/null | head -2); do echo "=====FILE ${G}_raw/guard_web.txt"; grep -iE "web|url|http|search" $GL | tail -200; done
 done
 echo "=====END"

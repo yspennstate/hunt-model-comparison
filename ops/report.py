@@ -83,14 +83,37 @@ for a, label in GEM.items():
             streak += 1
         else:
             break
+    infra = next((r["step"] for r in rows if str(r.get("reward", "")).strip().upper() == "INFRA"), "")
+    rows = [r for r in rows if str(r.get("reward", "")).strip().upper() != "INFRA"]
+    if not rows:
+        lines.append(f"<li><b>{label}</b>: stopped by the machine at {infra} before any graded step.</li>")
+        continue
+    streak = 0
+    for r in rows:
+        if num(r.get("reward")) == 1.0:
+            streak += 1
+        else:
+            break
     npass = sum(1 for r in rows if num(r.get("reward")) == 1.0)
     walls = [num(r.get("wall_s")) for r in rows if r.get("wall_s")]
     med = st.median(walls) if walls else 0
     miss = next((r["step"] for r in rows if num(r.get("reward")) != 1.0), "")
     state = f"first miss at {miss}" if miss else f"last graded {rows[-1]['step']}"
+    if infra:
+        state += f"; stopped by the machine at {infra} (network errors on six tries, not graded), so the count is a lower bound"
+    tk = os.path.join(repo, "data", a, "tokens.tsv")
+    gtok = None
+    if os.path.exists(tk):
+        import csv
+        with open(tk, encoding="utf-8") as fh:
+            trs = list(csv.DictReader(fh, delimiter="\t"))
+        if trs:
+            keys = [k for k in ("input", "cache_read", "output", "thinking") if k in trs[0]]
+            gtok = {k: sum(num(r.get(k)) for r in trs) for k in keys}
     summ.append([a, label, len(rows), streak, miss, "-", round(med, 1), 0, 0, 0, 0])
     lines.append(f"<li><b>{label}</b>: {streak} of 525 passed in a row, {state}; {npass} of {len(rows)} graded steps passed "
-                 f"(this driver goes on after a miss). Median step {med:.0f} s. Tokens: not yet recorded for Gemini.</li>")
+                 f"(this driver goes on after a miss). Median step {med:.0f} s. Tokens: "
+                 + (", ".join(f"{v/1e6:.2f} M {dict(input='in', cache_read='read from cache', output='out', thinking='thinking').get(k, k)}" for k, v in gtok.items()) + " (every try, failed tries included)" if gtok else "not yet pulled for Gemini") + ".</li>")
 
 with open(os.path.join(repo, "data", "summary.tsv"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write("arm\tlabel\tgraded\tconsecutive_passed\tfirst_miss\tlive_step\tmedian_step_s\tin_tok\tcached_tok\tout_tok\treasoning_tok\n")

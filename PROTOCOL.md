@@ -70,3 +70,9 @@ Host load is recorded because arms do not all run at the same hour and the box a
 - **Infrastructure cut**: when the box ran out of Docker networks (08:45:14Z) five trials stopped mid-chain.
   Each is marked `CUT_INFRA` and its count is reported as a lower bound. The queue now refuses a launch at 24 or
   more networks.
+
+**Amendment, 14 Dec 13:27 IL (Gemini driver v5).** The Gemini arms move from driver v3 to v5 at a step boundary. v3 finishes and grades its current step first. The line "starting v5 at step N" in each arm's nolim3/swap_v5.log marks the switch. v5 changes two things and nothing else (prompt, order and grading are unchanged):
+- /app is saved before each step and restored before any retry that follows a network error. Such retries are marked `:net(restored)` in retry_log.
+- A step still failing on network errors at the sixth try is not graded. Its reward column reads INFRA and the arm stops. Such a stop is counted as a machine stop, not a miss.
+
+Under v3, four retries ran on a dirty /app (Neon high s0002 and s0006, Neon extra high s0002 and s0003). All four passed.
