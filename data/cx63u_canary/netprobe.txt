@@ -1,0 +1,10 @@
+search ec2.internal
+nameserver 127.0.0.11
+options ndots:0
+160.79.104.10   api.anthropic.com
+sh: 1: curl: not found
+model_host_FAIL
+sh: 1: example_blocked_ok
+curl: not found
+sh: 1: curl: not found
+pypi_blocked_ok

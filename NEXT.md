@@ -48,3 +48,9 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - cx62u waiter v2 running: cx62x_canary (6.2 ultra, 2 steps) first, full arm only if s0001 = 1.0; gates nets<22 and disk>=10 GB. Log ~/m4t/cx62u/wait.log. Box nets 25, disk 12 GB.
 - auth.json host = container copy (sha prefix match), no refresh yet.
 - Report 3 due ~08:55: will go via main Gmail (tadpole 300/300).
+## 08:42 IL
+- cx62u (6.2 ultra) FULL is RUNNING: the v1 waiter launched it at 06:32:28Z before v2 replaced it (trial 9QMmcnT, no canary). 4/4 at 06:38Z; net cut proven (ops/np62.out). Effort ultra main, helper xhigh (same as 6.3).
+- cx62x_canary (6.2 ultra, 2 steps) also started by v2 waiter 06:38Z: redundant, harmless; when it ends the waiter's full launch is refused by launch.sh (cx62u live).
+- launch.sh NO_OWN_CONTAINER cause: docker lowercases trial id in container names; grep now -i.
+- Data pull: python ops/pull.py -> data/<arm>/{steps.tsv,docker_stats.tsv(own trial only),netprobe.txt}, data/host/load.tsv. Run each tick and commit.
+- Box at 06:40Z: load 46, nets 28, mem avail 78 GB.

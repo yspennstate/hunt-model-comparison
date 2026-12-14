@@ -37,7 +37,7 @@ setsid nohup $D/run.sh > /dev/null 2>&1 < /dev/null &
 setsid nohup $D/sampler.sh > /dev/null 2>&1 < /dev/null &
 sleep 100
 echo ---harbor; tail -5 $D/harbor.log | cut -c1-250
-C=""; for i in $(seq 1 15); do TID=$(ls -d $D/out/*/task__* 2>/dev/null | head -1 | sed 's#.*/task__##'); [ -n "$TID" ] && C=$(docker ps --format '{{.Names}}' | grep -E "^task__${TID}__env" | grep main | head -1); [ -n "$C" ] && break; sleep 10; done
+C=""; for i in $(seq 1 15); do TID=$(ls -d $D/out/*/task__* 2>/dev/null | head -1 | sed 's#.*/task__##'); [ -n "$TID" ] && C=$(docker ps --format '{{.Names}}' | grep -iE "^task__${TID}__env" | grep main | head -1); [ -n "$C" ] && break; sleep 10; done
 echo "trial=$TID"
 [ -z "$C" ] && { echo NO_OWN_CONTAINER; tail -20 $D/harbor.log | cut -c1-250; exit 3; }
 echo "container=$C"

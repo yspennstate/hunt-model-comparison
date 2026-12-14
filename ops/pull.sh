@@ -1,0 +1,15 @@
+# prints each arm's small result files between markers; pull.py on the laptop splits them into data/<arm>/
+for A in cx63u cx62u cx62x_canary cx63u_canary; do
+  D=~/m4t/$A; [ -d $D/out ] || continue
+  python3 ~/m4t/rows.py $D >/dev/null 2>&1
+  TID=$(ls -d $D/out/*/*__* 2>/dev/null | head -1 | sed 's#.*__##')
+  for f in steps.tsv netprobe.txt STARTED DONE; do
+    [ -f $D/$f ] && { echo "=====FILE $A/$f"; cat $D/$f; }
+  done
+  if [ -f $D/docker_stats.tsv ] && [ -n "$TID" ]; then
+    echo "=====FILE $A/docker_stats.tsv"; grep -i "$TID" $D/docker_stats.tsv
+  fi
+done
+[ -f ~/m4t/host/load.tsv ] && { echo "=====FILE host/load.tsv"; cat ~/m4t/host/load.tsv; }
+[ -f ~/m4t/cx62u/wait.log ] && { echo "=====FILE cx62u/wait.log"; cat ~/m4t/cx62u/wait.log; }
+echo "=====END"

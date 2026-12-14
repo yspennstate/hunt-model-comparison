@@ -1,0 +1,11 @@
+2026-12-14T06:32:27Z nets=21 launching
+nets_before=21
+---harbor
+Harbor could not determine or estimate the inference endpoint for agent 'codex'; no inference hosts were automatically added for this agent. Inference requests may be blocked. Use --allow-agent-host <hostname> to allow the required destination.
+trial=9QMmcnT
+NO_OWN_CONTAINER
+Harbor could not determine or estimate the inference endpoint for agent 'codex'; no inference hosts were automatically added for this agent. Inference requests may be blocked. Use --allow-agent-host <hostname> to allow the required destination.
+2026-12-14T06:38:15Z canary launch nets=20
+nets_before=20
+---harbor
+Harbor could not determine or estimate the inference endpoint for agent 'codex'; no inference hosts were automatically added for this agent. Inference requests may be blocked. Use --allow-agent-host <hostname> to allow the required destination.
