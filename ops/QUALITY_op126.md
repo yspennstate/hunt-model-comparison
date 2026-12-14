@@ -23,7 +23,7 @@ Max-effort Claude never clears s0002 inside 240 s. With no limit, Opus max passe
 
 To do: read s0042-s0050 instruction.md against s0036-s0041; compare oracle times for those steps from the cert run.
 
-## Finding 1 (11:4x IL): limits shrink while the instances grow, in module 2 (s0026-s0050)
+## Finding 1 (11:30 IL): limits shrink while the instances grow, in module 2 (s0026-s0050)
 Read from task.toml and each instruction.md's JSON:
 
 | steps | modulus | agent limit |
