@@ -48,7 +48,7 @@ Host load is recorded because arms do not all run at the same hour and the box a
   (`model_reasoning_effort`), and the session logs confirm it.
 - Harbor 0.27 is used because the agent arms need it. Certification of the hunt itself was under 0.24.
 
-## Amendments, 14 Dec 08:55-12:16 IL (his mails of 08:55, 10:27, 10:30, 10:48, 11:57, 12:16)
+## Amendments, 14 Dec 08:55-12:16 IL (requests of 08:55, 10:27, 10:30, 10:48, 11:57 and 12:16)
 - **No-helper Codex arms** (`cx63n*`, `cx62n*`): `features.multi_agent_v2.enabled=false` and
   `disable_native_tools=true`; a rollout with any `SubAgentActivity` would void the arm (none seen).
 - **No time limit** (`*_nl`, Gemini `nolim*`): every agent limit in `task.toml` is set to 86,400 s (one day);
@@ -61,7 +61,7 @@ Host load is recorded because arms do not all run at the same hour and the box a
   least one Agent call and Sonnet in `modelUsage`. Opus 5.5 failed this (0 calls), so `cl_opus55_sub` is held:
   without a call it would be a plain Opus arm under a helper label. Fable 5.2 passed (2 calls), so
   `cl_fable_sub` runs. Delegation is not forced.
-- **Gemini arms** (claude-bf0643d9's driver, `gem_*`): Gemini 4 Neon high, Neon extra high and Carbon high
+- **Gemini arms** (a separate driver, `gem_*`): Gemini 4 Neon high, Neon extra high and Carbon high
   (the highest Carbon setting the agent listed at 08:23Z). Each arm has its own agent home; a tool-name guard
   denies web, URL, browser and fetch tools, and the network reaches Google model hosts only; graders run with
   `--network none`. The driver continues after a miss; the score is still the passes in a row from step 1.
