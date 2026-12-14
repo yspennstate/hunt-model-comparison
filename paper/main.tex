@@ -23,17 +23,17 @@ vector problems with exact arithmetic. Within a module each step needs the previ
 wrong answer ends the module. Every step is graded by its own program, which recomputes the answer
 exactly. The statements carry no hints. Each step has its own time limit for the agent, from 24 to 480 seconds
 (120 seconds for 84 of the steps), on 4 cores and 8 GB of memory, with no internet: the container reaches only the agent's own model server, which we check from
-inside the container at the start of every run. The reference solution runs every step in well under the
-limit.
+inside the container at the start of every run. The reference solution scores 1.0 on every step.
 
 \paragraph{Agents.}
 OpenAI's GPT-6.3 and GPT-6.2 run through the Codex command-line agent. Each runs at ultra, extra-high and
 high reasoning effort with the helper agent that Codex can start inside a step switched off, and at ultra
 effort with the helper allowed; GPT-6.3 also runs at high with the helper. Claude Opus 5.5 and Claude Fable
 5.2 run through Claude Code at high and at maximum effort. One further arm runs Opus 5.5 with Fable 5.2 as an
-advisor it may consult. Gemini Neon at high and extra-high and Gemini Carbon at high run through Gemini's
-command-line agent. All run on the same AWS machine and on the same copy of the task. A second set of runs
-lifts the agent's time limit on every step to one day and leaves the graders unchanged. Tokens are counted
+advisor it may consult, and one runs Fable 5.2 with a Sonnet 5.5 helper it may start. Gemini Neon at high and
+extra-high and Gemini Carbon at high run through Gemini's command-line agent, only without the time limit. All
+run on the same AWS machine and on the same copy of the task. A second set of runs lifts the agent's time limit
+on every step to one day and leaves the graders unchanged. Tokens are counted
 per model, helpers and advisors included.
 
 \paragraph{Results.}
@@ -61,12 +61,11 @@ Agent & steps in a row & median s/step & input tokens (M) & output tokens (k)\\
 
 \section*{Open problems}
 \begin{enumerate}
-\item Classify each agent's first miss as a wrong answer or a timeout. The step record shows whether an
-answer file was written, but not why the agent stopped where it did.
-\item Separate the contribution of the helper agent that Codex starts inside each step. Its tokens are
-recorded, but no run here turns it off.
-\item Rerun with a longer time limit per step to see whether the order of the agents changes or only how
-far each one gets.
+\item Given the same option, Opus 5.5 never starts the smaller helper on this task, while Fable 5.2 does on
+most steps. Whether this depends on the task or on the model is open.
+\item Whether the order of the agents holds on a second long task of a different kind.
+\item How much of the gap between agents under the time limit is speed and how much is accuracy. The runs
+without a limit separate the two only once they reach the depth where the timed runs stopped.
 \end{enumerate}
 
 \section*{Code and data availability}
