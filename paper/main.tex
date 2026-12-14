@@ -21,16 +21,19 @@ The task has 21 modules of 25 steps each. Module topics include conditional cova
 over a prime field (matrix sizes from 36 to 24,576), graph profiles modulo large primes, and rational
 vector problems with exact arithmetic. Within a module each step needs the previous step's answer, so one
 wrong answer ends the module. Every step is graded by its own program, which recomputes the answer
-exactly. The statements carry no hints. The agent has 240 seconds per step on 4 cores and 8 GB of
-memory, with no internet: the container reaches only the agent's own model server, which we check from
+exactly. The statements carry no hints. Each step has its own time limit for the agent, from 24 to 480 seconds
+(120 seconds for 84 of the steps), on 4 cores and 8 GB of memory, with no internet: the container reaches only the agent's own model server, which we check from
 inside the container at the start of every run. The reference solution runs every step in well under the
 limit.
 
 \paragraph{Agents.}
-OpenAI's GPT-6.3 and GPT-6.2 models through the Codex command-line agent at ultra and high reasoning
-effort, Claude through Claude Code, and Gemini through its own command-line agent. All run on the same
-AWS machine and on the same copy of the task. Codex starts a helper agent of its own inside each step;
-we count its tokens with the main thread's.
+OpenAI's GPT-6.3 and GPT-6.2 through the Codex command-line agent at ultra, extra-high and high reasoning
+effort, each with and without the helper agent that Codex can start inside a step; Claude Opus 5.5 and
+Claude Fable 5.2 through Claude Code at high and maximum effort, and Opus 5.5 with Fable 5.2 as an advisor
+it may consult; Gemini Neon at high and extra-high and Gemini Carbon at high through Gemini's command-line
+agent. All run on the same AWS machine and on the same copy of the task. A second set of runs lifts the
+agent's time limit on every step to one day and leaves the graders unchanged. Tokens are counted per model,
+helpers and advisors included.
 
 \paragraph{Results.}
 Figure~\ref{fig:progress} shows how many steps each agent passed in a row against elapsed time, and
