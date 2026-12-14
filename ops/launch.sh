@@ -1,0 +1,43 @@
+# usage: launch.sh <arm> <agent> <model> <effort> ; arm dir ~/m4t/<arm>
+set -u
+A=$1; AG=$2; M=$3; E=$4; D=~/m4t/$A
+cd $D || exit 9
+nets=$(docker network ls -q | wc -l); echo "nets_before=$nets"; [ $nets -ge 22 ] && { echo REFUSE_NETS; exit 8; }
+rm -rf $D/out $D/DONE $D/STARTED $D/docker_stats.tsv $D/netprobe.txt; mkdir -p $D/out
+if [ "$AG" = codex ]; then
+cat > $D/run.sh <<EOF
+#!/bin/bash
+cd $D
+echo "start \$(date -u +%FT%TZ)" > $D/STARTED
+CODEX_AUTH_JSON_PATH=/home/hunt/.codex-multicalc/auth.json env -u OPENAI_API_KEY ~/.local/bin/harbor run -p $D/task -a codex -m openai/$M --ak version=0.177.3 --ak disable_web_search=true --ak 'config={"model_reasoning_effort":"$E","service_tier":"default","features":{"fast_mode":false,"ultrafast_mode":false,"multi_agent":false}}' -e docker -n 1 -o $D/out > $D/harbor.log 2>&1
+echo "rc=\$? \$(date -u +%FT%TZ)" > $D/DONE
+EOF
+else
+cat > $D/run.sh <<EOF
+#!/bin/bash
+cd $D
+echo "start \$(date -u +%FT%TZ)" > $D/STARTED
+set -a; . ~/m4t/claude_main.env; set +a
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN ~/.local/bin/harbor run -p $D/task -a claude-code -m anthropic/$M --ak version=2.1.346 -e docker -n 1 -o $D/out > $D/harbor.log 2>&1
+echo "rc=\$? \$(date -u +%FT%TZ)" > $D/DONE
+EOF
+fi
+chmod +x $D/run.sh
+cat > $D/sampler.sh <<EOF
+#!/bin/bash
+while [ ! -f $D/DONE ]; do
+  docker stats --no-stream --format '{{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}' 2>/dev/null | grep -E '__env' | sed "s/^/\$(date -u +%FT%TZ)\t/" >> $D/docker_stats.tsv
+  sleep 15
+done
+EOF
+chmod +x $D/sampler.sh
+setsid nohup $D/run.sh > /dev/null 2>&1 < /dev/null &
+setsid nohup $D/sampler.sh > /dev/null 2>&1 < /dev/null &
+sleep 100
+echo ---harbor; tail -5 $D/harbor.log | cut -c1-250
+C=""; for i in $(seq 1 15); do TID=$(ls -d $D/out/*/task__* 2>/dev/null | head -1 | sed 's#.*/task__##'); [ -n "$TID" ] && C=$(docker ps --format '{{.Names}}' | grep -E "^task__${TID}__env" | grep main | head -1); [ -n "$C" ] && break; sleep 10; done
+echo "trial=$TID"
+[ -z "$C" ] && { echo NO_OWN_CONTAINER; tail -20 $D/harbor.log | cut -c1-250; exit 3; }
+echo "container=$C"
+docker exec $C sh -c 'cat /etc/resolv.conf | head -3; getent hosts chatgpt.com api.anthropic.com; (curl -sS -m 8 -o /dev/null -w "model_host=%{http_code}\n" https://chatgpt.com/ || echo model_host_FAIL); (curl -sS -m 8 -o /dev/null -w "example=%{http_code}\n" https://example.com/ && echo EXAMPLE_REACHED_BAD) || echo example_blocked_ok; (curl -sS -m 8 -o /dev/null https://pypi.org/ && echo PYPI_REACHED_BAD) || echo pypi_blocked_ok' 2>&1 | tee $D/netprobe.txt
+ls $D/out; find $D/out -name "*.txt" -path "*agent*" | head -3
