@@ -85,7 +85,7 @@ if os.path.exists(load):
 
 note = open(sys.argv[2], encoding="utf-8").read() if len(sys.argv) > 2 else ""
 now = dt.datetime.now().strftime("%H:%M")
-html = (f"<p>Model test on AWS, {now} IL. Hunt op126, hard tier: 525 steps, 240 s each, no internet.</p>"
+html = (f"<p>Model test on AWS, {now} IL. Hunt op126, hard tier: 525 steps, a time limit per step of 24 to 480 s, no internet.</p>"
         f"<ul>{''.join(lines)}</ul>{lt}{note}<p>claude-c833554b</p>")
 open(sys.argv[1], "w", encoding="utf-8").write(html)
 print(html)
