@@ -109,3 +109,11 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - Box nets 31/31 at 08:42Z; asked 9829 to drop cert by ~8 nets.
 - op210 blind Codex review running ~/m4t/review7233z (certified tgz sha 06009a8c at ~/c024/f202_ship/opchain-op210-475-c024.tgz) -> 7233.
 - Test 2 hunt (op210 or fixed LH01): build no-limit copies for Claude, Codex, Gemini once picked; hunt/<name> contestant copy into repo.
+## 11:24 IL
+- 08:45:14Z docker address pools exhausted (31/31): five trials died at a verifier net create (cx62u s0067, cl_opus55h s0010, cx63nh s0024, cx63nx s0023, cl_opus55m_nl s0002). Marked CUT_INFRA (lower bounds); old Opus no-limit moved to cl_opus55m_nl_infra1; rerun started 09:07Z. NETMAX now 24; 9829 caps cert at 22 nets. Memory verifier_nets_exhaust_docker_pool_kill_trials_mid_chain_2026_12_14.
+- Advisor verified (cl_adv_canary: Fable served, 2 advisor calls/step). cl_opus55_adv running since 09:03Z. rows.py now splits per-model tokens from the result event's modelUsage (helper_in/out = advisor or subagent; n_rollouts = models seen).
+- Helper (sub:) never called by Opus -> plain arm. Now subp: adds append_system_prompt line; canaries subp_canary (opus) / subp_canaryf (fable), check_subp.sh needs >=1 Agent call + sonnet in modelUsage; cl_opus55_sub / cl_fable_sub depend on them. VERIFY the --ak append_system_prompt quoting landed in trial.log.
+- Queued no-limit Codex with helper: cx63u_nl, cx62u_nl (his 10:48 "just remove the time limit for them").
+- Gemini: bf06 restarted all three as nolim2 at 09:17Z (nolim1_ABORTED_sharedhome); asked why. pull.sh now pulls gem_*_raw.
+- Report 7 sent 11:28 (1a273d..); his 10:48 reply 1a273bcf ACKED. Next report ~11:58.
+- op210 blind review ~/m4t/review7233z: send REVIEW.md to 7233 when DONE.
