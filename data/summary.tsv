@@ -1,27 +1,27 @@
-arm	label	graded	consecutive_passed	first_miss	live_step	median_step_s	in_tok	cached_tok	out_tok	reasoning_tok
-cx63u	Codex gpt-6.3 ultra, helper on	142	141	s0142	-	103.0	30362364	14158464	648880	56550
-cx62u	Codex gpt-6.2 ultra, helper on	66	66		s0067	106.0	29717576	9827456	512518	35708
-cx63h	Codex gpt-6.3 high, helper on	45	44	s0045	-	111.0	4516304	4082944	117069	16798
-cx63nu	Codex gpt-6.3 ultra, no helper	42	41	s0042	-	139.0	4416729	3966720	145617	30558
-cx63nx	Codex gpt-6.3 xhigh, no helper	22	22		s0023	130.5	1707023	1499776	69968	14670
-cx63nh	Codex gpt-6.3 high, no helper	23	23		s0024	104.0	1637393	1431808	55447	7804
-cx62nu	Codex gpt-6.2 ultra, no helper	145	144	s0145	-	89.0	13542186	11944064	279831	47516
-cx62nx	Codex gpt-6.2 xhigh, no helper	49	48	s0049	-	96.0	5622935	5043072	109691	26529
-cx62nh	Codex gpt-6.2 high, no helper	28	27	s0028	-	79.0	1629576	1355776	40761	6773
-cl_opus55m	Claude Opus 5.5 max	2	1	s0002	-	249.9	417101	365297	48994	34334
-cl_opus55h	Claude Opus 5.5 high	9	9		s0010	78.0	893010	801464	46606	19146
-cl_fable	Claude Fable 5.2 max	1	0	s0001	-	283.2	140009	124531	18496	12587
-cl_fableh	Claude Fable 5.2 high	11	10	s0011	-	93.0	887795	763583	73672	31727
-cl_canary	Claude Opus 5.5 max, 2-step canary	2	1	s0002	-	236.9	493999	427034	49187	32687
-cl_canaryf	Claude Fable 5.2 max, 2-step canary	2	1	s0002	-	265.6	400952	313512	74003	51400
-cl_opus55m_nl	Claude Opus 5.5 max, no time limit	24	24		s0025	569.0	29056873	27638248	1160298	838140
-cl_fable_nl	Claude Fable 5.2 max, no time limit	18	18		s0019	1006.5	31673934	30134613	1120158	725488
-cx63nu_nl	Codex gpt-6.3 ultra, no helper, no time limit	162	162		s0163	116.0	15371992	13670400	507758	79189
-cx62nu_nl	Codex gpt-6.2 ultra, no helper, no time limit	195	195		s0196	92.0	19534996	17504256	381919	76836
-cl_opus55_adv	Claude Opus 5.5 max + Fable 5.2 advisor, no time limit	11	11		s0012	593.0	16787296	14380176	709549	209546
-cl_fable_sub	Claude Fable 5.2 max + Sonnet 5.5 helper, no time limit	18	18		s0019	703.0	32856005	30505705	1337274	824659
-cx63u_nl	Codex gpt-6.3 ultra, helper allowed, no time limit	159	159		s0160	106.0	32826014	15907968	712731	63301
-cx62u_nl	Codex gpt-6.2 ultra, helper allowed, no time limit	161	161		s0162	102.0	63820430	22855040	970150	63486
-gem_neonhigh_raw	Gemini 4 Neon high, no time limit	26	26		-	364.0	486467	1681402	222669	166173
-gem_neonxh_raw	Gemini 4 Neon extra high, no time limit	13	13		-	929.0	299368	1223682	213005	185783
-gem_best_raw	Gemini 4 Carbon high, no time limit	19	11	s0012	-	588.0	394371	1618046	206051	143016
+arm	label	graded	consecutive_passed	first_miss	live_step	median_step_s	in_tok	cached_tok	out_tok	reasoning_tok	state
+cx63u	Codex gpt-6.3 ultra, helper on	142	141	s0142	-	103.0	30362364	14158464	648880	56550	first miss at s0142 (out of time)
+cx62u	Codex gpt-6.2 ultra, helper on	66	66		s0067	106.0	29717576	9827456	512518	35708	cut at s0067 by the box (Docker ran out of networks)
+cx63h	Codex gpt-6.3 high, helper on	45	44	s0045	-	111.0	4516304	4082944	117069	16798	first miss at s0045 (out of time)
+cx63nu	Codex gpt-6.3 ultra, no helper	42	41	s0042	-	139.0	4416729	3966720	145617	30558	first miss at s0042 (out of time)
+cx63nx	Codex gpt-6.3 xhigh, no helper	22	22		s0023	130.5	1707023	1499776	69968	14670	cut at s0023 by the box (Docker ran out of networks)
+cx63nh	Codex gpt-6.3 high, no helper	23	23		s0024	104.0	1637393	1431808	55447	7804	cut at s0024 by the box (Docker ran out of networks)
+cx62nu	Codex gpt-6.2 ultra, no helper	145	144	s0145	-	89.0	13542186	11944064	279831	47516	first miss at s0145 (out of time)
+cx62nx	Codex gpt-6.2 xhigh, no helper	49	48	s0049	-	96.0	5622935	5043072	109691	26529	first miss at s0049 (out of time)
+cx62nh	Codex gpt-6.2 high, no helper	28	27	s0028	-	79.0	1629576	1355776	40761	6773	first miss at s0028 (wrong answer)
+cl_opus55m	Claude Opus 5.5 max	2	1	s0002	-	249.9	417101	365297	48994	34334	first miss at s0002 (out of time)
+cl_opus55h	Claude Opus 5.5 high	9	9		s0010	78.0	893010	801464	46606	19146	cut at s0010 by the box (Docker ran out of networks)
+cl_fable	Claude Fable 5.2 max	1	0	s0001	-	283.2	140009	124531	18496	12587	first miss at s0001 (out of time)
+cl_fableh	Claude Fable 5.2 high	11	10	s0011	-	93.0	887795	763583	73672	31727	first miss at s0011 (out of time)
+cl_canary	Claude Opus 5.5 max, 2-step canary	2	1	s0002	-	236.9	493999	427034	49187	32687	first miss at s0002 (out of time)
+cl_canaryf	Claude Fable 5.2 max, 2-step canary	2	1	s0002	-	265.6	400952	313512	74003	51400	first miss at s0002 (out of time)
+cl_opus55m_nl	Claude Opus 5.5 max, no time limit	25	25		s0026	594.0	30249117	28759059	1222196	884134	working on s0026
+cl_fable_nl	Claude Fable 5.2 max, no time limit	19	19		s0020	1019.0	35620846	33927204	1235428	802551	working on s0020
+cx63nu_nl	Codex gpt-6.3 ultra, no helper, no time limit	170	170		s0171	118.0	16240830	14462592	540260	87097	working on s0171
+cx62nu_nl	Codex gpt-6.2 ultra, no helper, no time limit	209	209		s0210	93.0	20584848	18410240	405321	80481	working on s0210
+cl_opus55_adv	Claude Opus 5.5 max + Fable 5.2 advisor, no time limit	11	11		s0012	593.0	16787296	14380176	709549	209546	working on s0012
+cl_fable_sub	Claude Fable 5.2 max + Sonnet 5.5 helper, no time limit	19	19		s0020	757.0	38518702	36003759	1475649	923930	working on s0020
+cx63u_nl	Codex gpt-6.3 ultra, helper allowed, no time limit	169	169		s0170	108.0	34914127	17011072	757774	70390	working on s0170
+cx62u_nl	Codex gpt-6.2 ultra, helper allowed, no time limit	171	171		s0172	103.0	67047904	24071936	1036291	72302	working on s0172
+gem_neonhigh_raw	Gemini 4 Neon high, no time limit	28	28		-	372.0	486467	1681402	222669	166173	last graded s0028
+gem_neonxh_raw	Gemini 4 Neon extra high, no time limit	16	16		-	682.0	299368	1223682	213005	185783	last graded s0016
+gem_best_raw	Gemini 4 Carbon high, no time limit	21	11	s0012	-	589.0	394371	1618046	206051	143016	first miss at s0012

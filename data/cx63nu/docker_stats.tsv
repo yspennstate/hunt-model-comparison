@@ -145,6 +145,7 @@
 2026-12-14T08:03:57Z	task__syrx2ii__env-harbor-docker-egress-control-sidecar-1	2.81%	20.9MiB / 246.4GiB
 2026-12-14T08:04:21Z	task__syrx2ii__env-main-1	0.00%	101.7MiB / 8GiB
 2026-12-14T08:04:21Z	task__syrx2ii__env-harbor-docker-egress-control-sidecar-1	2.27%	21.22MiB / 246.4GiB
+
 2026-12-14T08:04:40Z	task__syrx2ii__env-main-1	0.07%	95.76MiB / 8GiB
 2026-12-14T08:04:40Z	task__syrx2ii__env-harbor-docker-egress-control-sidecar-1	2.76%	26.11MiB / 246.4GiB
 2026-12-14T08:04:59Z	task__syrx2ii__env-main-1	129.88%	118.2MiB / 8GiB
@@ -183,7 +184,6 @@
 2026-12-14T08:10:15Z	task__syrx2ii__env-harbor-docker-egress-control-sidecar-1	2.77%	22.23MiB / 246.4GiB
 2026-12-14T08:10:33Z	task__syrx2ii__env-main-1	0.00%	7.352MiB / 8GiB
 2026-12-14T08:10:33Z	task__syrx2ii__env-harbor-docker-egress-control-sidecar-1	2.82%	22.86MiB / 246.4GiB
-
 2026-12-14T08:10:51Z	task__syrx2ii__env-main-1	0.00%	107.5MiB / 8GiB
 2026-12-14T08:10:51Z	task__syrx2ii__env-harbor-docker-egress-control-sidecar-1	2.51%	23.51MiB / 246.4GiB
 2026-12-14T08:11:11Z	task__syrx2ii__env-main-1	0.69%	94.71MiB / 8GiB
