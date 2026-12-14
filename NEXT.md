@@ -87,3 +87,9 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - Hunt contestant copy pushed db359ee (hunt/op126-v2-hard, no tests/solution). Second hunt: 7233 picks (LH01-387 leaning; wait for its agreed pick + wording fix), then add hunt/<name> the same way.
 - Run data: all arm out dirs stay on the box; archive each finished arm (tar) -> private yspennstate/hunts release, never this public-bound repo (rollouts hold derived answers).
 - build_ship now installs launch.sh by mv (07:45 a ship overwrote it mid-run: 'syntax error line 48' in cl_canary's launch; netprobe for cl_canary missing).
+## 10:18 IL
+- Report 5 sent 10:08 (1a27397b4be115a0). It said Opus max full arm started 10:0x: that run (and Fable max, Opus high) was built from the Codex task (allowlist chatgpt.com) and died/stopped at s0001 with EAI_AGAIN. Set aside as ~/m4t/cl_*_infra1|2 with EXCLUDED; arms rebuilt from ~/m4t/cl/task; run_queue line 22 now copies by agent. REPORT 6 MUST SAY THIS ONCE (the 10:08 Opus line was wrong).
+- Canary result stands: Opus 5.5 max and Fable 5.2 max each passed s0001 and timed out on s0002 (240 s). Tokens now read from Claude's result events (s0001 Opus: 20,671 out, 12,504 thinking).
+- rows.py: Claude branch reads claude-code.txt result usage, falls back to session transcript per-message max.
+- Test-2 Codex blind review: ~/m4t/review7233 (pid file), REVIEW.md -> 7233 by 11:00. No bwrap on box: net cut by instruction only.
+- 9829 holds cert at 6 until I message all five remaining launches are up (cx62nh + 4 Claude).

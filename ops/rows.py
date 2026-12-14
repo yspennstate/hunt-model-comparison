@@ -21,6 +21,8 @@ def toks(d):
     """Codex: sum each rollout's last total_token_usage; the first rollout (by name) is the main thread, the rest
     are helper agents. Returns [in, cached, out, reasoning, helper_in, helper_out, n_rollouts].
     Claude / other agents (no rollouts): fall back to usage lines in the agent logs, helper columns 0."""
+    if os.path.exists(f"{d}/claude-code.txt"):
+        return toks_claude(f"{d}/claude-code.txt") + [0, 0, 1]
     ro = sorted(glob.glob(f"{d}/sessions/**/*.jsonl", recursive=True))
     if ro:
         s = [0, 0, 0, 0, 0, 0, len(ro)]
@@ -41,6 +43,45 @@ def toks(d):
                 s[4] += last.get("input_tokens", 0); s[5] += last.get("output_tokens", 0)
         return s
     return toks_logs(d) + [0, 0, 0]
+
+
+def toks_claude(f):
+    """Claude Code stream-json: one usage per API message, repeated on every content block of that message, so keep
+    the last usage seen for each message id. in = input + cache writes + cache reads (the whole prompt, as Codex
+    counts it), cached = cache reads, out = output (thinking included; Claude does not report it apart)."""
+    # The stream's per-message usage is a mid-stream snapshot (output 3-7 tokens), so it is not used. A finished turn
+    # writes a "result" event with the turn's totals; a turn cut by the time limit has none, and then each message's
+    # largest usage in the session transcript is summed instead.
+    def add(s, u):
+        cr = u.get("cache_read_input_tokens", 0) or 0
+        s[0] += (u.get("input_tokens", 0) or 0) + (u.get("cache_creation_input_tokens", 0) or 0) + cr
+        s[1] += cr
+        s[2] += u.get("output_tokens", 0) or 0
+        s[3] += (u.get("output_tokens_details") or {}).get("thinking_tokens", 0) or 0
+    s = [0, 0, 0, 0]
+    for line in open(f, encoding="utf-8", errors="ignore"):
+        if '"type":"result"' in line:
+            try:
+                add(s, json.loads(line).get("usage") or {})
+            except Exception:
+                pass
+    if s[0] or s[2]:
+        return s
+    best = {}
+    for sf in glob.glob(os.path.join(os.path.dirname(f), "sessions", "**", "*.jsonl"), recursive=True):
+        for line in open(sf, encoding="utf-8", errors="ignore"):
+            if '"usage"' not in line:
+                continue
+            try:
+                m = json.loads(line).get("message") or {}
+            except Exception:
+                continue
+            u = m.get("usage")
+            if m.get("id") and u and (u.get("output_tokens") or 0) >= (best.get(m["id"], {}).get("output_tokens") or 0):
+                best[m["id"]] = u
+    for u in best.values():
+        add(s, u)
+    return s
 
 
 def toks_logs(d):
