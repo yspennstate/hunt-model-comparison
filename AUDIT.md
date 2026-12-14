@@ -45,15 +45,19 @@ arm's allowlist names its own model server, and the image bakes in the agent CLI
 
 ## Where it is hard
 
-- **Measured from the certification oracle run** (Harbor 0.24, 13 Dec 21:26Z to 14 Dec 03:52Z, all 525 steps 1.0).
-  The median step takes 27–50 s in every module, setup and verifier included. In four steps the reference
-  solver itself takes most of the agent budget: s0011 (m1) 200 s, s0084 (m4) 193 s, s0444 (m18) 214 s,
-  s0500 (m20) 205 s, measured from the previous reward to the oracle's output against a 240 s limit. An agent
-  passes these only with a solution about as efficient as the reference. These are the hunt's hard walls. In
-  s0048, s0154 and s0318 the long time is the verifier (308 s, 190 s, 222 s), which has 600 s and does not
-  count against the agent.
-- **m1 grows to n = 24,576.** The reference handles the largest instance (s0025) in under a minute, so the size
-  alone is not the wall; a brute-force dense method is.
+- **Oracle timing does not show a compute wall.** In the certification oracle run (Harbor 0.24, 13 Dec 21:26Z to
+  14 Dec 03:52Z, all 525 steps 1.0) the median step takes 27–50 s in every module, setup and verifier included.
+  About a dozen steps took 190–310 s there, in either the solver phase or the verifier phase. They are stalls on
+  the shared box (load about 40), not solver cost: s0011 took 200 s in that run and 21.5 s in an earlier oracle
+  run of the same tree. The reference solution for every step is fast. So the hunt is hard because of what the
+  agent has to work out, not because of compute:
+  - the hint-free statements;
+  - the chained answers (one wrong answer ends the module);
+  - the 240 s budget to read, think, code and write each answer.
+- **m1 grows to n = 24,576.** The reference handles the largest instance (s0025) in under a minute. A dense
+  brute-force method would not, so late m1 steps need the structured method.
+- **Box stalls can cost an agent a step.** The run records host load every 30 s and classifies each miss (see
+  PROTOCOL.md) so that a stall is not scored as a model failure.
 - **Late m18, m20 and m21 steps carry 16–26 KB of data in the text.** Reading the instance correctly
   under a 240 s budget is part of the test.
 - **Chaining.** One wrong answer inside a module fails every later step of that module. With

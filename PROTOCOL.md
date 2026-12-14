@@ -22,6 +22,19 @@ host must answer, and example.com, pypi.org and github.com must fail.
    that keeps only that module's steps. These give per-module scores. They never add to the primary score.
 3. The same rule applies to every arm, even if one arm never misses.
 
+4. **Every miss is classified before it is scored** (added 14 Dec 08:4x IL, before any miss):
+   - *wrong answer*: the agent wrote an answer file and the grader rejected it;
+   - *agent timeout*: no answer file by 240 s;
+   - *infrastructure*: the agent's first model call came more than 30 s after the step started, the model server
+     returned errors, or host load was above 60 during the step.
+   An infrastructure miss is rerun once from that step on a fresh trial of the same module and labelled as such.
+   The other two kinds stand as the score.
+
+## Amendment, 14 Dec 08:29 IL
+At his request ("Try a code 6.2 on ultra high") the 6.2 arm runs at **ultra** (arm `cx62u`), not xhigh. It
+starts with a 2-step canary and runs the full hunt only if the canary's first step passes. A 6.2 xhigh arm
+(`cx62x`) and high-effort arms may follow if there is room.
+
 ## What is recorded per step
 Step, reward, time the reward was written, step wall time (agent plus verifier), input/cached/output/reasoning
 tokens, container CPU and memory every 15 s (`docker_stats.tsv`), and host load every 30 s (`host/load.tsv`).

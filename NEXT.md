@@ -41,3 +41,10 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - His 08:29 mail 1a2733dcf6b4a530: "Try a code 6.2 on ultra high. And try the Gemini ... record how much tokens". -> cx62u (gpt-6.2-astra ultra) waiter live on box (~/m4t/cx62u/wait_launch.sh, STOP_WAIT stops it), launches when nets<22 (25 now). Tokens: rows.py records in/cached/out/reasoning per step.
 - bf06 Gemini: agy 1.5.30 on box, image gemarm:op126, sign-in waits in tmux gemsignin (link mailed to him). OK'd read-only use of cx63u/task/steps.
 - Oracle times (ops/oracle_times.out, oracle_split.out): hard walls s0011/s0084/s0444/s0500 oracle solve 193-214 s of 240 s. AUDIT.md updated.
+## 08:39 IL
+- cx63u 15/15 at 06:4xZ, ~90 s/step. Tokens now main + helper per step (rows.py v2; helper ~30-60k input per step).
+- RETRACTED the "hard walls" in AUDIT.md: s0011 oracle 200 s was a box stall (21.5 s in the earlier oracle run). Hunt hardness = hint-free text + chaining + 240 s, not compute.
+- PROTOCOL: miss classification (wrong / timeout / infrastructure -> one rerun) + 6.2 ultra amendment.
+- cx62u waiter v2 running: cx62x_canary (6.2 ultra, 2 steps) first, full arm only if s0001 = 1.0; gates nets<22 and disk>=10 GB. Log ~/m4t/cx62u/wait.log. Box nets 25, disk 12 GB.
+- auth.json host = container copy (sha prefix match), no refresh yet.
+- Report 3 due ~08:55: will go via main Gmail (tadpole 300/300).

@@ -18,6 +18,32 @@ t0 = dt.datetime.fromisoformat(started.replace("Z", "")).replace(tzinfo=dt.timez
 
 
 def toks(d):
+    """Codex: sum each rollout's last total_token_usage; the first rollout (by name) is the main thread, the rest
+    are helper agents. Returns [in, cached, out, reasoning, helper_in, helper_out, n_rollouts].
+    Claude / other agents (no rollouts): fall back to usage lines in the agent logs, helper columns 0."""
+    ro = sorted(glob.glob(f"{d}/sessions/**/*.jsonl", recursive=True))
+    if ro:
+        s = [0, 0, 0, 0, 0, 0, len(ro)]
+        for i, f in enumerate(ro):
+            last = None
+            for line in open(f, encoding="utf-8", errors="ignore"):
+                if '"token_count"' in line:
+                    try:
+                        last = (json.loads(line).get("payload", {}).get("info") or {}).get("total_token_usage") or last
+                    except Exception:
+                        pass
+            if not last:
+                continue
+            if i == 0:
+                s[0] += last.get("input_tokens", 0); s[1] += last.get("cached_input_tokens", 0)
+                s[2] += last.get("output_tokens", 0); s[3] += last.get("reasoning_output_tokens", 0)
+            else:
+                s[4] += last.get("input_tokens", 0); s[5] += last.get("output_tokens", 0)
+        return s
+    return toks_logs(d) + [0, 0, 0]
+
+
+def toks_logs(d):
     s = [0, 0, 0, 0]
     for f in glob.glob(f"{d}/**/*", recursive=True):
         if not os.path.isfile(f) or os.path.getsize(f) > 50_000_000:
@@ -64,7 +90,8 @@ for sd in sorted(glob.glob(f"{T}/steps/s*")):
         prev = rt
     iso = lambda x: dt.datetime.fromtimestamp(x, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if x else ""
     rows.append([st, reward, iso(first), iso(rt), wall] + toks(f"{sd}/agent"))
-hdr = ["step", "reward", "first_file_utc", "reward_utc", "step_wall_s", "in_tok", "cached_tok", "out_tok", "reasoning_tok"]
+hdr = ["step", "reward", "first_file_utc", "reward_utc", "step_wall_s", "in_tok", "cached_tok", "out_tok", "reasoning_tok",
+       "helper_in_tok", "helper_out_tok", "n_rollouts"]
 with open(f"{arm}/steps.tsv", "w") as fh:
     fh.write("\t".join(hdr) + "\n")
     for r in rows:
