@@ -101,3 +101,11 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - bf06 Gemini arms: neon-high, neon-xhigh, carbon-high; asked for web-tool deny proof + per-step tool grep. Gemini weekly 96% at 08:23Z.
 - Codex meter shared: proofswarm = multicalc (one account); bf06's 6.3-ultra PR QC seat will draw the same meter (f8ab 08:23Z). Meter 22 at 08:22Z, METERMAX 85.
 - Owed: Claude account meter for experment1.tok (which account? ask 805); first off-box archive of finished/excluded arm dirs to private hunts release (ask b629 if uploader covers ~/m4t); report 6 ~10:35-10:40 with the two corrections.
+## 10:48 IL
+- His 10:27 (1a273aa6) and 10:30 (1a273acb) mails ACKED: no-time-limit test (task copies ~/m4t/{cl,cx63u}_nolimit_task, every [agent]/[steps.agent] timeout 86400, verifiers unchanged; per-step limits in op126 are 45-240 s, NOT 240 everywhere); advisor/helper Claude arms; Gemini neon/carbon high/xhigh on both hunts (bf06); 30-min reports.
+- Report 6 sent 10:47 (1a273b9193853666) with three corrections. Next report ~11:15.
+- Queue lines added: cl_opus55m_nl cl_fable_nl cx63nu_nl cx62nu_nl (no deps); cl_adv_canary cl_sub_canary (2-step no-limit, top); cl_opus55_adv (dep adv canary) cl_opus55_sub cl_fable_sub (dep sub canary). launch.sh 5th arg for claude: adv:<model> (CLAUDE_CODE_ENABLE_EXPERIMENTAL_ADVISOR_TOOL=1 + config advisorModel) | sub:<model> (CLAUDE_CODE_SUBAGENT_MODEL + _FORCE).
+- CHECK on the canaries: advisor actually called? helper actually used (Agent tool calls, served sonnet)? If the model never calls them the arm equals the plain arm: say so.
+- Box nets 31/31 at 08:42Z; asked 9829 to drop cert by ~8 nets.
+- op210 blind Codex review running ~/m4t/review7233z (certified tgz sha 06009a8c at ~/c024/f202_ship/opchain-op210-475-c024.tgz) -> 7233.
+- Test 2 hunt (op210 or fixed LH01): build no-limit copies for Claude, Codex, Gemini once picked; hunt/<name> contestant copy into repo.
