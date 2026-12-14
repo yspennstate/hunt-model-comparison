@@ -20,6 +20,8 @@ ap.add_argument("--image", required=True)
 ap.add_argument("--fronts", default="")
 ap.add_argument("--max-steps", type=int, default=0)
 ap.add_argument("--out", default="zh_results.tsv")
+ap.add_argument("--min-free-gb", type=float, default=8.0)
+ap.add_argument("--stop-file", default="")
 a = ap.parse_args()
 task = os.path.abspath(a.task)
 try:
@@ -98,6 +100,11 @@ def solve(cid, name, envd):
     return rc
 
 
+def present(cid, paths):
+    rc, _ = sh(cid, " && ".join("[ -s %s ]" % q(p) for p in paths) or "true")
+    return "ok" if rc == 0 else "missing"
+
+
 def grade(cid, name, envd):
     sh(cid, "rm -rf /tests /logs/verifier && mkdir -p /logs/verifier && cp -a /hunt/tests /tests && "
             "if [ -d /hunt/steps/%s/tests ]; then cp -a /hunt/steps/%s/tests/. /tests/; fi" % (q(name), q(name)))
@@ -111,7 +118,11 @@ def restore(cid, k):
 
 
 outf = open(a.out, "a")
-print("front\tstep\treward_real\tchanged_empty\treward_empty\tchanged_off\treward_off\tsecs", flush=True)
+MODES = ("same", "empty", "off")
+HDR = "front\tstep\treward_real\t" + "\t".join("%s_%s" % (c, m) for m in MODES for c in ("changed", "rc", "reward")) + "\tsecs"
+print(HDR, flush=True)
+if os.path.getsize(a.out) == 0 if os.path.exists(a.out) else True:
+    open(a.out, "a").write(HDR + "\n")
 for f in fronts:
     fsteps = [s for s in steps if front_of(s) == f]
     if a.max_steps:
@@ -134,40 +145,48 @@ for f in fronts:
             new_art = [p for p in art if p not in prev_art] or art
             hist = [p for p in prev_art]
             # real
+            if a.stop_file and os.path.exists(a.stop_file):
+                print("STOP file", flush=True); sys.exit(0)
+            st = os.statvfs(os.path.expanduser("~"))
+            if st.f_bavail * st.f_frsize / 1e9 < a.min_free_gb:
+                print("DISK_FLOOR", flush=True); sys.exit(3)
             restore(cid, i - 1)
-            solve(cid, name, envd)
+            src = solve(cid, name, envd)
             _, hr = sh(cid, "python3 /zh/h.py hash " + " ".join(q(p) for p in new_art))
-            sh(cid, "rm -rf /snap/%d && cp -a /app /snap/%d" % (i, i))
+            sh(cid, "rm -rf /snap/%d && cp -a /app /snap/%d && rm -rf /snap/%d" % (i, i, i - 2) if i >= 2 else "rm -rf /snap/%d && cp -a /app /snap/%d" % (i, i))
             rr = grade(cid, name, envd)
             # determinism control: the same real solve again must give the same answer, or every variant looks dependent
             restore(cid, i - 1)
             solve(cid, name, envd)
             _, hr2 = sh(cid, "python3 /zh/h.py hash " + " ".join(q(p) for p in new_art))
-            row = [f, name, rr if hr == hr2 else rr + ":NONDET"]
+            row = [f, name, (rr if hr == hr2 else rr + ":NONDET") + ("" if src == 0 else ":rc%d" % src)]
             # files every step rewrites (a ledger): in both lists. After a variant they come from the REAL run of step k,
             # so the grader sees real history plus the variant's own new answer, nothing else changed.
             shared = [p for p in art if p in prev_art]
-            for mode in ("empty", "off"):
+            for mode in MODES:
                 if not hist:
-                    row += ["no_history", "-"]
+                    row += ["no_history", "-", "-"]
                     continue
                 restore(cid, i - 1)
                 sh(cid, "rm -rf /zh/keep && mkdir -p /zh/keep && for p in %s; do [ -f \"$p\" ] && mkdir -p /zh/keep$(dirname \"$p\") && cp -a \"$p\" /zh/keep\"$p\"; done"
                    % " ".join(q(p) for p in hist))
-                if mode == "empty":
+                if mode == "same":
+                    pass  # positive control: the same path with history untouched must give NO / 1.0
+                elif mode == "empty":
                     sh(cid, "python3 /zh/h.py empty " + " ".join(q(p) for p in hist))
                 else:
                     ans = [p for p in hist if re.search(r"answer\d*\.json$", p)]
                     tgt = sorted(ans, key=lambda p: int(re.search(r"(\d+)\.json$", p).group(1)) if re.search(r"(\d+)\.json$", p) else -1)[-1:] or hist[-1:]
                     sh(cid, "python3 /zh/h.py off " + q(tgt[0]))
-                solve(cid, name, envd)
+                vrc = solve(cid, name, envd)
+                vpres = present(cid, new_art)
                 _, hv = sh(cid, "python3 /zh/h.py hash " + " ".join(q(p) for p in new_art))
                 sh(cid, "cp -a /zh/keep/. / 2>/dev/null")
                 for p in shared:
                     src = "/snap/%d%s" % (i, p)
                     sh(cid, "[ -f %s ] && cp -a %s %s" % (q(src), q(src), q(p)))
                 rv = grade(cid, name, envd)
-                row += ["yes" if hv != hr else "NO", rv]
+                row += [("yes" if hv != hr else "NO") if vpres == "ok" else "missing", str(vrc), rv]
             row.append(str(int(time.time() - t0)))
             line = "\t".join(row)
             print(line, flush=True)
