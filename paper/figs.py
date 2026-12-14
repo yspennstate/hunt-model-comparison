@@ -63,7 +63,7 @@ timed = [r for r in rows if "no time limit" not in r["label"]]
 free = [r for r in rows if "no time limit" in r["label"]]
 for name, val, fmt, xl in (("fig_steps", lambda r: int(r["consecutive_passed"] or 0), lambda r: "%d   %s s/step" % (int(r["consecutive_passed"] or 0), r["median_step_s"].split(".")[0]), "steps solved in a row (of 525)"),
                            ("fig_tokens", tokens, lambda r: "%.1f M   %dk/step" % (tokens(r), round(tokens(r) * 1000 / max(1, int(r["graded"] or 1)))), "tokens used (millions)")):
-    fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.05 if name == "fig_tokens" else 1.8), gridspec_kw={"width_ratios": [len(timed), len(free)]})
+    fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.0 if name == "fig_tokens" else 1.75), gridspec_kw={"width_ratios": [len(timed), len(free)]})
     xm = max(val(r) for r in rows)  # one scale for both panels, so bars compare across them
     panel(axs[0], timed, val, fmt, "With a per-step time limit", xm)
     panel(axs[1], free, val, fmt, "Without a time limit", xm)

@@ -4,7 +4,7 @@
 \usepackage[font=footnotesize,labelfont=bf]{caption}
 \setlength{\parskip}{2pt}\renewcommand{\topfraction}{0.95}\renewcommand{\textfraction}{0.05}
 \title{\vspace{-2.2em}\Large Codex, Claude and Gemini agents on one 525-step chained computation}
-\author{Yitzchak Shmalo\\[1pt]\small Einstein Institute of Mathematics and School of Computer Science and Engineering,\\ \small The Hebrew University of Jerusalem, Israel}
+\author{Yitzchak Shmalo\\[1pt]\small Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,\\ \small The Hebrew University of Jerusalem, Jerusalem, Israel}
 \date{\vspace{-2.4em}}
 \begin{document}
 \maketitle
@@ -12,29 +12,29 @@
 \noindent\textbf{Method.} All agents get the same copy of one task, on the same AWS machine. It has 525 steps in 21 modules of 25. Within a module each step
 needs the answer of the step before it, so one wrong answer ends the module; the score of a run is the number of
 steps solved in a row. Each step is graded by its own program, which recomputes the answer exactly; the reference
-solution scores 1.0 on every step and an empty agent 0.0 under the Harbor runner~[1]. Each agent works in
+solution scores 1.0 on every step and an empty agent 0.0 under the Harbor runner~[1]. Each Codex and Claude agent works in
 a container with 4 cores, 8\,GB of memory and no internet; it reaches only the agent's model server, checked at the start of every run. With a time limit, each step has its own agent limit of 24 to 480 seconds, set when the task was built; without one, the agent's limit is one day and the graders are unchanged. GPT-6.3 and GPT-6.2 run in the Codex agent~[2]
 at ultra, extra-high and high reasoning, with or without the helper agent Codex may start. Claude Opus~5.5 and
 Fable~5.2 run in Claude Code~[3] at high and maximum effort, one with a Fable advisor and one with a
-Sonnet helper. Gemini Neon and Carbon run in Gemini's command-line agent. Tokens, helpers and advisors included, come from each runner's records. Four timed runs that the machine stopped at one moment, when it ran out of
+Sonnet helper. Gemini Neon and Carbon run in Gemini's command-line agent under their own driver, which retries a step after an agent error. Tokens, helpers and advisors included, come from each runner's records. Four timed runs that the machine stopped at one moment, when it ran out of
 container network addresses, are left out; their files stay in the repository.
 
-\begin{center}
+\vspace{-0.9em}\begin{center}
 \centering
 \includegraphics[width=\linewidth]{fig_steps.pdf}\\[-2pt]
 \includegraphics[width=\linewidth]{fig_tokens.pdf}
 \captionof{figure}{Top: steps solved in a row, with the median seconds per step. Bottom: tokens used (input including cached
 input, plus output), with tokens per graded step. A star marks a run still going on 14 December 2026 at 14:30 Israel
 time, so its count is a lower bound.}\label{fig}
-\end{center}
+\end{center}\vspace{-1.1em}
 
 \noindent\textbf{Results.} The 20 runs in the figure solved 943 steps between them. With the time limit, the best
 runs were GPT-6.2 at ultra without the helper (144 steps) and GPT-6.3 at ultra with it (141); both stopped on a step
-whose limit they ran past, not on a wrong answer. The Claude models at maximum effort ran past the limit on the first steps. Without a limit, no run has yet given a wrong answer. The four Codex runs
+whose limit they ran past, not on a wrong answer. The Claude models at maximum effort ran past the limit on the first steps. Without a limit, no Codex or Claude run has yet given a wrong answer, and no Gemini run has failed a graded step. The four Codex runs
 lead with 91 to 124 steps at about 90 to 120 seconds a step; the Claude runs have 10 to 17 steps at 540 to 930
-seconds a step, and the Gemini runs 5 to 13. The GPT-6.2 run with the helper has used three times the tokens of the
-run without it, for fewer steps.
-Per-step times, rewards, tokens, container load and the scripts are at
+seconds a step, and the Gemini runs 5 to 13. GPT-6.2 with the helper uses 472,000 tokens a step,
+against 115,000 without it.
+All data and scripts:
 \url{https://github.com/yspennstate/hunt-model-comparison}.
 
 \noindent{\footnotesize\textbf{Funding.} ERC grant 101041711; the Simons Foundation (Collaboration on the Mathematical and
