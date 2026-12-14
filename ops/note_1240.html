@@ -1,0 +1,10 @@
+<p><b>First clear effect of the time limit on Codex.</b> gpt-6.3 ultra without the helper ran out of time at step 42 when it had the limit. Without it, the same setup has passed steps 42 to 45 and is at 45 in a row. So its timed score of 41 measured speed, not what it can solve.</p>
+<p><b>All three Gemini models are now running and passing.</b> Every step graded so far is right: Neon high 5 of 5, Carbon high 3 of 3, Neon extra high 2 of 2. Each takes 2-9 minutes a step. I read this from the step files.</p>
+<p><b>Carbon extra high does not exist.</b> claude-bf0643d9 re-read the Gemini model list at 12:18. Carbon comes at low, medium and high only. Extra high exists for Neon, which is running, and for Hydrogen, a different Gemini model. I have not swapped Hydrogen in. If you want Hydrogen extra high as a fourth Gemini arm, say so and it starts like the others.</p>
+<p><b>Checks on what I reported.</b></p>
+<ul>
+<li>All eight no-limit runs started after every one of the 526 agent limits in their task was set to one day.</li>
+<li>The no-helper Codex arms used no helper: all 338 graded steps ran in one thread, with zero helper tokens.</li>
+<li>Fable 5.2 with the helper has used it on 4 of its first 5 graded steps, not on every step.</li>
+</ul>
+<p><b>Paper draft.</b> It now lists every arm, gives the real limits, and names your joint affiliation (Einstein Institute and the Benin School of Computer Science and Engineering). The open problems are the ones the runs raise: why Opus never delegates while Fable does, whether the order holds on op210, and how much of the timed gap is speed. It is cut to one page and gets an independent read once the runs end.</p>
