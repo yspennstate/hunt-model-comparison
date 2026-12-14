@@ -1,0 +1,1 @@
+Verified receipt hashes, exact replay of normalized tables, every embedded file, row totals, and overlap check.

@@ -4,6 +4,10 @@ Codex, Claude and Gemini agents on one 525-step chained computation (the op126 h
 and tokens of every step. All runs are on one AWS machine with no internet access: Codex and Claude under
 Harbor, Gemini under its own driver.
 
+[Final stop report](analysis/owner-stop/Long_Horizon_Benchmarking.pdf) · [Metrics](analysis/owner-stop/Hunt_data.zip) · [Replay and cutoff](analysis/owner-stop/README.md)
+
+The comparison ended on 14 December 2026. The cutoff is 21:33:41 UTC. Twenty settings earned 2,153 consecutive passes across the same 525-step task. Four interrupted trials are separate. The final data supersede the live snapshots below.
+
 ## The hunt
 
 `hunt/op126-v2-hard/` holds the task as the agents see it: `task.toml`, the image definition in
@@ -43,12 +47,12 @@ container built from the same image, reaching only Google's model servers throug
 Two rounds:
 
 1. With a time limit per step (24 to 480 seconds, set when the task was built). These runs have ended.
-2. With no time limit. Four Codex, four Claude and three Gemini runs are still going.
+2. With one day per solver step. The operator stopped six unbroken streaks. Four Claude settings had reached service limits and Carbon had already missed a grade.
 
-`data/summary.tsv` has one row per arm: steps graded, steps solved in a row, the first miss, the step
+The archived live snapshot in `data/summary.tsv` has one row per arm: steps graded, steps solved in a row, the first miss, the step
 running now, the median seconds a step, input, cached, output and reasoning tokens, and its state (first miss and why, cut by the machine, or still working). Each arm's folder
 under `data/` has `steps.tsv` (one row per step), `docker_stats.tsv` (machine use) and `netprobe.txt` (the
-network check). `reports/` has the latest progress report and the two figures.
+network check). `reports/` holds interim progress reports and figures.
 
 Tokens (Codex arms): `in_tok` counts every input token sent to the model, including the part served from the provider's prompt
 cache; `cached_tok` is that cached part (already inside `in_tok`, not added to it). For Codex arms with the
@@ -61,8 +65,7 @@ Gemini token rows count every try of a step, failed tries included.
 ## The paper
 
 `paper/main.tex` and `paper/main.pdf` are a one-page summary with the two figures, drawn from a fixed
-snapshot of `data/summary.tsv` taken at 14:30 Israel time on 14 December 2026. The counts will be updated
-when the runs finish.
+snapshot of `data/summary.tsv` taken at 14:30 Israel time on 14 December 2026. The final stop report and all measured data are linked above.
 
 ## Earlier attempt on a Mac
 

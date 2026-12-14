@@ -1,0 +1,37 @@
+{
+  "evidence_sha256": {
+    "observations.zip": "f2953fe7daa8fb1d325376bbada084a7628f1416f7e945453ec85a93b9d2d10e",
+    "supplement.zip": "a30ab957dcaa9c3e8bd5f962af68bd9eb7ee6a99098697c677ebd6701dd97c5f",
+    "attempts.zip": "9124f7e66138ee80b46d2e63286def2e646393e37b07f8e8042dd669f4370dd9"
+  },
+  "stop_flag_utc": "2026-12-14T21:33:41.896326830+00:00",
+  "comparisons": 20,
+  "network_interruptions": 4,
+  "prefix_passes": 2153,
+  "counted_steps": 2163,
+  "all_passes": 2168,
+  "other_runs": 22,
+  "complete_token_records": 20,
+  "after_stop": [
+    [
+      "cx62u_nl",
+      370,
+      0.0
+    ],
+    [
+      "cx63nu_nl",
+      334,
+      0.0
+    ],
+    [
+      "cx63u_nl",
+      364,
+      1.0
+    ],
+    [
+      "cx63u_nl",
+      365,
+      0.0
+    ]
+  ]
+}

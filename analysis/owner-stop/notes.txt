@@ -1,0 +1,17 @@
+Reading the OP126 data
+14 December 2026, UTC
+
+Open the PDF attachment panel to extract the tab-separated run and step tables. The ZIP also contains the matched comparison, the archived machine metrics, the grade checks and the provider records used in the calculations.
+
+The study used the hard wording of one 525-step chain. Its 21 modules contain 25 consecutive steps apiece. The primary score counts successes from the beginning until the first miss or interruption. A verifier success counts even when the runner also recorded a timeout or quota warning. A failing result caused by provider limits is an interruption. Wall times include grading. Harbor wall time is the interval between consecutive reward timestamps, beginning with the job start. Gemini times come from its driver.
+
+The strict cutoff is the OP126 stop record at 21:33:41.896326830 UTC. The receipt directory name is an epoch timestamp in nanoseconds. The host wrote one more accepted grade for the GPT-6.3 helper setting at 21:34:01, followed by an unsuccessful grade at 21:34:25. Both stay in the step data. The paper uses the earlier cutoff for every setting. Four other timed trials stopped when the host exhausted Docker networks. The interruptions table keeps them out of the main comparison. Pilots and retries have separate evidence files.
+
+The total of the scores counts the same step once for each setting that passed it. There are 525 distinct tasks. Token totals and times cover each comparison up to its first miss, including that miss. Later modules, incomplete attempts, and technical interruptions remain in the data. Carbon's driver resumed at a later module. The endpoint of the matched comparison is the longest prefix all four extended Codex runs passed.
+
+Read the normalized results tables for totals. The first observation export is a raw intermediate record. Its provisional helper split and partial client tables are superseded by the reconstructed rows. Inputs include cached reads once. Outputs include any separately reported reasoning component once. The clients use different tokenizers. For Codex, each session contributes its last usage count. Parent and helper roles use the first session metadata event. For Gemini, sum the individual attempts, including failures, and add cache reads to the client's reported input. For Claude, count each model's cumulative usage once at the end of the step, including advisor and helper activity. If a timed call lacks a final event, the observation uses the maximum recorded output for each distinct message ID and its accompanying input. A missing value is unknown. Provider cost fields are telemetry, not invoices. Billed dollars and the cost of building the benchmark are unavailable.
+
+Sources are grouped by the collection pass. Observations contains the initial trial inventory, step rows, client tables and host and container samples. The raw host table groups three load averages in a single tab field despite its seven-column header. Supplement contains verifier readbacks, client events and a redacted stop log. Attempts contains Gemini grades, all recorded tries and pseudonymous per-session Codex counters. The raw evidence excludes answer files, instructions, model responses and credentials.
+
+The four interrupted timed counts are bounds. Start times, helpers, retries and shared-host load differ between settings. These records cannot isolate model quality or the effect of memory. A separate study on a fresh certified task is needed.
+

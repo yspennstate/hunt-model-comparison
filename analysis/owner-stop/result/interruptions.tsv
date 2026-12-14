@@ -1,0 +1,5 @@
+arm	label	day	score	graded	all_passes	event	miss	end	median_s	total_s	token_steps	observed_tokens	total_tokens	tokens_per_grade
+cl_opus55h	cl_opus55h	0	9	9	9	docker network		2026-12-14T08:40:42+00:00	78.0	885.897	9	939616	939616	104401.78
+cx62u	cx62u	0	66	66	66	docker network		2026-12-14T08:41:05+00:00	106.0	7703.112	66	30230094	30230094	458031.73
+cx63nh	cx63nh	0	23	23	23	docker network		2026-12-14T08:41:29+00:00	104.0	2522.479	23	1692840	1692840	73601.74
+cx63nx	cx63nx	0	22	22	22	docker network		2026-12-14T08:40:00+00:00	130.5	2879.209	22	1776991	1776991	80772.32
