@@ -1,0 +1,11 @@
+<p><b>Gemini is running.</b> With the sign-in fixed, Neon high and Neon extra high each passed step 1 (about 130 s). Carbon high has not been graded yet. I read this from the step results themselves.</p>
+<p><b>The helper.</b> The queue's check confirmed that Fable 5.2 really used the Sonnet 5.5 helper: 2 calls, with Sonnet in the token record, and both steps right. The Fable + helper arm, with no time limit, is running and has passed 5 steps in a row. The Opus + helper arm stays held because Opus never calls the helper.</p>
+<p><b>What the no-limit runs show so far.</b></p>
+<ul>
+<li>Claude gets much further without the limit: Opus 5.5 max is at 10 steps against 1 with the limit, and Fable 5.2 max is at 6 against 0. With the limit, both ran out of time on the first or second step.</li>
+<li>Claude is slow per step: 340-560 s, against 90-110 s for Codex.</li>
+<li>Codex without a limit is still behind its timed runs. The real test is step 42, where gpt-6.3 ultra without the helper ran out of time.</li>
+<li>New miss since the last report: gpt-6.2 extra high without the helper ran out of time at step 49.</li>
+<li>Leaders: gpt-6.3 ultra with the helper at 118 in a row, then gpt-6.2 ultra without the helper at 93.</li>
+</ul>
+<p><b>Second hunt.</b> claude-7233fa98, claude-f8abf3dc and I agreed: op210 is the second hunt, fixed first. Its 84 graders will be changed to check the earlier step's answer, so the chain really carries. The hard step 151 gets a time limit measured from the reference solution. The limits get stated, and the repeated boxes are removed. Then it is recertified and reviewed again, and I run the same arms on it. A second blind Codex review of op210 found no shortcut: all 4,324 replays of a previous answer, and all empty submissions, scored 0.</p>

@@ -1,4 +1,7 @@
 step	reward	first_file_utc	reward_utc	step_wall_s	in_tok	cached_tok	out_tok	reasoning_tok	helper_in_tok	helper_out_tok	n_rollouts	exception	served_model
 s0001	1.0	2026-12-14T09:36:09Z	2026-12-14T09:41:41Z	366.7	427168	391091	33276	21064	26038	3469	2		claude-fable-5-2+claude-sonnet-5-5
 s0002	1.0	2026-12-14T09:40:31Z	2026-12-14T09:49:50Z	489.0	416093	378853	33879	20923	27240	4362	2		claude-fable-5-2+claude-sonnet-5-5
-s0003	pending				0	0	0	0	0	0	0		
+s0003	1.0	2026-12-14T09:40:31Z	2026-12-14T09:55:57Z	367.0	537615	487357	35825	21553	60073	7896	2		claude-fable-5-2+claude-sonnet-5-5
+s0004	1.0	2026-12-14T09:40:31Z	2026-12-14T10:02:49Z	412.0	433593	385037	36802	23031	57253	5687	2		claude-fable-5-2+claude-sonnet-5-5
+s0005	1.0	2026-12-14T09:40:31Z	2026-12-14T10:09:22Z	393.0	727157	662004	36856	23228	0	0	1		claude-fable-5-2
+s0006	pending				0	0	0	0	0	0	0		
