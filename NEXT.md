@@ -93,3 +93,11 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - rows.py: Claude branch reads claude-code.txt result usage, falls back to session transcript per-message max.
 - Test-2 Codex blind review: ~/m4t/review7233 (pid file), REVIEW.md -> 7233 by 11:00. No bwrap on box: net cut by instruction only.
 - 9829 holds cert at 6 until I message all five remaining launches are up (cx62nh + 4 Claude).
+## 10:26 IL
+- 08:2xZ verified: rebuilt cl_opus55m (start 08:18:19Z) passed s0001 in 236.9 s, served opus only, no exception; cl_fable (08:22:02Z) running; both containers anthropic=404 reachable, example.com blocked. Token only in ~/m4t/claude_main.env (grep of ~/m4t/cl*).
+- rows.py adds exception + served_model columns (shipped). report.py still needs: first_miss labelled infra when exception is not AgentTimeoutError.
+- Queue restart (line-22 fix) DEFERRED: running queue pid 975396 still has the old loop in memory; restart when no m4t_launch.sh runs. cl_opus55h/cl_fableh/cx62nh task dirs: cl ones prebuilt from cl/task; cx62nh not yet built (old loop builds from cx63u = right for Codex).
+- Test-2 pick: Codex blind REVIEW -> PICK X (LH01-387), file C:/Users/owner/math_projects/p02_precheck_7233/hunt_pick/REVIEW_codex.md, sent to 7233. Gemini + Claude also X. 7233 corrected: s0151 is NOT a grader fault. LH01 = 147 independent modules, easy tier (report 5 called it long-horizon state: correct in report 6).
+- bf06 Gemini arms: neon-high, neon-xhigh, carbon-high; asked for web-tool deny proof + per-step tool grep. Gemini weekly 96% at 08:23Z.
+- Codex meter shared: proofswarm = multicalc (one account); bf06's 6.3-ultra PR QC seat will draw the same meter (f8ab 08:23Z). Meter 22 at 08:22Z, METERMAX 85.
+- Owed: Claude account meter for experment1.tok (which account? ask 805); first off-box archive of finished/excluded arm dirs to private hunts release (ask b629 if uploader covers ~/m4t); report 6 ~10:35-10:40 with the two corrections.

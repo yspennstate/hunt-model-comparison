@@ -107,6 +107,45 @@ def toks_logs(d):
     return s
 
 
+def step_exceptions(res):
+    """step name -> exception type recorded by Harbor for that step ('' when none)."""
+    out = {}
+
+    def walk(o, cur=None):
+        if isinstance(o, dict):
+            cur = o.get("step_name", cur)
+            if cur and o.get("exception_type"):
+                out[cur] = o["exception_type"]
+            for v in o.values():
+                walk(v, cur)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, cur)
+    try:
+        walk(json.load(open(res)))
+    except Exception:
+        pass
+    return out
+
+
+def served(d):
+    """Models that answered in this step (Claude: message.model of assistant events); '' for Codex."""
+    f = f"{d}/claude-code.txt"
+    if not os.path.exists(f):
+        return ""
+    ms = set()
+    for line in open(f, encoding="utf-8", errors="ignore"):
+        if '"assistant"' in line and '"model"' in line:
+            try:
+                m = (json.loads(line).get("message") or {}).get("model")
+            except Exception:
+                m = None
+            if m:
+                ms.add(m)
+    return "+".join(sorted(ms))
+
+
+EXC = step_exceptions(f"{T}/result.json")
 rows, prev = [], t0
 for sd in sorted(glob.glob(f"{T}/steps/s*")):
     st = os.path.basename(sd)
@@ -130,9 +169,9 @@ for sd in sorted(glob.glob(f"{T}/steps/s*")):
     if rt:
         prev = rt
     iso = lambda x: dt.datetime.fromtimestamp(x, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if x else ""
-    rows.append([st, reward, iso(first), iso(rt), wall] + toks(f"{sd}/agent"))
+    rows.append([st, reward, iso(first), iso(rt), wall] + toks(f"{sd}/agent") + [EXC.get(st, ""), served(f"{sd}/agent")])
 hdr = ["step", "reward", "first_file_utc", "reward_utc", "step_wall_s", "in_tok", "cached_tok", "out_tok", "reasoning_tok",
-       "helper_in_tok", "helper_out_tok", "n_rollouts"]
+       "helper_in_tok", "helper_out_tok", "n_rollouts", "exception", "served_model"]
 with open(f"{arm}/steps.tsv", "w") as fh:
     fh.write("\t".join(hdr) + "\n")
     for r in rows:
