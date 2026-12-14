@@ -117,3 +117,7 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - Gemini: bf06 restarted all three as nolim2 at 09:17Z (nolim1_ABORTED_sharedhome); asked why. pull.sh now pulls gem_*_raw.
 - Report 7 sent 11:28 (1a273d..); his 10:48 reply 1a273bcf ACKED. Next report ~11:58.
 - op210 blind review ~/m4t/review7233z: send REVIEW.md to 7233 when DONE.
+- 11:3x op210 blind review DONE: FIX FIRST (84 ineffective history deps, unstated grader limits, bottlenecks, repeated boxes, local ids; all 475 refs pass offline). Copy C:/Users/owner/math_projects/p02_precheck_7233/hunt_pick/REVIEW_codex_op210.md, sent to 7233. Test-2 hunt waits on 7233/f8ab fixing LH01 or op210.
+- subp canaries launched 09:19Z (opus) / 09:23Z (fable); run.sh carries append_system_prompt. NEXT: read check_subp result (queue.log "check subp_canary") - FAIL => tell him helper still unused, do not run sub arms.
+- bf06 09:24Z: nolim1 aborted because three arms shared one agy home (could read each other's work); nolim2 has per-arm homes and guard logs ~/agyarm/home_<arm>/.gemini/nonet_tool_guard.log; retries capped 6/step. Put in report 8.
+- OWED: report 8 ~11:58 IL; paper (one page, lint, audit); quality pass of op126 (his 10:27 'do some quality stuff for both hunts'); release-asset upload of transcripts per finished arm after token scan; checklist T-20261214-015 note.
