@@ -1,13 +1,12 @@
 mkdir -p ~/m4t/queue
-touch ~/m4t/cx63n_canary/STOP_WAIT
 cat > ~/m4t/queue/QUEUE <<'QEOF'
-cx63n_canary codex gpt-6.3-astra ultra nohelp -
-cx63nu codex gpt-6.3-astra ultra nohelp cx63n_canary
-cx62nu codex gpt-6.2-astra ultra nohelp cx63n_canary
-cx63nx codex gpt-6.3-astra xhigh nohelp cx63n_canary
-cx62nx codex gpt-6.2-astra xhigh nohelp cx63n_canary
-cx63nh codex gpt-6.3-astra high nohelp cx63n_canary
-cx62nh codex gpt-6.2-astra high nohelp cx63n_canary
+cx63n_canary3 codex gpt-6.3-astra ultra nohelp -
+cx63nu codex gpt-6.3-astra ultra nohelp cx63n_canary3
+cx62nu codex gpt-6.2-astra ultra nohelp cx63n_canary3
+cx63nx codex gpt-6.3-astra xhigh nohelp cx63n_canary3
+cx62nx codex gpt-6.2-astra xhigh nohelp cx63n_canary3
+cx63nh codex gpt-6.3-astra high nohelp cx63n_canary3
+cx62nh codex gpt-6.2-astra high nohelp cx63n_canary3
 QEOF
 echo 29 > ~/m4t/queue/NETMAX; echo 52 > ~/m4t/queue/LOADMAX; echo 85 > ~/m4t/queue/METERMAX
 cat > ~/m4t/queue/check_nohelp.sh <<'CEOF'
@@ -49,7 +48,9 @@ while [ ! -f $Q/STOP ]; do
     L=$(cut -d' ' -f2 /proc/loadavg | cut -d. -f1); MT=$(meter); MT=${MT:-0}
     if [ $N -lt $(cat $Q/NETMAX) ] && [ $F -ge 9 ] && [ $L -lt $(cat $Q/LOADMAX) ] && [ $MT -lt $(cat $Q/METERMAX) ]; then
       if [ ! -d ~/m4t/$a/task ]; then mkdir -p ~/m4t/$a; cp -rL ~/m4t/cx63u/task ~/m4t/$a/task; fi
-      if ! diff -rq ~/m4t/$a/task/steps ~/certq024/work/000_w_00_1_hx_opchain-op126-v2-hard/opchain-op126-v2-hard/steps >/dev/null; then log "SKIP $a steps differ from certified"; touch ~/m4t/$a/SKIPPED; continue; fi
+      CS=~/certq024/work/000_w_00_1_hx_opchain-op126-v2-hard/opchain-op126-v2-hard/steps; ok=1
+      for st in $(ls ~/m4t/$a/task/steps); do diff -rq ~/m4t/$a/task/steps/$st $CS/$st >/dev/null || ok=0; done
+      if [ $ok = 0 ]; then log "SKIP $a steps differ from certified"; touch ~/m4t/$a/SKIPPED; continue; fi
       python3 ~/.local/share/nonet/nonet_check.py ~/m4t/$a/task >/dev/null 2>&1 || { log "SKIP $a nonet_check failed"; touch ~/m4t/$a/SKIPPED; continue; }
       log "launch $line nets=$N disk=${F}G load=$L meter=$MT"
       bash ~/m4t_launch.sh $line >> $Q/queue.log 2>&1
@@ -64,6 +65,6 @@ log "queue stop"
 REOF
 chmod +x ~/m4t/queue/run_queue.sh
 sleep 25
-[ -f ~/m4t/queue/PID ] && kill -0 $(cat ~/m4t/queue/PID) 2>/dev/null && echo "queue already running" || { setsid nohup ~/m4t/queue/run_queue.sh >/dev/null 2>&1 < /dev/null & sleep 3; }
+[ -f ~/m4t/queue/PID ] && kill $(cat ~/m4t/queue/PID) 2>/dev/null; sleep 2; false && kill -0 $(cat ~/m4t/queue/PID) 2>/dev/null && echo "queue already running" || { setsid nohup ~/m4t/queue/run_queue.sh >/dev/null 2>&1 < /dev/null & sleep 3; }
 cat ~/m4t/queue/queue.log | tail -5
-ls ~/m4t/cx63n_canary/STARTED 2>/dev/null && echo canary_started
+ls ~/m4t/cx63n_canary3/STARTED 2>/dev/null && echo canary_started

@@ -73,3 +73,9 @@ NEXT: probe box (ops/probe1.sh) -> audit hunt tree -> fix 0.24 Codex DNS stall (
 - Claude token: use 805cf493's catcher window; .tok lands in C:/Users/owner/.claude_seat_tokens/<name>.tok; 805 tells me the path. Then ops/ship_token.py (edit TOK path) -> ~/m4t/claude_main.env, then add cl_fable / cl_opus55h lines to QUEUE (claude agent; effort env var in claude_main.env).
 - Codex meter multicalc76: 18% at 06:16Z -> 19% at 07:07Z; resets 1797746928 (about 20 Dec 07:28Z). 9 arms x 525 steps may not fit: estimate per-step once no-help arms run, tell him.
 - Pushed main f4a0342. Paper on local branch paper-draft (c29e32d), unpushed: guard needs "connected to Math Brain" on one line + funding paragraph w/ Google credit and Axia BRAG.
+## 09:35 IL
+- Report 4 sent 09:35 (1a27379113eb192b). Mail 1a27355982e0dedc still NOT acked: ack once a no-helper arm runs.
+- canary2 (full 525, hide_spawn_agent) still had helper -> stopped (TERM), EXCLUDED file. canary3 (2 steps, features.multi_agent_v2={enabled=false,disable_native_tools=true}) launched 07:32:52Z by queue pid 3283352. Pass = 1 rollout/step, [features.multi_agent_v2] in config.toml, spawn mentions << 22. If it fails: agents.max_depth=0 (V1 gate), check against tag rust-v0.177.3 not HEAD.
+- report.py/pull.sh now list all 14 arms; Gemini rows live at ~/m4t/gem_*/<trial>/steps.tsv (bf06), not yet pulled.
+- paper-draft branch pushed (back matter); its declaration claims a Codex audit and Gemini participation that have not happened yet, and it's 3 pages (he asked one): fix before any merge.
+- My token window closed; his token comes via 805's catcher -> C:/Users/owner/.claude_seat_tokens/<name>.tok.

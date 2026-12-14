@@ -1,5 +1,5 @@
 # prints each arm's small result files between markers; pull.py on the laptop splits them into data/<arm>/
-for A in cx63u cx62u cx62x_canary cx63u_canary; do
+for A in cx63u cx62u cx63h cx63nu cx63nx cx63nh cx62nu cx62nx cx62nh cl_fable cl_opus55h cx62x_canary cx63u_canary cx63n_canary2 cx63n_canary3; do
   D=~/m4t/$A; [ -d $D/out ] || continue
   python3 ~/m4t/rows.py $D >/dev/null 2>&1
   TID=$(ls -d $D/out/*/*__* 2>/dev/null | head -1 | sed 's#.*__##')

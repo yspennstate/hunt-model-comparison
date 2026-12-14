@@ -3,8 +3,13 @@ Writes the HTML body of the 30-minute report and data/summary.tsv (one row per a
 import csv, glob, os, sys, statistics as st, datetime as dt
 
 repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ARMS = {"cx63u": "Codex gpt-6.3 ultra", "cx62u": "Codex gpt-6.2 ultra", "cx62x": "Codex gpt-6.2 xhigh",
-        "cl": "Claude (main account)", "gem": "Gemini (agy)"}
+ARMS = {"cx63u": "Codex gpt-6.3 ultra, helper on", "cx62u": "Codex gpt-6.2 ultra, helper on",
+        "cx63h": "Codex gpt-6.3 high, helper on",
+        "cx63nu": "Codex gpt-6.3 ultra, no helper", "cx63nx": "Codex gpt-6.3 xhigh, no helper",
+        "cx63nh": "Codex gpt-6.3 high, no helper", "cx62nu": "Codex gpt-6.2 ultra, no helper",
+        "cx62nx": "Codex gpt-6.2 xhigh, no helper", "cx62nh": "Codex gpt-6.2 high, no helper",
+        "cl_fable": "Claude Fable (main account)", "cl_opus55h": "Claude Opus 5.5 high (main account)",
+        "gem_neonhigh": "Gemini Neon high", "gem_neonxh": "Gemini Neon extra high", "gem_best": "Gemini, best other model"}
 
 
 def arm_rows(a):
