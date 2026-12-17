@@ -85,3 +85,7 @@ snapshot of `data/summary.tsv` taken at 14:30 Israel time on 14 December 2026. T
 
 `runs/codex-6.3-ultra-mac2/` and the first Gemini run were started on a Mac mini before the test moved to
 the AWS machine. Those runs were stopped and are kept only as a record; they are not part of the comparison.
+
+## Equal time for every run
+
+The runs without a per-step limit did not all get the same amount of time: Codex and Gemini Neon were stopped at the cutoff after 11.4 to 12.6 hours, and the four Claude runs hit their usage limit after 10.8 to 11.6 hours. [analysis/equal-time](analysis/equal-time) gives every run the same whole-hunt budget of 10.84 hours, the earliest of these runs to be cut off, and counts the steps it had passed in a row by then. Nothing is rerun; the counts come from the recorded time of each graded step. Within 10.84 hours, GPT-6.2 at ultra effort passed 359 steps, the other Codex settings 291 to 334, Gemini Neon at high effort 65, and the Claude settings 15 to 38.
