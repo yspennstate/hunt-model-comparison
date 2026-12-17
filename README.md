@@ -1,4 +1,4 @@
-# State-of-the-Art AI Agents on a 525-Step Long-Horizon Computation: Codex, Claude and Gemini
+# A State-of-the-Art Long-Horizon Benchmark: 525 Chained Computational Steps for Codex, Claude and Gemini
 
 This repository compares state-of-the-art Codex, Claude and Gemini agents on one long-horizon task, a
 525-step chained computation (the op126 hunt), and records the score, time and tokens of every step. All runs are on one AWS machine with no internet access: Codex and Claude under
@@ -7,6 +7,20 @@ Harbor, Gemini under its own driver.
 [Final stop report](analysis/owner-stop/Long_Horizon_Benchmarking.pdf) · [Metrics](analysis/owner-stop/Hunt_data.zip) · [Replay and cutoff](analysis/owner-stop/README.md)
 
 The comparison ended on 14 December 2026. The cutoff is 21:33:41 UTC. Twenty settings earned 2,153 consecutive passes across the same 525-step task. Four interrupted trials are separate. The final data supersede the live snapshots below.
+
+## Why it is a state-of-the-art benchmark
+
+- **Long horizon.** The task is 525 steps in 21 modules of 25, and each step reads the answers the earlier steps wrote. One wrong answer ends its module, so a score counts unbroken, exactly correct work. The best runs passed more than 400 steps in a row.
+- **Hard computations.** Every step is an exact computation over a structure large enough that the agent has to choose the algorithm itself. The step text states the object and the required output, never the method. The modules cover:
+  - determinants of covariance matrices over a finite field;
+  - weighted sums over subsets, sign assignments and matchings, under residue and parity constraints;
+  - classes of label words up to rotation;
+  - exact moments and probabilities for random graphs, percolation-type edge models and threshold models;
+  - maximum-score supports, counted with their multiplicity.
+
+  These call for dynamic programming, transfer matrices, character sums and symmetry reduction, together with modular arithmetic.
+- **Exact grading, no shortcuts.** Each step is graded by its own program, which recomputes the answer. The reference solution scores 1.0 on every step and an empty agent scores 0.0. The agents run in containers with no internet, reaching only their model's server. All of them get the same machine and the same task.
+- **Frontier agents.** The comparison covers GPT-6.3 and GPT-6.2 in Codex at ultra, extra-high and high reasoning, Claude Opus 5.5 and Fable 5.2 in Claude Code, and Gemini Neon and Carbon.
 
 ## The hunt
 
