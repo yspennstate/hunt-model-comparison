@@ -1,1 +1,0 @@
-C=$(docker ps --format "{{.Names}}" | grep -i p9foctz | grep main | head -1); docker exec $C sh -c "B=\$(readlink -f \$(command -v claude)); grep -aoE \".{0,40}ADVISOR_TOOL.{0,10}\" \$B | head -4; grep -aoE \"advisorModel.{0,120}\" \$B | head -3; grep -aoE \".{0,60}CLAUDE_CODE_SUBAGENT_MODEL.{0,60}\" \$B | head -2"

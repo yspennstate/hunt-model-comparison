@@ -1,7 +1,0 @@
-Q=~/m4t/queue
-sed -i '22s#cp -rL ~/m4t/cx63u/task ~/m4t/$a/task#if [ "$ag" = claude ]; then cp -rL ~/m4t/cl/task ~/m4t/$a/task; else cp -rL ~/m4t/cx63u/task ~/m4t/$a/task; fi#' $Q/run_queue.sh; sed -n 22p $Q/run_queue.sh | cut -c1-200; bash -n $Q/run_queue.sh && echo syntax_ok
-D=~/m4t/cl_opus55h; P=$(pgrep -f "harbor(.real)? run -p $D/task" | head -1); [ -n "$P" ] && kill -TERM $P; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do pgrep -f "harbor(.real)? run -p $D/task" >/dev/null || break; sleep 5; done; pgrep -f "harbor(.real)? run -p $D/task" && echo STILL_RUNNING || echo stopped
-for a in cl_fable cl_opus55h; do D=~/m4t/$a; pgrep -f "harbor(.real)? run -p $D/task" >/dev/null && continue; echo "infra: built from the Codex task (allowlist chatgpt.com, auth.openai.com); Claude could not reach api.anthropic.com (EAI_AGAIN). Not a model result." > $D/EXCLUDED; mv $D ${D}_infra1; mkdir -p $D; cat ${D}_infra1/MODEL > $D/MODEL; echo "moved $a"; done
-echo "infra: built from the Codex task (allowlist chatgpt.com, auth.openai.com); not DNS flakiness" >> ~/m4t/cl_opus55m_infra1/EXCLUDED
-for a in cl_opus55m cl_fable cl_opus55h cl_fableh; do cp -rL ~/m4t/cl/task ~/m4t/$a/task 2>/dev/null; echo "$a steps=$(ls ~/m4t/$a/task/steps | wc -l) $(grep -m1 allowed_hosts ~/m4t/$a/task/task.toml) $(python3 ~/.local/share/nonet/nonet_check.py ~/m4t/$a/task | tail -1)"; done
-docker ps --format '{{.Names}}' | grep -ci opus55h; docker ps -q | wc -l

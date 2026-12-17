@@ -1,1 +1,0 @@
-T=~/m4t/cx63u_nolimit_task/task.toml; grep -c "^\[\[steps\]\]" $T; grep -oE "^\[[a-z.\[\]]+\]+" $T | sort | uniq -c; grep -E "timeout" $T | sort | uniq -c | sort -rn | head; awk "/^\[\[steps\]\]/{n++} n==3" $T | head -16

@@ -1,1 +1,0 @@
-J=$(ls -d ~/m4t/cl_opus55m_nl/out/*/task__* | tail -1); grep -o "RuntimeError.\{0,700\}" $J/result.json | head -2; ls $J/steps/s0002/; ls $J/steps/s0002/verifier 2>/dev/null; grep -i -m5 "s0002\|runtime\|error" $J/trial.log | cut -c1-300; tail -5 ~/m4t/cl_opus55m_nl/harbor.log | cut -c1-300

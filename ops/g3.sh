@@ -1,1 +1,0 @@
-for g in gem_neonhigh gem_neonxh gem_best; do echo "== $g"; ls -la ~/m4t/$g/ | tail -6; find ~/m4t/$g -maxdepth 3 -newer ~/m4t/$g/c -type f | head -6; done; pgrep -af "drive|agy" | grep -v pgrep | cut -c1-150 | head -6

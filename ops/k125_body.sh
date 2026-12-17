@@ -1,2 +1,0 @@
-R=~/m4t/review_h125; P=$(cat $R/PID); ps -o pid,ppid,etime,cmd --ppid $P -p $P | cut -c1-150; pkill -TERM -P $P; kill -TERM $P; sleep 3; ps -p $P >/dev/null && echo STILL || echo STOPPED; pgrep -f "review_h125" | head; echo "stopped by owner-agent 10:59Z: multicalc shared with seat A/B" > $R/STOPPED
-cd ~/m4t/cx63u; T=$(ls -d */ 2>/dev/null | sort | tail -1); echo trial=$T; for f in $(find ~/m4t/cx63u -path "*s0142*" -name "*.json" -newer ~/m4t/cx63u -maxdepth 6 2>/dev/null | head -3); do echo $f; done; grep -rl "s0142" ~/m4t/cx63u --include=result.json 2>/dev/null | head -2

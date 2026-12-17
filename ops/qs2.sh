@@ -1,1 +1,0 @@
-grep -n "check_" ~/m4t/queue/run_queue.sh | cut -c1-160; ls ~/m4t/queue/; cat ~/m4t/queue/CHECK_* 2>/dev/null | tail -4; grep -v "_ok$\|^curl\|^example\|^20..-..-..__" ~/m4t/queue/queue.log | tail -12 | cut -c1-170; for a in cx63nu cl_canary cl_canaryf; do echo "$a $(cat ~/m4t/$a/STARTED 2>/dev/null)"; done

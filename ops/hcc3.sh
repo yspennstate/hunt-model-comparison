@@ -1,1 +1,0 @@
-F=~/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/claude_code.py; sed -n "312,332p;542,552p;564,580p" $F | cut -c1-150; grep -n "_REMOTE_SETTINGS_PATH\|--settings" $F | cut -c1-150
