@@ -1,49 +1,51 @@
 \documentclass[10pt]{article}
-\usepackage[margin=0.65in,top=0.45in,bottom=0.45in]{geometry}
+\usepackage[margin=0.56in,top=0.38in,bottom=0.42in,footskip=15pt]{geometry}
+\linespread{0.96}\renewcommand{\arraystretch}{0.94}
 \usepackage{graphicx,url}
 \usepackage[font=footnotesize,labelfont=bf]{caption}
-\setlength{\parskip}{2pt}\renewcommand{\topfraction}{0.95}\renewcommand{\textfraction}{0.05}
-\title{\vspace{-2.8em}\Large A State-of-the-Art Long-Horizon Benchmark:\\ 525 Chained Computational Steps for Codex, Claude and Gemini}
-\author{Yitzchak Shmalo\\[1pt]\small Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,\\ \small The Hebrew University of Jerusalem, Jerusalem, Israel\\ \small Axia, BRAG Research Partnership}
-\date{\vspace{-2.9em}}
-\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}\setlength{\abovecaptionskip}{3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\topsep}{2pt}
+\setlength{\partopsep}{0pt}
+\setlength{\abovecaptionskip}{3pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
 \begin{document}
-\maketitle
 
-\noindent\textbf{Why state of the art.} The task chains 525 exact computations, so it measures unbroken correct work over hundreds of steps rather than single answers. Each step is posed on a structure large enough that the agent must choose the algorithm itself, and the text never names a method. The steps include finite-field determinants, constrained weighted sums over subsets, sign assignments and matchings, rotation classes of words, and exact probabilities in random-graph and threshold models. They call for dynamic programming, transfer matrices, character sums and symmetry reduction.\par
-\noindent\textbf{Method.} All agents get the same copy of one task, on the same AWS machine. It has 525 steps in 21 modules of 25. Within a module each step
-needs the answer of the step before it, so one wrong answer ends the module; the score of a run is the number of
-steps solved in a row. Each step is graded by its own program, which recomputes the answer exactly; the reference
-solution scores 1.0 on every step and an empty agent 0.0 under the Harbor runner~[1]. Codex and Claude agents work in
-containers with 4 cores, 8\,GB of memory and no internet, reaching only their model's server. With a time limit, each step has its own agent limit of 24 to 480 seconds, set when the task was built and not stated in the step text; otherwise the limit is one day a step. GPT-6.3 and GPT-6.2 run in the Codex agent~[2]
-at ultra, extra-high and high reasoning, with or without the helper agent Codex may start. Claude Opus~5.5 and
-Fable~5.2 run in Claude Code~[3] at high and maximum effort, one with a Fable advisor and one with a
-Sonnet helper. Gemini Neon and Carbon run in Gemini's command-line agent under a driver that retries a step after a network error; a relay lets them reach only Google's model hosts. Tokens, helpers and advisors included, come from each runner's records. Each setting is one run. Four timed runs cut when the machine ran out of container network addresses are left out.
+\begin{center}
+{\Large\bfseries A State-of-the-Art Long-Horizon Benchmark:\\[1pt]
+525 Chained Computational Steps for Codex, Claude and Gemini}\\[5pt]
+{\normalsize Yitzchak Shmalo}\\[1pt]
+{\small Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,\\
+The Hebrew University of Jerusalem, Jerusalem, Israel\\
+Axia, BRAG Research Partnership}
+\end{center}
+\vspace{3pt}
 
-\vspace{-0.9em}\begin{center}
-\centering
-\includegraphics[width=0.8\linewidth]{fig_steps.pdf}\\[-2pt]
-\includegraphics[width=0.8\linewidth]{fig_tokens.pdf}
-\captionof{figure}{Top: steps solved in a row, with the median seconds per step. Bottom: tokens used through the first miss
-(input with cache, output with reasoning, all tries), in total and per graded step. * no wrong answer when the comparison
-stopped; \textdagger\ stopped by a service limit.}\label{fig:full}
-\end{center}\vspace{-1.1em}
+\textbf{Why state of the art.} The task chains 525 exact computations, so it measures unbroken correct work over hundreds of steps rather than single answers. Each step is posed on a structure large enough that the agent must choose the algorithm itself, and the text never names a method. The steps include finite-field determinants, constrained weighted sums over subsets, sign assignments and matchings, rotation classes of words, and exact probabilities in random-graph and threshold models. They call for dynamic programming, transfer matrices, character sums and symmetry reduction.
 
-\noindent\textbf{Results.} The comparison stopped at 21:33:41 UTC on 14 December 2026. The 20 settings solved 2,153 steps in a
-row between them, 456 with the time limit and 1,697 without. With the limit, the best were GPT-6.2 at ultra without the helper
-(144 steps) and GPT-6.3 at ultra with it (141). Every timed setting but GPT-6.2 at high, which gave a wrong answer, stopped on a
-step whose limit it ran past; Claude at maximum effort did so on step 1 or 2. Without a limit, the four Codex settings passed 333
-to 407 steps at 99 to 124 seconds a step, and Gemini Neon 70 and 35, with no wrong answer. The Claude settings passed 16 to 39
-steps at 774 to 1,816 seconds a step before service limits stopped them; Gemini Carbon missed step 12. On steps 1 to 333,
-GPT-6.2 used 31.6 million tokens alone and 117.2 million with the helper, GPT-6.3 31.2 and 64.5 million.
-Data and scripts: \url{https://github.com/yspennstate/hunt-model-comparison}.
+\textbf{Method.} All agents get the same copy of one task, on the same AWS machine. It has 525 steps in 21 modules of 25. Within a module each step needs the answer of the step before it, so one wrong answer ends the module; the score of a run is the number of steps solved in a row. Each step is graded by its own program, which recomputes the answer exactly; the reference solution scores 1.0 on every step and an empty agent 0.0 under the Harbor runner~[1]. \textbf{No agent had access to the internet at any point in any run.} Codex and Claude agents work in containers with 4 cores and 8\,GB of memory, reaching only their model's server. With a time limit, each step has its own agent limit of 24 to 480 seconds, set when the task was built and not stated in the step text; otherwise the limit is one day a step. GPT-6.3 and GPT-6.2 run in the Codex agent~[2] at ultra, extra-high and high reasoning, with or without the helper agent Codex may start. Claude Opus~5.5 and Fable~5.2 run in Claude Code~[3] at high and maximum effort, one with a Fable advisor and one with a Sonnet helper. Gemini Neon and Carbon run in Gemini's command-line agent under a driver that retries a step after a network error; a relay lets them reach only Google's model hosts. Tokens, helpers and advisors included, come from each runner's records. Each setting is one run. Four timed runs cut when the machine ran out of container network addresses are left out.
 
-\noindent\textbf{Equal time for everyone.} Every run without a per-step limit ended on the clock, except Carbon. The Codex and Gemini Neon runs were stopped at the cutoff, about 11.4 to 12.6 hours after they started, with no wrong answer. The four Claude runs hit their usage limit after 10.8 to 11.6 hours, also with no wrong answer. The runs therefore had different amounts of time, and the full-run scores are not a like-for-like comparison. To compare them on equal terms, Table~\ref{tab:budget} gives every run the same budget for the whole hunt, with no limit on any single step, and counts the steps it had passed in a row when the budget ran out. The budget is 10.84 hours, the earliest of these runs to be cut off. Every run except Carbon was still going at that point, so the count is what it actually achieved in that time; nothing is rerun or extrapolated. Under the same 10.84 hours GPT-6.2 at ultra passed 359 steps and the other Codex settings 291 to 334. Gemini Neon at high passed 65, and the Claude settings 15 to 38, led by Opus 5.5 at maximum effort. Figure~\ref{fig:budget} shows each run's progress hour by hour. The Codex runs pass a step every one to two minutes throughout. Claude and Gemini pass 3 to 10 steps in the first hour; over the whole run Gemini Neon takes a median of 7 to 9 minutes a step and Claude 13 to 30. By the budget the runs had used between 27 and 118 million tokens, so the gap in steps is not a gap in tokens spent: GPT-6.2 at ultra used 34 million for its 359 steps, and Fable 5.2 at maximum effort used 81 million for 24. Most of a long Claude or Gemini step is spent working. Gemini Neon at extra high is the exception: its step 29 took 3.2 hours at 47 tokens a second, against a median of about 1,600 for that run, which is why its line in Figure~\ref{fig:budget}(b) is flat from hour 5 to hour 8. Table~\ref{tab:full} gives the runs that had a limit on each step.
+\vspace{4pt}
+\begin{center}
+\includegraphics[width=0.77\linewidth]{fig_steps.pdf}\\[3pt]
+\includegraphics[width=0.77\linewidth]{fig_tokens.pdf}
+\captionof{figure}{Top: steps solved in a row, with the median seconds per step. Bottom: tokens used through the first miss (input with cache, output with reasoning, all tries), in total and per graded step. * no wrong answer when the comparison stopped; \textdagger\ stopped by a service limit.}\label{fig:full}
+\end{center}
+\vspace{3pt}
 
-\begin{center}\includegraphics[width=0.72\linewidth]{fig_budget.pdf}
-\captionof{figure}{The eleven runs with no per-step limit, against hours since each run started; the dashed line is the equal budget of 10.84 hours. (a) Steps passed in a row; each label gives the count at the budget. (b) The Claude and Gemini runs alone. (c) Minutes taken by each step, on a log scale. (d) Tokens used so far.}\label{fig:budget}\end{center}
+\textbf{Results.} The comparison stopped at 21:33:41 UTC on 14 December 2026. The 20 settings solved 2,153 steps in a row between them, 456 with the time limit and 1,697 without. With the limit, the best were GPT-6.2 at ultra without the helper (144 steps) and GPT-6.3 at ultra with it (141). Every timed setting but GPT-6.2 at high, which gave a wrong answer, stopped on a step whose limit it ran past; Claude at maximum effort did so on step 1 or 2. Without a limit, the four Codex settings passed 333 to 407 steps at 99 to 124 seconds a step, and Gemini Neon 70 and 35, with no wrong answer. The Claude settings passed 16 to 39 steps at 774 to 1,816 seconds a step before service limits stopped them; Gemini Carbon missed step 12. On steps 1 to 333, GPT-6.2 used 31.6 million tokens alone and 117.2 million with the helper, GPT-6.3 31.2 and 64.5 million. Data and scripts: \url{https://github.com/yspennstate/hunt-model-comparison}.
 
-\begin{center}\scriptsize\begin{tabular}{llrrrrrrrl}
+\textbf{Equal time for everyone.} Every run without a per-step limit ended on the clock, except Carbon. The Codex and Gemini Neon runs were stopped at the cutoff, about 11.4 to 12.6 hours after they started, with no wrong answer. The four Claude runs hit their usage limit after 10.8 to 11.6 hours, also with no wrong answer. The runs therefore had different amounts of time, and the full-run scores are not a like-for-like comparison. To compare them on equal terms, Table~\ref{tab:budget} gives every run the same budget for the whole hunt, with no limit on any single step, and counts the steps it had passed in a row when the budget ran out. The budget is 10.84 hours, the earliest of these runs to be cut off. Every run except Carbon was still going at that point, so the count is what it actually achieved in that time; nothing is rerun or extrapolated. Under the same 10.84 hours GPT-6.2 at ultra passed 359 steps and the other Codex settings 291 to 334. Gemini Neon at high passed 65, and the Claude settings 15 to 38, led by Opus 5.5 at maximum effort. Figure~\ref{fig:budget} shows each run's progress hour by hour. The Codex runs pass a step every one to two minutes throughout. Claude and Gemini pass 3 to 10 steps in the first hour; over the whole run Gemini Neon takes a median of 7 to 9 minutes a step and Claude 13 to 30. By the budget the runs had used between 27 and 118 million tokens, so the gap in steps is not a gap in tokens spent: GPT-6.2 at ultra used 34 million for its 359 steps, and Fable 5.2 at maximum effort used 81 million for 24. Most of a long Claude or Gemini step is spent working. Gemini Neon at extra high is the exception: its step 29 took 3.2 hours at 47 tokens a second, against a median of about 1,600 for that run, which is why its line in Figure~\ref{fig:budget}(b) is flat from hour 5 to hour 8. Table~\ref{tab:full} gives the runs that had a limit on each step.
+
+\vspace{2pt}
+\begin{center}
+\includegraphics[width=0.62\linewidth]{fig_budget.pdf}
+\captionof{figure}{The eleven runs with no per-step limit, against hours since each run started; the dashed line is the equal budget of 10.84 hours. (a) Steps passed in a row; each label gives the count at the budget. (b) The Claude and Gemini runs alone. (c) Minutes taken by each step, on a log scale. (d) Tokens used so far.}\label{fig:budget}
+\end{center}
+\vspace{2pt}
+
+\begin{center}\scriptsize\renewcommand{\arraystretch}{1.25}\begin{tabular}{llrrrrrrrl}
 \hline Agent & Setting & 1 h & 2 h & 4 h & 8 h & 10.84 h & Full run & Hours & How it ended \\ \hline
 Codex & GPT-6.2 ultra, solo & 33 & 70 & 143 & 270 & \textbf{359} & 407 & 12.5 & stopped at the cutoff \\
 Codex & GPT-6.2 ultra, helper & 33 & 65 & 123 & 246 & \textbf{334} & 369 & 12.0 & stopped at the cutoff \\
@@ -58,8 +60,9 @@ Claude & Opus + Fable advisor & 7 & 8 & 10 & 13 & \textbf{15} & 16 & 11.5 & Clau
 Gemini & Carbon high & 6 & 10 & 11 & 11 & \textbf{11} & 11 & 2.5 & wrong answer \\
 \hline\end{tabular}
 \captionof{table}{Steps passed in a row by a given number of hours from the start, for the eleven runs with no per-step limit. The 10.84-hour column is the equal budget: the earliest any of these runs was cut off by the clock or by a usage limit (Fable with a Sonnet helper). Carbon gave a wrong answer on step 12 after 2.5 hours, so its count stays at 11.}\label{tab:budget}\end{center}
+\vspace{2pt}
 
-\begin{center}\scriptsize\begin{tabular}{lrrrrl}
+\begin{center}\scriptsize\renewcommand{\arraystretch}{1.25}\begin{tabular}{lrrrrl}
 \hline Setting & Steps & Hours & Median min/step & Tokens (M) & How it ended \\ \hline
 GPT-6.2 ultra, solo & 144 & 3.9 & 1.5 & 13.8 & past a step's time limit \\
 GPT-6.3 ultra, helper & 141 & 4.6 & 1.7 & 31.0 & past a step's time limit \\
@@ -72,12 +75,9 @@ Opus 5.5 max & 1 & 0.1 & 4.2 & 0.5 & past a step's time limit \\
 Fable 5.2 max & 0 & 0.1 & 4.7 & 0.2 & past a step's time limit \\
 \hline\end{tabular}
 \captionof{table}{The nine runs with a per-step time limit. Tokens are counted through the first miss.}\label{tab:full}\end{center}
+\vspace{3pt}
 
-\noindent{\scriptsize\textbf{Funding.} ERC grant 101041711; the Simons Foundation (Collaboration on the Mathematical and
-Scientific Foundations of Deep Learning); Heights Labs; Convex Nexus Capital; the Israel Science Foundation (grants
-2258/19 and 4101/25); Axia through the BRAG Research Partnership. Computational resources were provided in part by
-Google Cloud through its education credits program (credit 530550103). The author holds equity in Heights Labs and
-Convex Nexus Capital. AI agents (Claude Code, Codex) ran the study and drafted this text under the author's direction; the author takes responsibility for every claim.}
+{\scriptsize\textbf{Funding.} ERC grant 101041711; the Simons Foundation (Collaboration on the Mathematical and Scientific Foundations of Deep Learning); Heights Labs; Convex Nexus Capital; the Israel Science Foundation (grants 2258/19 and 4101/25); Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). The author holds equity in Heights Labs and Convex Nexus Capital. AI agents (Claude Code, Codex) ran the study and drafted this text under the author's direction; the author takes responsibility for every claim.}
 
-\noindent{\scriptsize [1] Harbor, \url{https://github.com/laude-institute/harbor}. [2] OpenAI, Codex CLI, \url{https://github.com/openai/codex}. [3] Anthropic, Claude Code, \url{https://github.com/anthropics/claude-code}.}
+{\scriptsize [1] Harbor, \url{https://github.com/laude-institute/harbor}. [2] OpenAI, Codex CLI, \url{https://github.com/openai/codex}. [3] Anthropic, Claude Code, \url{https://github.com/anthropics/claude-code}.}
 \end{document}
