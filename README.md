@@ -78,7 +78,7 @@ Gemini token rows count every try of a step, failed tries included.
 
 ## The paper
 
-`paper/main.tex` and `paper/main.pdf` are a one-page summary with the two figures, drawn from a fixed
+`paper/main.tex` and `paper/main.pdf` are a two-page report with the figures and tables, drawn from a fixed
 snapshot of `data/summary.tsv` taken at 14:30 Israel time on 14 December 2026. The final stop report and all measured data are linked above.
 
 ## Earlier attempt on a Mac
