@@ -1,1 +1,0 @@
-R=~/m4t/review_h125; setsid nohup $R/run.sh >/dev/null 2>&1 < /dev/null & echo $! > $R/PID; sleep 20; cat $R/PID; grep -E "model:|reasoning effort|sandbox|network" $R/exec.log | head; tail -3 $R/exec.log | cut -c1-200

@@ -1,1 +1,0 @@
-R=~/m4t/review7233; wc -c $R/work/REVIEW.md; echo =====REVIEW; cat $R/work/REVIEW.md; echo =====END; grep -nE "^(exec|\$ )|curl |wget |requests\.get|urllib|pip install" $R/exec.log | head -8 | cut -c1-160; grep -c "^exec" $R/exec.log; grep -oE "tokens used[^0-9]*[0-9,]+" $R/exec.log | tail -1

@@ -1,3 +1,0 @@
-cd ~/zh; echo "op126 pid alive=$(kill -0 $(cat op126_v2.pid) 2>/dev/null && echo y || echo n) rows=$(($(wc -l < op126_v2.tsv)-1)) sha=$(sha256sum op126_v2.tsv | cut -c1-16)"
-for a in cl_opus55_adv cl_opus55m_nl cl_fable_nl cl_fable_sub; do J=$(ls -dt ~/m4t/$a/out/*/ | head -1); F=$(grep -rl '"seven_day":{"utilization"' $J --include=*.txt 2>/dev/null | xargs ls -t 2>/dev/null | head -1); [ -z "$F" ] && F=$(find $J -type f -newermt "-30 minutes" -size +1k | xargs ls -t | head -3 | xargs grep -l seven_day 2>/dev/null | head -1); [ -n "$F" ] && echo "$a $(date -u -r "$F" +%H:%M)=$(grep -oE '"seven_day":\{"utilization":[0-9.]+' "$F" | tail -1 | grep -oE '[0-9.]+$')"; done
-echo BEGIN_TGZ; gzip -c op126_v2.tsv | base64 -w0; echo; echo END_TGZ

@@ -1,7 +1,7 @@
-# Long-Horizon Benchmarking with Gemini, Codex and Claude
+# State-of-the-Art AI Agents on a 525-Step Long-Horizon Computation: Codex, Claude and Gemini
 
-Codex, Claude and Gemini agents on one 525-step chained computation (the op126 hunt), with the score, time
-and tokens of every step. All runs are on one AWS machine with no internet access: Codex and Claude under
+This repository compares state-of-the-art Codex, Claude and Gemini agents on one long-horizon task, a
+525-step chained computation (the op126 hunt), and records the score, time and tokens of every step. All runs are on one AWS machine with no internet access: Codex and Claude under
 Harbor, Gemini under its own driver.
 
 [Final stop report](analysis/owner-stop/Long_Horizon_Benchmarking.pdf) · [Metrics](analysis/owner-stop/Hunt_data.zip) · [Replay and cutoff](analysis/owner-stop/README.md)

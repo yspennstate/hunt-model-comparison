@@ -1,1 +1,0 @@
-T=~/m4t/gem_neonhigh/nolim2; ls $T/logs | head -4; f=$(ls $T/logs/*.err 2>/dev/null | head -1); echo "== $f"; tail -c 1200 $f; echo; tail -5 $T/run.log | cut -c1-200; ps -p $(cat $T/run.pid) -o pid,etimes,cmd 2>/dev/null | cut -c1-120

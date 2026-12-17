@@ -1,3 +1,0 @@
-cd ~/zh; echo alive=$(kill -0 $(cat full.pid) 2>/dev/null && echo yes || echo no) rows=$(($(wc -l < chainF_full.tsv)-1)) bad_real=$(awk -F'\t' 'NR>1 && $3!="1.0"' chainF_full.tsv | wc -l)
-echo "off: changed+0 $(awk -F'\t' 'NR>1 && $10=="yes" && $12=="0.0"' chainF_full.tsv | wc -l) | NO $(awk -F'\t' 'NR>1 && $10=="NO"' chainF_full.tsv | wc -l) | changed+pass $(awk -F'\t' 'NR>1 && $10=="yes" && $12=="1.0"' chainF_full.tsv | wc -l) | rc!=0 $(awk -F'\t' 'NR>1 && $11!="0" && $11!="-"' chainF_full.tsv | wc -l) | no_history $(awk -F'\t' 'NR>1 && $10=="no_history"' chainF_full.tsv | wc -l)"
-grep -c PREP_FAILED chainF_full.log; df -h ~ | tail -1 | awk '{print $4" free"}'; date -u +%H:%MZ

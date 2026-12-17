@@ -1,1 +1,0 @@
-for a in subp_canary subp_canaryf; do echo "== $a done=$(cat ~/m4t/$a/DONE 2>/dev/null)"; [ -f ~/m4t/$a/DONE ] && ~/m4t/queue/check_subp.sh $a 2>&1 | tail -6; done; tail -3 ~/m4t/queue/queue.log | cut -c1-140; cat ~/m4t/queue/PID; ps -p $(cat ~/m4t/queue/PID) -o pid,etime,cmd | cut -c1-100
