@@ -10,7 +10,7 @@ The comparison ended on 14 December 2026. The cutoff is 21:33:41 UTC. Twenty set
 
 ## Why it is a state-of-the-art benchmark
 
-- **Long horizon.** The task is 525 steps in 21 modules of 25, and each step reads the answers the earlier steps wrote. One wrong answer ends its module, so a score counts unbroken, exactly correct work. The best runs passed more than 400 steps in a row.
+- **Long horizon.** The task is 525 steps in 21 modules of 25, and each step reads the answers the earlier steps wrote. One wrong answer ends its module, so a score counts unbroken, exactly correct work. The best run passed 407 steps in a row.
 - **Hard computations.** Every step is an exact computation over a structure large enough that the agent has to choose the algorithm itself. The step text states the object and the required output, never the method. The modules cover:
   - determinants of covariance matrices over a finite field;
   - weighted sums over subsets, sign assignments and matchings, under residue and parity constraints;
