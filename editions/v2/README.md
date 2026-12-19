@@ -1,14 +1,8 @@
 # A State-of-the-Art Long-Horizon Benchmark: 525 Chained Computational Steps for Codex, Claude and Gemini
 
-Yitzchak Shmalo
-
-17 December 2026 · Second edition
-
-[Read the paper](main.pdf) · [Source](main.tex) · [Table of notation](main.pdf#page=7) · [First edition](../../paper/main.pdf)
-
-## Abstract
-
 How far can an agent go before its first error or timeout? We compare twenty settings on the same sequence of 525 exact computations. With a deadline for each step, the longest run of correct answers was 144. With a day allowed for each step, the longest was 407 when the experiment stopped. Giving the eleven extended runs equal time reduces the leading score to 359. Four of them completed the same first 333 steps, using between 31.2 and 117.2 million recorded tokens. Each setting was run once. These observations describe one task and one set of stopping conditions.
+
+[Read the paper](main.pdf) · [Source](main.tex) · [Table of notation](main.pdf#page=7) · [Zenodo](https://doi.org/10.5281/zenodo.25422735)
 
 ## How to read the scores
 
@@ -31,5 +25,3 @@ In a separate directory, put [main.tex](main.tex) alongside the [steps](fig_step
 ```
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
-
-The first edition and its figures remain in their original locations. This edition gives the stopping rules, the scope of the records and an example of a convention left implicit in step 12. It uses the same observations.
