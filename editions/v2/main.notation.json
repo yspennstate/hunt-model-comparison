@@ -1,0 +1,132 @@
+{
+  "labels": {
+    "nt:budget": [
+      "4",
+      "4",
+      "section*.14"
+    ],
+    "nt:comparison": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "nt:curve": [
+      "5",
+      "5",
+      "section*.18"
+    ],
+    "nt:cut": [
+      "2",
+      "2",
+      "section*.8"
+    ],
+    "nt:elapsed": [
+      "5",
+      "5",
+      "section*.17"
+    ],
+    "nt:full": [
+      "4",
+      "4",
+      "section*.15"
+    ],
+    "nt:limits": [
+      "2",
+      "5",
+      "section*.20"
+    ],
+    "nt:marks": [
+      "1",
+      "3",
+      "section*.12"
+    ],
+    "nt:matched": [
+      "1",
+      "3",
+      "section*.13"
+    ],
+    "nt:method": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "nt:raw": [
+      "2",
+      "5",
+      "section*.19"
+    ],
+    "nt:regime": [
+      "2",
+      "2",
+      "section*.7"
+    ],
+    "nt:round": [
+      "2",
+      "4",
+      "section*.16"
+    ],
+    "nt:score": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "nt:setting": [
+      "2",
+      "2",
+      "section*.6"
+    ],
+    "nt:task": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "nt:time": [
+      "2",
+      "2",
+      "section*.9"
+    ],
+    "nt:tokens": [
+      "3",
+      "3",
+      "section*.11"
+    ],
+    "nt:tools": [
+      "2",
+      "2",
+      "section*.5"
+    ],
+    "nt:total": [
+      "3",
+      "3",
+      "section*.10"
+    ],
+    "sec:budget": [
+      "4",
+      "4",
+      "section.4"
+    ],
+    "sec:conditions": [
+      "2",
+      "2",
+      "section.2"
+    ],
+    "sec:cost": [
+      "3",
+      "3",
+      "section.3"
+    ],
+    "sec:task": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:traces": [
+      "5",
+      "5",
+      "section.5"
+    ]
+  },
+  "pdf": "88599c72476bddfb9c70ebf1f7a1b0882d387f7d463771829aaae589f1131877",
+  "source": "12ab22e76c80b5083e0181092da15315e2005a71d90c29f60d9dd4f961774f93",
+  "version": "1.0"
+}

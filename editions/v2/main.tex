@@ -1,0 +1,251 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1in,right=1in,top=.93in,bottom=.98in,footskip=28pt]{geometry}
+\usepackage{amsmath,array,graphicx,longtable,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\title{A State-of-the-Art Long-Horizon Benchmark: 525 Chained Computational Steps for Codex, Claude and Gemini}
+\author{Yitzchak Shmalo}
+\date{17 December 2026}
+\makeatletter
+\hypersetup{pdftitle={\@title},pdfauthor={\@author}}
+\newcommand{\printauthor}{\@author}
+\newcommand{\printdate}{\@date}
+\makeatother
+\pagestyle{plain}
+\raggedbottom
+\frenchspacing
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=10000
+\clubpenalty=10000
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\figlabel}[1]{\par\smallskip\refstepcounter{figure}\noindent{\small\textbf{Figure \thefigure.} #1\par}}
+\newcommand{\tablabel}[1]{\par\smallskip\refstepcounter{table}\noindent{\small\textbf{Table \thetable.} #1\par}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A State-of-the-Art Long-Horizon Benchmark:\par}
+\smallskip
+{\Large\bfseries 525 Chained Computational Steps for\\[2pt] Codex, Claude and Gemini\par}
+\bigskip
+{\large \printauthor\textsuperscript{$\ast$}\par}
+{\normalsize \printdate\par}
+\end{center}
+\begingroup
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\footnotetext[1]{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\endgroup
+
+\begin{abstract}
+How far can an agent go before its first error or timeout? We compare twenty settings on the same sequence of 525 exact computations. With a deadline for each step, the longest run of correct answers was 144. With a day allowed for each step, the longest was 407 when the experiment stopped. Giving the eleven extended runs equal time reduces the leading score to 359. Four of them completed the same first 333 steps, using between 31.2 and 117.2 million recorded tokens. Each setting was run once. These observations describe one task and one set of stopping conditions.
+\end{abstract}
+
+\section{What counts as a step}\label{sec:task}
+
+\phantomsection\label{nt:task}Each of the 21 modules has 25 steps. From the second step of a module on, each question uses the preceding answer. A first error at step 12 gives a score of 11, even if the agent solves later questions.
+
+\phantomsection\label{nt:method}Here ``state of the art'' refers to the agents available for the study. We test how long each can keep choosing suitable algorithms. Each question fixes the output and leaves the method open. The questions include determinants over a finite field, constrained sums over subsets and matchings, words up to rotation, and probabilities for random graphs. For a weighted sum with a parity restriction, one can keep two running totals, one for each parity. Adding an item either preserves or exchanges the two classes. This is dynamic programming. Other questions call for transfer matrices, character sums or symmetry reduction.
+
+\phantomsection\label{nt:score}A separate program recomputes each answer. A pass earns 1 and a miss earns 0. The Steps column counts consecutive passes from step 1 through the step before the first miss. If the run stops while still correct, its score is the number of passes already recorded. We include the first miss in the time and token totals. We call the steps accounted for this way the \emph{graded prefix}. The reference solution passed all 525 steps, and an empty submission passed none.
+
+\phantomsection\label{nt:comparison}Kwa and colleagues~\cite{kwa} used human completion times to measure software task length. Yao and colleagues~\cite{yao} studied reliability across repeated trials in $\tau$-bench. Our step records~\cite{release} give each agent's results up to its own stopping time. We also compare consecutive passes at a common time limit.
+
+\newpage
+\section{Conditions and stopping rules}\label{sec:conditions}
+
+\phantomsection\label{nt:tools}Each setting ran once on the same Amazon Web Services (AWS) machine. The agents had access to their model services and no general internet access. Codex and Claude Code ran under Harbor~\cite{harbor,codex,claude} in containers with four cores and 8~GB of memory. Gemini used a command-line driver that retried a step after a connection error. Four additional timed trials were interrupted when the host ran out of container network addresses. The step file includes 120 grades from those trials. We exclude all four trials throughout.
+
+\phantomsection\label{nt:setting}The labels high, extra high (xhigh), ultra and max refer to the configured reasoning or effort settings. A solo run has no helper. A helper or advisor label describes what was enabled. For the timed GPT-6.3 high run we found no recorded helper use. Fable is the advisor to Opus, and Sonnet the helper to Fable.
+
+\phantomsection\label{nt:regime}Nine \emph{timed} settings had deadlines between 24 and 480 seconds per step. The deadline was set in advance and omitted from the prompt. The eleven \emph{extended} settings allowed a day per step. None of their steps reached that ceiling. A service limit ended four extended runs. A warning accompanied by a correct grade counts as a pass. A quota interruption with no pass ends the run without a miss. Six others were still correct at the study cutoff. Carbon missed step 12.
+
+The shortened instructions leave some conventions implicit. For example, \href{https://github.com/yspennstate/hunt-model-comparison/blob/71655d4f0becf0237500dfa9d6e379b8858823ed/hunt/op126-v2-hard/steps/s0012/instruction.md}{step 12} asks for two determinants and a difference of determinants. It uses conditional covariance over a finite field without spelling out how to condition. The intended rule subtracts the linear prediction from each quantity and takes the covariance of the residuals. A failed grade alone cannot distinguish a different reading of the question from an error in calculation.
+
+\phantomsection\label{nt:cut}The study stopped on 14 December 2026 at 21:33:41.896326830 UTC. We use the time at which a grade was recorded. Four grades arrived after the cutoff. In particular, the GPT-6.3 helper run passed step 364 at 21:34:01. Its score at the cutoff was 363.
+
+\phantomsection\label{nt:time}In the tables, h, min and s denote hours, minutes and seconds. The median is the middle step time, averaging the central two for an even count. The first miss is included. For the elapsed time of a run we subtract the duration of step 1 from its recorded finish time to locate the start. The common budget uses elapsed time. The timed table reports the sum of recorded step durations in hours.
+
+\smallskip
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Setting & Steps & Hours & Median min & Tokens (M) & First miss\\
+\midrule
+GPT-6.2 ultra, solo &144&3.9&1.5&13.8&Timeout\\
+GPT-6.3 ultra, helper &141&4.6&1.7&31.0&Timeout\\
+GPT-6.2 xhigh, solo &48&1.5&1.6&5.7&Timeout\\
+GPT-6.3 high, helper &44&1.5&1.9&4.6&Timeout\\
+GPT-6.3 ultra, solo &41&1.7&2.3&4.6&Timeout\\
+GPT-6.2 high, solo &27&0.6&1.3&1.7&Wrong answer\\
+Fable 5.2 high &10&0.4&1.6&1.0&Timeout\\
+Opus 5.5 max &1&0.1&4.2&0.5&Timeout\\
+Fable 5.2 max &0&0.1&4.7&0.2&Timeout\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tablabel{\label{tab:timed}The nine timed settings. The wrong answer came on step 28. Tokens are in millions. The median is in minutes per graded step.}
+
+\newpage
+\section{The cost of a correct prefix}\label{sec:cost}
+
+\phantomsection\label{nt:total}Counting each run separately~\cite{release}, the nine timed settings earned 456 passes and the eleven extended settings earned 1,697. The sum is 2,153 passes. Including ten misses gives 2,163 graded steps. Figure~\ref{fig:full} shows how different the lengths of the prefixes were.
+
+\phantomsection\label{nt:tokens}Together these steps used 701,237,816 recorded tokens. We count input, including cached input once, and output, including any reasoning already in the output counter. We include separately recorded retries, helpers and advisors. Here M means a million tokens. Three timed Claude misses use session counters of limited precision. The other 2,160 steps have terminal provider or client records. These are usage counts. We did not observe billed costs.
+
+\begin{center}
+\includegraphics[width=\linewidth]{fig_steps.pdf}\par
+\medskip
+\includegraphics[width=\linewidth]{fig_tokens.pdf}
+\end{center}
+\figlabel{\label{fig:full}\phantomsection\label{nt:marks}The upper panels give the scores and the median seconds per graded step. The lower panels give tokens used over the graded prefix. The suffix s/step gives the median in seconds and k/step gives the mean in thousands of tokens. An asterisk ($*$) marks an operator stop and a dagger ($\dagger$) marks a service limit. Even a run with no passes used tokens.}
+
+\medskip
+\phantomsection\label{nt:matched}To compare equal work, take the first 333 steps of the four extended Codex runs. All four passed these steps. GPT-6.2 used 31,575,764 tokens solo and 117,249,155 with a helper. For GPT-6.3 the respective counts were 31,205,660 and 64,459,813. The comparison keeps the questions fixed. It does not control for start time, host load or variation between runs.
+
+\newpage
+\section{The same clock for every extended run}\label{sec:budget}
+
+The four extended Codex runs were still correct when the study ended. Their available time ranged from about 12 to 12.6 hours. The four Claude runs ended at their service limits after 10.8 to 11.6 hours. How far had each got by the earliest of these stops?
+
+\phantomsection\label{nt:budget}We give all eleven extended settings the same budget $B$. It is the shortest elapsed time to the last included grade among the ten runs that stopped without a miss. Fable with a Sonnet helper set the budget at 39,025.725 seconds. Carbon's score stays at 11 from its first miss onward. We read earlier grades from the records and count a pass exactly at the boundary. No run is extrapolated.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+Setting & 1 h & 2 h & 4 h & 8 h & $B$ & Full & Hours & Stop\\
+\midrule
+GPT-6.2 ultra, solo &33&70&143&270&359&407&12.5&Cutoff\\
+GPT-6.2 ultra, helper &33&65&123&246&334&369&12.0&Cutoff\\
+GPT-6.3 ultra, helper &31&60&120&239&327&363&12.1&Cutoff\\
+GPT-6.3 ultra, solo &30&56&113&216&291&333&12.6&Cutoff\\
+Neon high &8&13&19&41&65&70&11.5&Cutoff\\
+Opus 5.5 max &10&13&17&29&38&39&11.3&Service\\
+Neon extra high &3&5&10&28&31&35&11.4&Cutoff\\
+Fable with Sonnet &7&11&17&23&29&29&10.8&Service\\
+Fable 5.2 max &5&8&14&21&24&25&11.5&Service\\
+Opus with Fable &7&8&10&13&15&16&11.5&Service\\
+Carbon high &6&10&11&11&11&11&2.5&Miss\\
+\bottomrule
+\end{tabular}
+\end{center}
+\phantomsection\label{nt:full}
+\tablabel{\label{tab:equal}Consecutive passes at four times, at the common budget and at the end of each run. Full is the score by the last included grade. Hours gives the elapsed time to that grade. Service means the provider stopped the run.}
+
+\medskip
+At the common time GPT-6.2 ultra solo had passed 359 steps. The other three Codex runs had passed 291 to 334. Neon high had passed 65 and Opus 5.5 max had passed 38. GPT-6.2 ultra solo had used about 34 million tokens and Fable 5.2 max about 81 million for its 24 passes.
+
+\phantomsection\label{nt:round}There is one rounding issue worth making explicit. The printed value 10.84 hours equals 39,024 seconds. The difference of 1.725 seconds matters to Fable with a Sonnet helper, which finished step 29 exactly at $B$. Using the shorter time would give 28. The corresponding cumulative token counts are 75,797,224 at the exact boundary and 74,637,488 at the rounded time. The other ten scores are unchanged.
+
+Repeating the chain would help distinguish an unusually good run from a persistent difference between settings.
+
+\newpage
+\section{Reading the progress curves}\label{sec:traces}
+
+\phantomsection\label{nt:elapsed}Each line begins with its own run. The same horizontal position therefore compares agents after the same time at work. A flat stretch in the upper panels means that the score has not increased. For instance, Neon extra high took just over three hours on step 29. Its score stayed at 28 while it worked on that step.
+
+\begin{center}
+\includegraphics[width=\linewidth]{fig_budget.pdf}
+\end{center}
+\phantomsection\label{nt:curve}
+\figlabel{\label{fig:budget}Panels (a) and (b) count passes for all extended runs and for Claude and Gemini alone. The legend counts passes at $B$. The dashed line at 10.84 hours falls 1.725 seconds earlier. No step reached the one-day limit. Panel (c) shows minutes per step, with each major tick ten times the last. Panel (d) adds up tokens in millions.}
+
+\medskip
+\phantomsection\label{nt:raw}The curves include work outside the graded prefix. The GPT-6.3 helper curve includes the late pass at step 364. The last two panels include recorded attempts after the first miss or cutoff. For example, Carbon's first twelve steps used 7,391,629 tokens. The recorded total at $B$ is 34,351,279. The records skip steps 22 through 25. The extra work earns no points. The tables give the scores under the stopping rules in Section~\ref{sec:conditions}.
+
+\phantomsection\label{nt:limits}The four Codex runs and the two Neon runs were still correct at the cutoff. We know how far they got, but we cannot say where they would have made a mistake. The same limitation applies to the four Claude runs stopped by service limits. One run per setting cannot establish the ranking on another sequence.
+
+\newpage
+\begingroup
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.5ex plus -.6ex minus -.2ex}{1.3ex plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{harbor} Laude Institute, \href{https://github.com/laude-institute/harbor}{\emph{Harbor}}, evaluation software (used December 2026).
+\bibitem{codex} OpenAI, \href{https://github.com/openai/codex}{\emph{Codex CLI}}, command-line software (used December 2026).
+\bibitem{claude} Anthropic, \href{https://github.com/anthropics/claude-code}{\emph{Claude Code}}, command-line software (used December 2026).
+\bibitem{release} Y.~Shmalo, \href{https://github.com/yspennstate/hunt-model-comparison/tree/71655d4f0becf0237500dfa9d6e379b8858823ed/analysis/owner-stop/result}{\emph{Recorded grades, stopping events and token counts}}, 2026.
+\bibitem{kwa} T.~Kwa et al., \href{https://arxiv.org/abs/2503.14499}{\emph{Measuring AI Ability to Complete Long Software Tasks}}, arXiv:2503.14499, 2025.
+\bibitem{yao} S.~Yao, N.~Shinn, P.~Razavi and K.~Narasimhan, \href{https://arxiv.org/abs/2406.12045}{\emph{$\tau$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains}}, arXiv:2406.12045, 2024.
+\bibitem{MathBrainRepo} Y.~Shmalo, \href{https://github.com/yspennstate/math-brain-public}{\emph{Math Brain, methods and examples}}, 2026.
+\bibitem{MathBrainPaper} Y.~Shmalo, \href{https://github.com/yspennstate/math-brain-shared-auditable-memory}{\emph{Math Brain: shared, auditable memory for multi-agent mathematical research}}, 2026.
+\bibitem{BrainFramework} Y.~Shmalo, \href{https://github.com/yspennstate/brain-framework-public}{\emph{Brain Framework}}, 2026.
+\end{thebibliography}
+\endgroup
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Under the author's direction, Claude Code agents assembled the 525 questions and grading programs, ran the comparison on AWS and prepared the figures. OpenAI Codex agents checked the data on grades, elapsed times and token counts against the step records. Both systems helped draft the paper. For this edition Codex revised the text and checked the tables and links. Claude Code reviewed the layout. Gemini computed answers as a participant in the experiment. Its role ended there. The author takes responsibility for the claims in this paper.
+
+\section*{Acknowledgments}
+Claude Code and OpenAI Codex agents in the wider research project use Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain Framework~\cite{BrainFramework} to keep a shared record of research and review.
+
+\section*{Code and data availability}
+The \href{https://github.com/yspennstate/hunt-model-comparison}{paper repository} contains the source, figures, scripts and step records~\cite{release}. The \href{https://github.com/yspennstate/math-brain-public}{Math Brain} methods are public.
+
+\section*{Funding}
+Yitzchak Shmalo acknowledges the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, Heights Labs, Convex Nexus Capital, the Israel Science Foundation (grants 2258/19 and 4101/25), and Axia through the BRAG Research Partnership. Google Cloud education credit 530550103 supported the wider project. The runs described here used AWS.
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Heights Labs and Convex Nexus Capital and has a management role at Convex Nexus Capital.
+\endgroup
+\newpage
+\section*{Table of notation}
+\begingroup
+\ifdefined\pdflinkmargin\pdflinkmargin=.25pt\fi
+\setlength{\tabcolsep}{3.6pt}
+\setlength{\LTpre}{3pt}
+\renewcommand{\arraystretch}{1.24}
+\fontsize{9.55}{11.25}\selectfont
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}l@{}}
+\hline
+\textbf{Notation} & \textbf{Meaning} & \textbf{Section and page} \\
+\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\textbf{Table of notation} (continued)}\\[3pt]
+\hline
+\textbf{Notation} & \textbf{Meaning} & \textbf{Section and page} \\
+\hline
+\endhead
+\hline
+\endfoot
+Step, module & One exact computation and a block of 25 successive computations. & \mbox{\hyperref[sec:task]{\S\,\ref*{sec:task}}\quad\hyperref[nt:task]{p.\,\pageref*{nt:task}}} \\
+Dynamic programming & Keeping partial totals and updating them one item at a time. & \mbox{\hyperref[sec:task]{\S\,\ref*{sec:task}}\quad\hyperref[nt:method]{p.\,\pageref*{nt:method}}} \\
+Pass, miss & A correct grade (1) and an incorrect or timed-out grade (0). & \mbox{\hyperref[sec:task]{\S\,\ref*{sec:task}}\quad\hyperref[nt:score]{p.\,\pageref*{nt:score}}} \\
+Score, Steps & Passes from the start up to the first miss or stop. & \mbox{\hyperref[sec:task]{\S\,\ref*{sec:task}}\quad\hyperref[nt:score]{p.\,\pageref*{nt:score}}} \\
+Graded prefix & The scored steps and the first miss if there is one. & \mbox{\hyperref[sec:task]{\S\,\ref*{sec:task}}\quad\hyperref[nt:score]{p.\,\pageref*{nt:score}}} \\
+A\kern-.025emWS & Amazon Web Services, which hosted the runs. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:tools]{p.\,\pageref*{nt:tools}}} \\
+GB & Gigabytes of memory allotted to a container. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:tools]{p.\,\pageref*{nt:tools}}} \\
+Solo, helper & A run configured without or with a helper. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:setting]{p.\,\pageref*{nt:setting}}} \\
+Advisor & Fable assisting Opus in the specified setting. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:setting]{p.\,\pageref*{nt:setting}}} \\
+High, xhigh & Configured high and extra high levels of effort. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:setting]{p.\,\pageref*{nt:setting}}} \\
+Ultra, max & Effort settings for Codex and Claude, respectively. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:setting]{p.\,\pageref*{nt:setting}}} \\
+Timed, extended & Individual deadlines of 24 to 480 seconds, or one day per step. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:regime]{p.\,\pageref*{nt:regime}}} \\
+Timeout & A missed step whose deadline expired. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:regime]{p.\,\pageref*{nt:regime}}} \\
+Cutoff, UTC & The study stop, measured in Coordinated Universal Time. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:cut]{p.\,\pageref*{nt:cut}}} \\
+h, min, s & Hours, minutes and seconds. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:time]{p.\,\pageref*{nt:time}}} \\
+Median & Middle step duration, averaging the central pair for an even count. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:time]{p.\,\pageref*{nt:time}}} \\
+Hours, Table~1 & Sum of graded step durations in hours. & \mbox{\hyperref[sec:conditions]{\S\,\ref*{sec:conditions}}\quad\hyperref[nt:time]{p.\,\pageref*{nt:time}}} \\
+Graded steps & Separate grades from the twenty runs, including misses. & \mbox{\hyperref[sec:cost]{\S\,\ref*{sec:cost}}\quad\hyperref[nt:total]{p.\,\pageref*{nt:total}}} \\
+Tokens, M & Recorded input and output. M denotes a million tokens. & \mbox{\hyperref[sec:cost]{\S\,\ref*{sec:cost}}\quad\hyperref[nt:tokens]{p.\,\pageref*{nt:tokens}}} \\
+$*$, $\dagger$ & Operator stop and service limit in Figure~1. & \mbox{\hyperref[sec:cost]{\S\,\ref*{sec:cost}}\quad\hyperref[nt:marks]{p.\,\pageref*{nt:marks}}} \\
+s/step, k/step & Median seconds and mean thousands of tokens per graded step in Figure~1. & \mbox{\hyperref[sec:cost]{\S\,\ref*{sec:cost}}\quad\hyperref[nt:marks]{p.\,\pageref*{nt:marks}}} \\
+Equal work & The same first 333 questions for four runs. & \mbox{\hyperref[sec:cost]{\S\,\ref*{sec:cost}}\quad\hyperref[nt:matched]{p.\,\pageref*{nt:matched}}} \\
+$B$ & Common elapsed budget of 39,025.725 seconds. & \mbox{\hyperref[sec:budget]{\S\,\ref*{sec:budget}}\quad\hyperref[nt:budget]{p.\,\pageref*{nt:budget}}} \\
+Full & Consecutive passes at the end of the run. & \mbox{\hyperref[sec:budget]{\S\,\ref*{sec:budget}}\quad\hyperref[nt:full]{p.\,\pageref*{nt:full}}} \\
+Hours, Table~2 & Time from the start to the last grade included. & \mbox{\hyperref[sec:budget]{\S\,\ref*{sec:budget}}\quad\hyperref[nt:full]{p.\,\pageref*{nt:full}}} \\
+Service, Miss & A provider limit and a wrong answer, respectively. & \mbox{\hyperref[sec:budget]{\S\,\ref*{sec:budget}}\quad\hyperref[nt:full]{p.\,\pageref*{nt:full}}} \\
+10.84 h & Rounded display of the budget, 1.725 seconds short. & \mbox{\hyperref[sec:budget]{\S\,\ref*{sec:budget}}\quad\hyperref[nt:round]{p.\,\pageref*{nt:round}}} \\
+$\tau$-bench & A benchmark that measures whether an agent can complete a task repeatedly in conversations with a user. & \mbox{\hyperref[sec:task]{\S\,\ref*{sec:task}}\quad\hyperref[nt:comparison]{p.\,\pageref*{nt:comparison}}} \\
+Elapsed time & Time since the start of the run on each curve. & \mbox{\hyperref[sec:traces]{\S\,\ref*{sec:traces}}\quad\hyperref[nt:elapsed]{p.\,\pageref*{nt:elapsed}}} \\
+Dashed vertical line & Position of the rounded budget on the time axis. & \mbox{\hyperref[sec:traces]{\S\,\ref*{sec:traces}}\quad\hyperref[nt:curve]{p.\,\pageref*{nt:curve}}} \\
+Cumulative tokens & All recorded attempts up to a time, including work outside the graded prefix. & \mbox{\hyperref[sec:traces]{\S\,\ref*{sec:traces}}\quad\hyperref[nt:raw]{p.\,\pageref*{nt:raw}}} \\
+Cutoff score & Passes observed by the stop. The next mistake is unknown. & \mbox{\hyperref[sec:traces]{\S\,\ref*{sec:traces}}\quad\hyperref[nt:limits]{p.\,\pageref*{nt:limits}}} \\
+(a), (b) & All extended scores and the Claude and Gemini subset in Figure~2. & \mbox{\hyperref[sec:traces]{\S\,\ref*{sec:traces}}\quad\hyperref[nt:curve]{p.\,\pageref*{nt:curve}}} \\
+(c), (d) & Time per step and cumulative tokens in Figure~2. & \mbox{\hyperref[sec:traces]{\S\,\ref*{sec:traces}}\quad\hyperref[nt:curve]{p.\,\pageref*{nt:curve}}} \\
+Logarithmic axis & Equal vertical steps multiply time by ten in panel (c). & \mbox{\hyperref[sec:traces]{\S\,\ref*{sec:traces}}\quad\hyperref[nt:curve]{p.\,\pageref*{nt:curve}}} \\
+\end{longtable}
+\endgroup
+\end{document}
